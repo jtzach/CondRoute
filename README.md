@@ -2,6 +2,22 @@
 
 This branch preserves the original study and documents the evaluation of preference-conditioned routing with street-level images. It keeps the ten synthetic maps, the ten origin–destination queries in Kypseli and both catalogs of traveler profiles.
 
+## Reproduce the results
+
+[Download the image-free replay archive](CondRoute_replay.zip) and verify its [SHA-256 checksum](CondRoute_replay.sha256). Extract into a fresh directory. From its root, use a Python 3.11 environment and run:
+
+```sh
+python -m pip install -r requirements.txt
+python -B replay.py
+python -B verify_revision.py
+```
+
+The two replay commands work offline with saved predictions. They require no API account or API credits. The archive includes the original benchmark inputs in structured form, matched photo manifests, saved classifications and compiled plans, per-attempt telemetry, paired interventions, reference checks and analysis code. For new paid inference consult the separate opt-in instructions in `api/README.md`. Results can vary with model and provider revisions.
+
+- [Archived runs and corrected tables](results/archived-replay.md)
+- [Matched photograph comparison](results/matched-photographs.md)
+- [Protocol and interpretation](experiments/README.md)
+
 ## Evaluation protocol
 
 1. Recompute the optimal path using the authored constraints, edge durations and nonnegative penalties. Check the optimum independently with Bellman–Ford. Report requests without a feasible path separately.
