@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CondRoute · Route explorer</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V10m8 10V4m8 16v-6"/></symbol>
+  <symbol id="undo" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 2 8"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="pick" viewBox="0 0 24 24"><path d="M4 3l16 8-7 2-3 7z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0z"/></symbol>
+  <symbol id="drop" viewBox="0 0 24 24"><path d="M12 2c-2 4-7 8-7 13a7 7 0 0 0 14 0c0-5-5-9-7-13Z"/></symbol>
+  <symbol id="pothole" viewBox="0 0 24 24"><path d="m2 10 5 0 3 5h4l3-5h5M4 19h16M9 5l1 2m5-2-1 2"/></symbol>
+</svg>
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="11" fill="#103632"/>
+        <path d="M9 28 17 12 24 27 31 12" fill="none" stroke="#92efd4" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="9" cy="28" r="3.4" fill="#fff"/><circle cx="31" cy="12" r="3.4" fill="#ffb553"/>
+      </svg>
+      CondRoute
+    </div>
+    <nav aria-label="About this experiment">
+      <button id="resultsBtn"><svg><use href="#chart"/></svg>Results</button>
+      <button id="notesBtn"><svg><use href="#book"/></svg>Study notes</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>Enable JavaScript to calculate the two routes locally.</noscript>
+  <div class="intro">
+    <div>
+      <h1>How photo labels change a route</h1>
+      <p>Compare a route based on archived predictions with the best route using human photo labels.</p>
+    </div>
+    <span class="tag">Synthetic maps · 100 trips</span>
+  </div>
+  <section class="inputs" aria-label="Trip settings">
+    <label>Map<select id="map"></select></label>
+    <label>Traveler persona<select id="person"></select></label>
+    <label>Photo predictions<select id="model"></select></label>
+    <button id="reset" title="Return to the first example"><svg><use href="#undo"/></svg>Reset</button>
+  </section>
+  <section class="work" aria-label="Compare routes">
+    <div class="board">
+      <div class="chartHead">
+        <strong id="trip"></strong>
+        <span id="counts"></span>
+      </div>
+      <svg id="mapSvg" viewBox="0 0 640 365" role="group" aria-label="Route diagram. Use the segment selector for a keyboard alternative."></svg>
+      <div class="key">
+        <span><i class="swatch predicted"></i>Trial route</span>
+        <span><i class="swatch human"></i>Reference route</span>
+        <span><i class="swatch both"></i>Shared</span>
+      </div>
+      <div class="pathList">
+        <div><span>Trial</span><div id="trialPath" class="path"></div></div>
+        <div><span>Reference</span><div id="refPath" class="path"></div></div>
+      </div>
+    </div>
+    <aside class="right">
+      <div id="outcome" class="outcome" aria-live="polite" aria-atomic="true">
+        <div class="stateHead"><span id="status"></span><span id="mode"></span></div>
+        <p id="reason"></p>
+        <dl>
+          <div><dt>Trial cost</dt><dd id="score"></dd></div>
+          <div><dt>Best cost</dt><dd id="minimum"></dd></div>
+          <div><dt>Excess</dt><dd id="gap"></dd></div>
+        </dl>
+      </div>
+      <div class="inspector">
+        <div class="segment">
+          <label for="segment"><svg><use href="#pin"/></svg>Inspect segment</label>
+          <select id="segment"></select>
+        </div>
+        <div class="matrix">
+          <span>Photo feature</span><span>Human</span><span>Trial</span>
+          <label for="pot"><svg><use href="#pothole"/></svg>Pothole</label><b id="truth0"></b>
+          <button role="switch" id="pot" aria-label="Pothole on trial segment" aria-checked="false"></button>
+          <label for="flood"><svg><use href="#drop"/></svg>Visible flood</label><b id="truth1"></b>
+          <button role="switch" id="flood" aria-label="Visible flood on trial segment" aria-checked="false"></button>
+        </div>
+        <div class="action"><span id="hint"></span><button id="restore">Undo edits</button></div>
+        <details id="fixed"><summary>Fixed segment attributes</summary><p id="values"></p></details>
+      </div>
+    </aside>
+  </section>
+  <div class="below">
+    <section aria-labelledby="sampleHeading">
+      <h2 id="sampleHeading">Explore a case</h2>
+      <div id="samples"></div>
+    </section>
+    <section aria-labelledby="rulesHeading" class="rules">
+      <h2 id="rulesHeading">Traveler rules</h2>
+      <p id="hard"></p>
+      <p id="soft"></p>
+    </section>
+  </div>
+</main>
+<footer class="wrap">CondRouteBench · Fixed traveler rules · Human labels describe matched photos. These synthetic trips cannot establish real-world passability.</footer>
+<dialog id="results" aria-labelledby="resultsHeading">
+  <div class="dialogHead"><h2 id="resultsHeading">Archived results</h2><button aria-label="Close results" autofocus><svg><use href="#cross"/></svg></button></div>
+  <p>Five personas use pothole or flood labels. Of their 50 trips, 49 have a feasible reference path. These counts use those 49 trips and the original predictions.</p>
+  <table>
+    <thead><tr><th>Photo inputs</th><th>Valid</th><th>Optimal</th><th>Violation</th><th>Missed route</th></tr></thead>
+    <tbody id="stats"></tbody>
+  </table>
+  <p>Optimal routes count as valid. A violation breaks a hard rule. A missed route means the solver found no path even though a feasible one exists.</p>
+  <p id="excluded"></p>
+  <p>Astra is GPT-6.3 Astra in Codex. It received up to eight shuffled photographs per session. GPT-5 and Gemma received one photograph at a time.</p>
+</dialog>
+<dialog id="notes" aria-labelledby="notesHeading">
+  <div class="dialogHead"><h2 id="notesHeading">Study notes</h2><button aria-label="Close study notes" autofocus><svg><use href="#cross"/></svg></button></div>
+  <h3>What changes?</h3>
+  <p>The experiment gives each of 336 synthetic segments two separate photographs. People labeled the source images. The study selected photos whose labels matched the simulated conditions. There is no geographic link between the two photos or the segment.</p>
+  <p>The trial uses archived predictions for potholes and visible flooding. All-clear sets both to absent. You can override either value on any segment. Edits affect only the current trial and reset when you change the map, persona, model or example.</p>
+  <h3>How does the solver choose?</h3>
+  <p>Both routes use the same authored traveler rules, five other segment attributes, travel times and endpoints. Dijkstra’s algorithm excludes segments that break a hard rule and minimizes total minutes plus preference penalties. Only marked nodes connect crossing lines.</p>
+  <p>Dijkstra's algorithm computes the reference route using the human photo labels and the original traveler rules. The trial uses the selected inputs. We score both paths against the human labels. A valid path obeys all hard rules. Any valid path tied for minimum cost is optimal. A dash means cost or excess is undefined. Excess is the percentage above the minimum.</p>
+  <h3>Where do the labels come from?</h3>
+  <p><b>Attain v1</b> supplies 336 distinct images. A positive means at least one annotated pothole, low or high. M. Rezaeimanesh et al. (2025), Mendeley Data, DOI 10.17632/nykrzdm74f.1. © Attain Lab, CC BY 4.0.</p>
+  <p><b>AlleyFloodNet v1</b> supplies 138 distinct test images, some used more than once. A positive means visible inundation. O. Lee and H. Joo (2025), DOI 10.3390/electronics14102082. Kaggle dataset seonyseony/alleyfloodnet, CC BY 4.0.</p>
+  <p>The demo uses derived binary labels only. The license text is at creativecommons.org/licenses/by/4.0/. No photographs, model calls or network access are needed. Neither photo source measures traveler preference, flood depth or route safety.</p>
+</dialog>
+<script id="data" type="application/json">/*DATA*/</script>
+<script id="engine">/*ENGINE*/</script>
+<script>/*APP*/</script>
+</body>
+</html>
