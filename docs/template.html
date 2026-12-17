@@ -1,138 +1,20 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>CondRoute · Route explorer</title>
-<style>/*CSS*/</style>
-</head>
-<body>
-<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
-  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V10m8 10V4m8 16v-6"/></symbol>
-  <symbol id="undo" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 2 8"/></symbol>
-  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
-  <symbol id="pick" viewBox="0 0 24 24"><path d="M4 3l16 8-7 2-3 7z"/></symbol>
-  <symbol id="pin" viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0z"/></symbol>
-  <symbol id="drop" viewBox="0 0 24 24"><path d="M12 2c-2 4-7 8-7 13a7 7 0 0 0 14 0c0-5-5-9-7-13Z"/></symbol>
-  <symbol id="pothole" viewBox="0 0 24 24"><path d="m2 10 5 0 3 5h4l3-5h5M4 19h16M9 5l1 2m5-2-1 2"/></symbol>
-</svg>
-<header>
-  <div class="wrap bar">
-    <div class="brand">
-      <svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
-        <rect width="40" height="40" rx="11" fill="#103632"/>
-        <path d="M9 28 17 12 24 27 31 12" fill="none" stroke="#92efd4" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="9" cy="28" r="3.4" fill="#fff"/><circle cx="31" cy="12" r="3.4" fill="#ffb553"/>
-      </svg>
-      CondRoute
-    </div>
-    <nav aria-label="About this experiment">
-      <button id="resultsBtn"><svg><use href="#chart"/></svg>Results</button>
-      <button id="notesBtn"><svg><use href="#book"/></svg>Study notes</button>
-    </nav>
-  </div>
-</header>
-<main class="wrap">
-  <noscript>Enable JavaScript to calculate the two routes locally.</noscript>
-  <div class="intro">
-    <div>
-      <h1>How photo labels change a route</h1>
-      <p>Compare a route based on archived predictions with the best route using human photo labels.</p>
-    </div>
-    <span class="tag">Synthetic maps · 100 trips</span>
-  </div>
-  <section class="inputs" aria-label="Trip settings">
-    <label>Map<select id="map"></select></label>
-    <label>Traveler persona<select id="person"></select></label>
-    <label>Photo predictions<select id="model"></select></label>
-    <button id="reset" title="Return to the first example"><svg><use href="#undo"/></svg>Reset</button>
-  </section>
-  <section class="work" aria-label="Compare routes">
-    <div class="board">
-      <div class="chartHead">
-        <strong id="trip"></strong>
-        <span id="counts"></span>
-      </div>
-      <svg id="mapSvg" viewBox="0 0 640 365" role="group" aria-label="Route diagram. Use the segment selector for a keyboard alternative."></svg>
-      <div class="key">
-        <span><i class="swatch predicted"></i>Trial route</span>
-        <span><i class="swatch human"></i>Reference route</span>
-        <span><i class="swatch both"></i>Shared</span>
-      </div>
-      <div class="pathList">
-        <div><span>Trial</span><div id="trialPath" class="path"></div></div>
-        <div><span>Reference</span><div id="refPath" class="path"></div></div>
-      </div>
-    </div>
-    <aside class="right">
-      <div id="outcome" class="outcome" aria-live="polite" aria-atomic="true">
-        <div class="stateHead"><span id="status"></span><span id="mode"></span></div>
-        <p id="reason"></p>
-        <dl>
-          <div><dt>Trial cost</dt><dd id="score"></dd></div>
-          <div><dt>Best cost</dt><dd id="minimum"></dd></div>
-          <div><dt>Excess</dt><dd id="gap"></dd></div>
-        </dl>
-      </div>
-      <div class="inspector">
-        <div class="segment">
-          <label for="segment"><svg><use href="#pin"/></svg>Inspect segment</label>
-          <select id="segment"></select>
-        </div>
-        <div class="matrix">
-          <span>Photo feature</span><span>Human</span><span>Trial</span>
-          <label for="pot"><svg><use href="#pothole"/></svg>Pothole</label><b id="truth0"></b>
-          <button role="switch" id="pot" aria-label="Pothole on trial segment" aria-checked="false"></button>
-          <label for="flood"><svg><use href="#drop"/></svg>Visible flood</label><b id="truth1"></b>
-          <button role="switch" id="flood" aria-label="Visible flood on trial segment" aria-checked="false"></button>
-        </div>
-        <div class="action"><span id="hint"></span><button id="restore">Undo edits</button></div>
-        <details id="fixed"><summary>Fixed segment attributes</summary><p id="values"></p></details>
-      </div>
-    </aside>
-  </section>
-  <div class="below">
-    <section aria-labelledby="sampleHeading">
-      <h2 id="sampleHeading">Explore a case</h2>
-      <div id="samples"></div>
-    </section>
-    <section aria-labelledby="rulesHeading" class="rules">
-      <h2 id="rulesHeading">Traveler rules</h2>
-      <p id="hard"></p>
-      <p id="soft"></p>
-    </section>
-  </div>
-</main>
-<footer class="wrap">CondRouteBench · Fixed traveler rules · Human labels describe matched photos. These synthetic trips cannot establish real-world passability.</footer>
-<dialog id="results" aria-labelledby="resultsHeading">
-  <div class="dialogHead"><h2 id="resultsHeading">Archived results</h2><button aria-label="Close results" autofocus><svg><use href="#cross"/></svg></button></div>
-  <p>Five personas use pothole or flood labels. Of their 50 trips, 49 have a feasible reference path. These counts use those 49 trips and the original predictions.</p>
-  <table>
-    <thead><tr><th>Photo inputs</th><th>Valid</th><th>Optimal</th><th>Violation</th><th>Missed route</th></tr></thead>
-    <tbody id="stats"></tbody>
-  </table>
-  <p>Optimal routes count as valid. A violation breaks a hard rule. A missed route means the solver found no path even though a feasible one exists.</p>
-  <p id="excluded"></p>
-  <p>Astra is GPT-6.3 Astra in Codex. It received up to eight shuffled photographs per session. GPT-5 and Gemma received one photograph at a time.</p>
-</dialog>
-<dialog id="notes" aria-labelledby="notesHeading">
-  <div class="dialogHead"><h2 id="notesHeading">Study notes</h2><button aria-label="Close study notes" autofocus><svg><use href="#cross"/></svg></button></div>
-  <h3>What changes?</h3>
-  <p>The experiment gives each of 336 synthetic segments two separate photographs. People labeled the source images. The study selected photos whose labels matched the simulated conditions. There is no geographic link between the two photos or the segment.</p>
-  <p>The trial uses archived predictions for potholes and visible flooding. All-clear sets both to absent. You can override either value on any segment. Edits affect only the current trial and reset when you change the map, persona, model or example.</p>
-  <h3>How does the solver choose?</h3>
-  <p>Both routes use the same authored traveler rules, five other segment attributes, travel times and endpoints. Dijkstra’s algorithm excludes segments that break a hard rule and minimizes total minutes plus preference penalties. Only marked nodes connect crossing lines.</p>
-  <p>Dijkstra's algorithm computes the reference route using the human photo labels and the original traveler rules. The trial uses the selected inputs. We score both paths against the human labels. A valid path obeys all hard rules. Any valid path tied for minimum cost is optimal. A dash means cost or excess is undefined. Excess is the percentage above the minimum.</p>
-  <h3>Where do the labels come from?</h3>
-  <p><b>Attain v1</b> supplies 336 distinct images. A positive means at least one annotated pothole, low or high. M. Rezaeimanesh et al. (2025), Mendeley Data, DOI 10.17632/nykrzdm74f.1. © Attain Lab, CC BY 4.0.</p>
-  <p><b>AlleyFloodNet v1</b> supplies 138 distinct test images, some used more than once. A positive means visible inundation. O. Lee and H. Joo (2025), DOI 10.3390/electronics14102082. Kaggle dataset seonyseony/alleyfloodnet, CC BY 4.0.</p>
-  <p>The demo uses derived binary labels only. The license text is at creativecommons.org/licenses/by/4.0/. No photographs, model calls or network access are needed. Neither photo source measures traveler preference, flood depth or route safety.</p>
-</dialog>
-<script id="data" type="application/json">/*DATA*/</script>
-<script id="engine">/*ENGINE*/</script>
-<script>/*APP*/</script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Compare walking routes against measured sidewalks and annotated street views."><title>CondRoute · Route explorer</title><style>@@STYLE@@</style></head>
+<body><header><div class="wrap head"><div class="lockup"><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><path d="M7 32L18 10L32 32L36 8" stroke="#047969" stroke-width="4" fill="none"/><g fill="white" stroke="#043c38" stroke-width="3"><circle cx="7" cy="32" r="4"/><circle cx="18" cy="10" r="4"/><circle cx="32" cy="32" r="4"/></g><circle cx="36" cy="8" r="5" fill="#ca5423"/></svg><strong>CondRoute</strong><span>Route explorer</span></div><nav><a href="@@ATLAS@@">@@LINK@@ ↗</a><button id="info">About the data</button></nav></div></header>
+<main class="wrap"><div class="intro"><div><p class="eyebrow">CONDROUTEBENCH &nbsp; / &nbsp; PEDESTRIAN ROUTING</p><h1>Which path fits the walk?</h1></div><p id="subtitle"></p></div>
+<div class="filters"><label>Street evidence<select id="source"></select></label><label id="mapLabel"><span>Map</span><select id="map"></select></label><label>Pedestrian profile<select id="profile"></select></label><label>Route based on<select id="model"></select></label></div>
+<section class="layout"><div class="plot">
+<div class="plothead"><div><p class="eyebrow" id="location"></p><h2 id="trip"></h2></div><div class="key"><span class="ink">Selected</span><span class="mint">Reference</span><span class="dash">Fastest</span></div></div>
+<div id="maparea"><svg id="plot" viewBox="0 0 680 440" role="group" aria-label="Interactive route map. Choose a segment to inspect its evidence."></svg><div class="zoombar"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="fit" aria-label="Reset map view">↺</button></div></div>
+<div class="mapfoot"><span id="mapnote"></span><button id="reset">Reset example</button></div>
+</div>
+<aside><section class="summary"><p class="eyebrow" id="pname"></p><blockquote id="request"></blockquote><div id="weight"><div class="weightlabel">Preference weight <output id="lambda"></output></div><input id="penalty" aria-label="Preference penalty" type="range" min="0" max="1" step=".05" value=".5"></div><div id="verdict" aria-live="polite"></div><div id="stats"></div></section>
+<section class="compare"><h2>Route comparison</h2><table><thead><tr><th>Path</th><th>Minutes</th><th>Excess cost</th></tr></thead><tbody id="comparison"></tbody></table><p class="note" id="explain"></p></section></aside>
+</section>
+<section class="detail"><div class="evidence"><div><p class="eyebrow">SEGMENT INSPECTOR</p><h2 id="seg"></h2></div><label class="sr" for="edge">Selected segment</label><select id="edge"></select></div><div id="details"></div></section>
+<footer>CondRouteBench · Research demonstration<span>Fixed observations, simulated decisions. For research use only.</span></footer>
+</main><dialog id="about"><button id="close" aria-label="Close dialog">×</button><h2>Reading the comparison</h2><p>The orange path is the current selection. The wider green line follows a reference optimum. A dashed blue path gives the fastest route. A shared segment can carry all three colours. Select a line or an edge name for the underlying observation.</p><p>Each synthetic edge receives a real photograph. Assignments are experimental. The reference route minimizes travel time plus a penalty for the fraction of unfulfilled preferences on each segment. Required conditions remove an edge entirely. Every suggested route is checked against reference observations. The weight adjusts both objectives. Time-only routing ignores all preferences.</p><p>In the synthetic comparisons the pedestrian request is fixed to the authored rule so that changing the observation model isolates perception. Kypseli replays the original model and request pairs with spatial priors. Missing records, an infeasible answer and an optimal path are distinct outcomes. Nobody rated the routes. The model outputs are stored, and this demo makes no API calls.</p>
+<h3>Image and map sources</h3><p><a href="https://doi.org/10.5281/zenodo.22908353">Lieu et al. · Seoul</a> (CC0), <a href="https://github.com/google-research-datasets/sanpo_dataset">Waghmare et al. · SANPO-Real</a> (CC BY 4.0), <a href="https://doi.org/10.3390/app16199781">© 2026 Kacper Chabros et al. · WalkScapes</a> (CC BY-NC 4.0). We derived binary indicators and experimental edge assignments. The WalkScapes-derived data are for noncommercial use. <a href="https://creativecommons.org/licenses/by/4.0/">BY terms</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">BY-NC terms</a>.</p><p>Kypseli uses the original stored map and 36 image anchors. The Seoul coverage maps use <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. A single view cannot certify passability.</p></dialog>
+<script>const d=@@DATA@@;
+@@ENGINE@@
+@@APP@@</script></body></html>

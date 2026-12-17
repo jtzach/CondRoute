@@ -1,278 +1,96 @@
-"use strict";
-const $ = id => document.getElementById(id);
-const {maps, people, models} = JSON.parse($("data").textContent);
-const examples = [
-  ["Missed pothole", "map_10", "P01", "gpt5", "e25"],
-  ["Flood detour", "map_06", "P05", "gemma", "e4"],
-  ["Missed route", "map_01", "P01", "gemma", "e0"],
-  ["No solution", "map_06", "P08", "gemma", "e23"],
-  ["Optimal route", "map_07", "P05", "gpt5", "e18"]
-];
-const label = {
-  blocked: "blocked roads", construction_present: "construction", traffic_jam: "traffic jams",
-  lighting: "low lighting", pedestrian_density: "high pedestrian density",
-  pothole_present: "potholes", flooded_present: "visible flooding"
-};
-let graph, person, method, selected, edits = {}, result;
-
-function options(id, entries) {
-  $(id).replaceChildren(...entries.map(([value, name]) => new Option(name, value)));
+const $=id=>document.getElementById(id);
+const names={time:"Travel time only",reference:"Reference observations",astra:"GPT-6.3 Astra",gpt5:"GPT-5",mini:"GPT-5-mini",gemma:"Gemma 3 4B",hog_svm:"HOG + HSV / SVM",clip:"CLIP + logistic",segformer_b0:"SegFormer-B0","gpt-5":"GPT-5","gpt-5-mini":"GPT-5-mini","qwen3-vl-235b":"Qwen3-VL-235B","gemma3-4b-fbf":"Gemma 3 4B (FBF)"};
+const sourceLabels={Seoul:'Seoul · accessibility',SANPO:'SANPO · visual comfort',WalkScapes:'WalkScapes · Poland',Kypseli:'Kypseli · Athens'};
+const note={Seoul:'Sidewalk measurements from Seoul, assigned to synthetic streets. Compare the fastest path with a width-constrained walk.',SANPO:'Real walking footage with human-drawn masks, assigned to synthetic street segments. Pick a preference to see the trade-off.',WalkScapes:'Polish street photographs with human-refined masks, assigned to synthetic streets. The same ten maps support a second visual test.',Kypseli:'Ten trips on a mapped network in Athens. These are stored results from the original study, scored against spatial priors.'};
+const alerts={optimal:'Reference optimum',costlier:'Feasible, with extra cost',constraint_violation:'Requirement violated',false_no_route:'Feasible route missed',correct_no_route:'Correctly reports no route',missing:'Incomplete image records'};
+const opt=(id,items,val)=>{$(id).replaceChildren(...Object.entries(items).map(([v,t])=>new Option(t,v)));if(val&&val in items)$(id).value=val;};
+const kv=(entries,f)=>Object.fromEntries(entries.map(f));
+const get=id=>$(id).value;
+let s,m,k,a,w,g,ky,edge,active,fast,ref,changes={},zoom=1,coords={};
+function source(){
+  s=get('source');ky=s==='Kypseli';
+  opt('map',kv(Object.keys(d.maps),v=>[v,(ky?'Trip ':'Map ')+v.slice(-2)]),s==='Seoul'?'map_06':ky?'map_02':'map_03');
+  const people=ky?d.ky.people:d.people;
+  opt('profile',kv(Object.keys(people).filter(v=>ky||v[0]===(s==='Seoul'?'A':'C')),v=>[v,v+' · '+people[v].name]));
+  const avail=ky?Object.keys(d.ky.trips.map_01.routes.P01):['time',...Object.keys(Object.values(d.evidence[s])[0].flags)];
+  opt('model',Object.fromEntries(Object.entries(names).filter(([v])=>avail.includes(v))),ky?'qwen3-vl-235b':s==='Seoul'?'time':'astra');
+  $('weight').hidden=ky;$('subtitle').textContent=note[s];
+  $('mapLabel').firstElementChild.textContent=ky?'Trip':'Map';
+  change();
 }
-function number(n) { return n === null ? "—" : n.toFixed(2); }
-function present(value) { return value ? "Yes" : "No"; }
-function trialBits(id) { return edits[id] ?? graph.edges[id].pairs[method]; }
-
-function focusEdge() {
-  const differs = id => attributes.some((a, i) =>
-    uses(person, a) && trialBits(id)[i] !== graph.edges[id].pairs.human[i]);
-  return result.violations[0] ?? result.ref.edges.find(id => result.estimated[id].failures.length)
-    ?? result.ref.edges.find(differs) ?? result.trial.edges.find(differs)
-    ?? result.trial.edges[0] ?? Object.keys(graph.edges).find(differs) ?? Object.keys(graph.edges)[0];
+function change(){
+  m=get('map');k=get('profile');a=get('model');
+  g=ky?{...d.ky.trips[m],graph:d.ky.graph}:d.maps[m];
+  opt('edge',kv(g.graph.edges,e=>[e.id,e.id+'  ·  '+e.src+' to '+e.dst]));
+  changes={};zoom=1;edge=null;draw();
 }
-
-function setTrip(edge) {
-  graph = maps[$("map").value];
-  person = people[$("person").value];
-  method = $("model").value;
-  edits = {};
-  result = compare(graph, person, method);
-  selected = edge ?? focusEdge();
-  options("segment", Object.entries(graph.edges).map(([id,e]) => [id, `${id}  ·  ${e.a}–${e.b}`]));
-  $("trip").textContent = `A  ${graph.start}   →   B  ${graph.goal}`;
-  $("counts").textContent = `${Object.keys(graph.xy).length} nodes  ·  ${Object.keys(graph.edges).length} segments`;
-  $("hard").textContent = "Exclude " + person.hard.map(x => label[x.attribute]).join(", ") + ".";
-  $("soft").textContent = person.soft.length ? "Add " + person.soft.map(x =>
-    x.attribute === "lighting" ? `${x.weight / 2} for medium light and ${x.weight} for low light`
-      : `${x.weight} for ${label[x.attribute]}`).join(", ") + " per segment." : "Minimize travel time only.";
-  render();
+function dur(p){return p.length?p.reduce((total,x)=>total+g.graph.edges.find(e=>e.id===x).duration_min,0).toFixed(1):'—'}
+function draw(){
+  w=Number(get('penalty'));$('lambda').textContent=w.toFixed(2);
+  active=evaluate(d,s,m,k,a,w,changes);fast=evaluate(d,s,m,k,'time',w);ref=evaluate(d,s,m,k,'reference',w);
+  if(!edge)edge=active.fails[0]||fast.fails[0]||fast.path.find(e=>!ref.path.includes(e))||active.path[0]||ref.path[0]||g.graph.edges[0].id;
+  $('edge').value=edge;
+  $('location').textContent=(ky?'KYPSELI  ·  TRIP ':'SYNTHETIC MAP ')+m.slice(-2);
+  $('trip').textContent=g.start+'  →  '+g.goal;
+  $('mapnote').textContent=g.graph.nodes.length+' nodes · '+g.graph.edges.length+' segments · Select a segment to inspect it.';
+  const human=(ky?d.ky.people:d.people)[k];
+  $('pname').textContent=k+'  /  '+human.name.toUpperCase();$('request').textContent='“'+human.request+'”';
+  $('verdict').textContent=alerts[active.status]+(Object.keys(changes).length?' · Edited':'');
+  $('stats').textContent=active.fails.length?('Failed on '+active.fails.join(', ')+'. '+(ref.path.length?'A feasible path takes '+dur(ref.path)+' minutes.':'No reference path meets all requirements.')):active.status==='missing'?'A required record was unavailable after retries. This is a pipeline failure.':active.path.length?dur(active.path)+' minutes · '+active.path.length+' segments · '+active.excess.toFixed(1)+'% excess cost':(ref.path.length?'A reference path takes '+dur(ref.path)+' minutes.':'No path meets all requirements.');
+  $('comparison').innerHTML=[['Selected',active],['Reference',ref],['Fastest',fast]].map(([label,r])=>'<tr><td>'+label+'</td><td>'+dur(r.path)+'</td><td>'+(r.excess==null?(r.fails.length?'Infeasible':'—'):r.excess.toFixed(1)+'%')+'</td></tr>').join('');
+  $('explain').textContent='Excess cost compares the trip with the best feasible route under the reference rules. '+(ky?'The original weights are fixed.':'The penalty applies to time spent on less preferred segments.');
+  mapDraw();details();
 }
-function loadSample([,m,p,model,edge]) {
-  $("map").value = m;
-  $("person").value = p;
-  $("model").value = model;
-  setTrip(edge);
-}
-
-function showScore() {
-  const {status, optimal, score, gap, ref, trial, violations} = result;
-  const edited = Object.keys(edits).length;
-  const rejected = ref.edges.find(id => result.estimated[id].failures.length);
-  const flagged = rejected && result.estimated[rejected].failures[0] === "flooded_present"
-    ? "flooding" : "a pothole";
-  let title, text, tone;
-  if (status === "constraint_violation") {
-    title = "Constraint violation";
-    tone = "bad";
-    const why = violations.map(id => result.reference[id].failures.map(a =>
-      (a === "pothole_present" ? "a pothole" : "flooding") + " on " + id).join(" and "));
-    text = `The trial misses ${why.join(" and ")}, so the route breaks a hard rule.`;
-    if (ref.cost === null) text += " No reference route exists.";
-  } else if (status === "correct_no_route") {
-    title = "No feasible route";
-    tone = "ok";
-    text = "Both searches find no path that respects every hard rule. This case is scored separately.";
-  } else if (status === "false_no_route") {
-    title = "Missed route";
-    tone = "bad";
-    text = `The trial finds no path. It flags ${flagged} on ${rejected}, a segment the reference route can use.`;
-  } else if (!optimal) {
-    title = "Valid detour";
-    tone = "warn";
-    text = rejected
-      ? `The trial flags ${flagged} on ${rejected}. The detour meets every hard rule but costs more under human labels.`
-      : "The trial obeys every hard rule. Its cost under human labels exceeds the reference minimum.";
-  } else {
-    title = "Valid and optimal";
-    tone = "ok";
-    text = attributes.some(a => uses(person, a))
-      ? "The trial obeys every hard rule and matches the minimum cost under human labels."
-      : "This persona uses neither photo feature. Changing either prediction leaves the route unchanged.";
+function mapDraw(){
+  const nodes=g.graph.nodes,edges=g.graph.edges;
+  let xx=nodes.map(n=>n.x),yy=nodes.map(n=>n.y),xmin=Math.min(...xx),xmax=Math.max(...xx),ymin=Math.min(...yy),ymax=Math.max(...yy);
+  coords=kv(nodes,n=>[n.id,[50+565*(n.x-xmin)/(xmax-xmin),45+352*(ymax-n.y)/(ymax-ymin)]]);
+  const xy=e=>[...coords[e.src],...coords[e.dst]];
+  const line=(e,c,z,extra='')=>{let [x,y,X,Y]=xy(e);return '<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+z+'" stroke-linecap="round" '+extra+'/>'};
+  let svg=edges.map(e=>line(e,'#b7c9c7',ky?1.9:2.6)).join('');
+  const chosen=edges.find(e=>e.id===edge);
+  svg+=line(chosen,'#f3c45f',18,'opacity=".65"');
+  for(const [path,c,z,ex] of [[ref.path,'#13877b',ky?9:12,''],[active.path,'#fff',ky?6:8,''],[active.path,'#d85016',ky?4:5,''],[fast.path,'#304d82',2.7,'stroke-dasharray="3,7"']]){
+    svg+=edges.filter(e=>path.includes(e.id)).map(e=>line(e,c,z,ex)).join('');
   }
-  $("outcome").dataset.tone = tone;
-  $("status").textContent = title;
-  $("mode").textContent = edited ? "Edited trial" : "Archived inputs";
-  $("reason").textContent = text;
-  $("score").textContent = number(score);
-  $("minimum").textContent = number(ref.cost);
-  $("gap").textContent = gap === null ? "—" : (gap > 0 ? "+" : "") + gap.toFixed(1) + "%";
-  for (const [id, route] of [["trialPath", trial], ["refPath", ref]]) {
-    $(id).replaceChildren(...route.edges.map(e => {
-      const button = document.createElement("button");
-      button.textContent = e;
-      button.title = "Inspect segment " + e;
-      button.setAttribute("aria-pressed", String(selected === e));
-      button.onclick = () => {
-        selectEdge(e);
-        $(id).querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
-      };
-      return button;
-    }));
-    if (!route.edges.length) $(id).textContent = "No route";
+  for(const n of nodes){
+    const [x,y]=coords[n.id],main=n.id===g.start||n.id===g.goal;
+    svg+='<circle cx="'+x+'" cy="'+y+'" r="'+(main?13:ky?2.9:5.1)+'" fill="'+(main?'#102f33':'white')+'" stroke="'+(main?'white':'#547370')+'" stroke-width="'+(main?2.8:1.55)+'"/>';
+    if(main)svg+='<text x="'+x+'" y="'+(y+4.4)+'" style="fill:white" text-anchor="middle">'+(n.id===g.start?'S':'G')+'</text>';
+    else if(!ky)svg+='<text x="'+(x+6)+'" y="'+(y-8)+'" style="paint-order:stroke;stroke:#f5f8f6;stroke-width:3">'+n.id+'</text>';
   }
+  const [x,y,X,Y]=xy(chosen),xc=(x+X)/2,yc=(y+Y)/2;
+  svg+='<g pointer-events="none"><rect x="'+(xc-20)+'" y="'+(yc-10)+'" rx="4" width="40" height="21" fill="#ffd47f"/><text x="'+xc+'" y="'+(yc+5)+'" text-anchor="middle">'+edge+'</text></g>';
+  svg+=edges.map(e=>line(e,'transparent',16,'class="hit" data-id="'+e.id+'"')).join('');
+  $('plot').innerHTML=svg;
+  $('plot').querySelectorAll('.hit').forEach(el=>{el.onclick=()=>{edge=el.dataset.id;draw()}});
+  const vw=680/zoom,vh=440/zoom;
+  $('plot').setAttribute('viewBox',[Math.max(0,Math.min(680-vw,xc-vw/2)),Math.max(0,Math.min(440-vh,yc-vh/2)),vw,vh].join(' '));
 }
+function details(){
+  const e=g.graph.edges.find(f=>f.id===edge);
+  $('seg').textContent=edge+' · '+e.duration_min.toFixed(1)+' minutes';
+  const panel=$('details');
+  if(ky){
+    const z=d.ky.truth[edge];
+    panel.innerHTML='<div><p class="metric">Spatial priors</p><p>Image anchors · '+(d.ky.images[edge].join(', ')||'None')+'</p><p class="note">These attributes came from the original benchmark. The external photograph datasets do not validate them.</p></div><div>'+Object.entries(z).map(([l,x])=>'<div class="field"><span>'+l.replaceAll('_',' ')+'</span><b>'+x+'</b></div>').join('')+'</div>';return;
+  }
+  const id=d.assigned[s][m][edge],v=d.evidence[s][id],raw=v.ref;
+  const labels=s==='Seoul'?['Width ≥ 1.5 m','Width ≥ 2 m','Running slope ≤ 3°','Cross slope ≤ 2°','Pavement grade A']:['Greenery ≥ 15%','Vehicles ≥ 1%','People ≥ 1%'];
+  const actual=s==='Seoul'?raw[0]+' m wide · '+raw[1]+'° along · '+raw[2]+'° across · Grade '+raw[3]:raw.map((v,j)=>v.toFixed(2)+'% '+['greenery','vehicles','people'][j]).join(' · ');
+  const truth=v.flags.reference,bits=changes[edge]??v.flags[a];
+  const edit=a!=='time'&&a!=='reference'&&bits!=null;
+  panel.innerHTML='<div>'+(v.photo?'<img alt="Photograph assigned to '+edge+'" src="'+encodeURI(v.photo)+'">':'<p class="metric">'+(s==='Seoul'?'Field measurements':'Annotated image area')+'</p>')+'<p class="note">'+actual+'</p><p class="note">'+s+' · '+id+'</p></div><div><div class="field"><b>Observation</b><span></span><b>Reference</b>'+(edit?'<b>Model</b>':'')+'</div>'+labels.map((l,i)=>'<div class="field"><span>'+l+'</span><b>'+(truth[i]==='1'?'Yes':'No')+'</b>'+(edit?'<button aria-label="Toggle '+l+'" data-toggle="'+i+'" class="'+(bits[i]===truth[i]?'ok':'bad')+'">'+(bits[i]==='1'?'Yes':'No')+'</button>':'')+'</div>').join('')+'<p class="note">'+(edit?'Toggle an estimate to recompute the route. Edits are local and temporary.':bits==null&&a!=='time'?'No complete prediction for this segment.':'Select a visual model above to test a different observation.')+'</p></div>';
+  panel.querySelectorAll('button').forEach(el=>el.onclick=()=>{let index=+el.dataset.toggle,b=bits.split('');b[index]=b[index]==='1'?'0':'1';if(s==='Seoul'&&index===1&&b[1]==='1')b[0]='1';if(s==='Seoul'&&index===0&&b[0]==='0')b[1]='0';changes[edge]=b.join('');if(changes[edge]===v.flags[a])delete changes[edge];draw();panel.querySelector('[data-toggle="'+index+'"]').focus({preventScroll:true})});
+}
+opt('source',sourceLabels,'Seoul');source();
+$('source').onchange=source;
+for(const id of ['map','profile','model'])$(id).onchange=change;
+$('edge').onchange=()=>{edge=get('edge');draw()};
+$('penalty').oninput=draw;
+$('reset').onclick=()=>{$('source').value='Seoul';$('penalty').value='.5';source()};
+$('plus').onclick=()=>{zoom=Math.min(3,zoom*1.35);mapDraw()};
+$('minus').onclick=()=>{zoom=Math.max(1,zoom/1.35);mapDraw()};
+$('fit').onclick=()=>{zoom=1;mapDraw()};
+$('info').onclick=()=>$('about').showModal();$('close').onclick=()=>$('about').close();
 
-function inspect() {
-  const edge = graph.edges[selected];
-  $("segment").value = selected;
-  const pair = trialBits(selected);
-  const changes = Object.keys(edits).length;
-  for (const [i,id] of ["pot", "flood"].entries()) {
-    $("truth"+i).textContent = present(edge.pairs.human[i]);
-    $(id).setAttribute("aria-checked", String(!!pair[i]));
-    $(id).textContent = present(pair[i]);
-    $(id).classList.toggle("changed", pair[i] !== edge.pairs[method][i]);
-  }
-  const different = attributes.filter((key,i) => pair[i] !== edge.pairs.human[i] && uses(person,key));
-  $("hint").textContent = changes
-    ? `${changes} segment${changes === 1 ? "" : "s"} edited. Human labels stay fixed.`
-    : different.length ? "Switch a trial value to test the human label."
-      : "Select any segment or switch a trial value.";
-  $("restore").disabled = !changes;
-  const v = edge.fixed;
-  $("values").textContent = `${number(edge.minutes)} min · Lighting ${v.lighting} · Pedestrian density ${v.pedestrian_density} · Blocked ${present(v.blocked)} · Construction ${present(v.construction_present)} · Traffic jam ${present(v.traffic_jam)}`;
-}
-
-// Favor a label position clear of endpoints, route segments and nearby nodes.
-function placeLabel(x, y, xy, routes) {
-  const offsets = [[0,-37],[0,37],[-48,0],[48,0],[-45,-32],[45,-32],[45,32],[-45,32]];
-  const obstacles = Object.entries(xy).map(([id,[a,b]]) =>
-    [a, b, [graph.start,graph.goal].includes(id) ? 20 : 8, 25]);
-  for (const id of routes) {
-    const {a,b} = graph.edges[id];
-    for (let t=.05; t<1; t+=.05) obstacles.push([
-      xy[a][0]*t+xy[b][0]*(1-t), xy[a][1]*t+xy[b][1]*(1-t), 6, 1
-    ]);
-  }
-  const penalty = ([dx,dy]) => {
-    const cx = x+dx, cy = y+dy;
-    if (cx<29 || cy<18 || cx>611 || cy>347) return Infinity;
-    return obstacles.reduce((sum,[a,b,r,w]) =>
-      sum + (Math.abs(cx-a)<25+r && Math.abs(cy-b)<14+r ? w : 0), 0);
-  };
-  return offsets.sort((a,b) => penalty(a)-penalty(b))[0];
-}
-
-function draw() {
-  // Retain original positions, normalize each axis to the plotting rectangle.
-  const entries = Object.entries(graph.xy);
-  const axis = i => {
-    const values = entries.map(([,p])=>p[i]);
-    const lo = Math.min(...values), span = Math.max(...values) - lo;
-    return v => (v - lo) / span;
-  };
-  const x = axis(0), y = axis(1);
-  const xy = Object.fromEntries(entries.map(([id,p])=>[id,[44+x(p[0])*552,329-y(p[1])*290]]));
-  const edges = Object.keys(graph.edges);
-  const line = (id,kind) => {
-    const {a,b} = graph.edges[id];
-    return `<path class="${kind}" d="M${xy[a]} L${xy[b]}" data-id="${id}"/>`;
-  };
-  const ref = result.ref.edges, trial = result.trial.edges;
-  let markup = edges.map(id=>line(id,"link")).join("") + line(selected,"highlight");
-  for (const id of ref) markup += line(id,"outline");
-  for (const id of trial) markup += line(id,"outline");
-  for (const id of trial) markup += line(id,"trial");
-  for (const id of ref) markup += line(id,trial.includes(id) ? "shared" : "reference");
-  for (const [id,[px,py]] of Object.entries(xy)) {
-    const live = ref.concat(trial).some(e => [graph.edges[e].a,graph.edges[e].b].includes(id));
-    markup += `<circle cx="${px}" cy="${py}" r="${live ? 6 : 4.5}" class="${live ? "stop" : "node"}"/>`;
-  }
-  for (const [id,name] of [[graph.start,"A"],[graph.goal,"B"]]) {
-    const [px,py] = xy[id];
-    markup += `<g transform="translate(${px} ${py})"><circle r="17" class="end"/><text y="6">${name}</text></g>`;
-  }
-  // Draw the hit targets last. The drop-down uniquely addresses overlapping edges.
-  for (const id of edges) {
-    const {a,b} = graph.edges[id];
-    markup += `<g class="target"><title>${id} · ${a}–${b}</title>${line(id,"hit")}</g>`;
-  }
-  const {a,b} = graph.edges[selected];
-  const px = (xy[a][0]+xy[b][0])/2, py = (xy[a][1]+xy[b][1])/2;
-  const [dx,dy] = placeLabel(px, py, xy, new Set([...ref, ...trial, selected]));
-  const color = result.violations.includes(selected) ? "#ff8e7c" : "#ffffff";
-  markup += `<g pointer-events="none" transform="translate(${px} ${py})">
-      <path d="M0 0L${dx} ${dy}" stroke="${color}" stroke-width="2"/>
-      <circle r="6" fill="${color}" stroke="#102c34" stroke-width="2"/>
-      <rect x="${dx-24}" y="${dy-14}" width="48" height="28" rx="8" fill="${color}" stroke="#102c34" stroke-width="2"/>
-      <text x="${dx}" y="${dy+5}">${selected}</text></g>`;
-  $("mapSvg").innerHTML = markup;
-}
-
-function render() {
-  showScore();
-  inspect();
-  draw();
-  [...$("samples").children].forEach((button,i) => {
-    const [,m,p,k] = examples[i];
-    button.setAttribute("aria-pressed", String(!Object.keys(edits).length && graph === maps[m]
-      && person === people[p] && method === k));
-  });
-}
-function evaluateEdits() {
-  result = compare(graph, person, method, edits);
-  render();
-}
-function selectEdge(id) { selected = id; render(); }
-
-function summary() {
-  if ($("stats").children.length) return;
-  const correct = [];
-  for (const [method,name] of Object.entries(models)) {
-    const counts = [0,0,0,0];
-    for (const g of Object.values(maps)) for (const p of Object.values(people)) {
-      if (!attributes.some(a => uses(p,a))) continue;
-      const r = compare(g,p,method);
-      if (r.ref.cost === null) {
-        if (r.status === "correct_no_route") correct.push(name);
-        continue;
-      }
-      counts[0] += r.status === "valid";
-      counts[1] += r.optimal;
-      counts[2] += r.status === "constraint_violation";
-      counts[3] += r.status === "false_no_route";
-    }
-    const row = $("stats").insertRow();
-    for (const val of [name, ...counts]) row.insertCell().textContent = val;
-  }
-  $("excluded").textContent = "The remaining trip, Map 06 with P08, has no feasible path. These inputs correctly return no route — " + correct.join(", ") + ".";
-}
-
-options("map", Object.keys(maps).map(id => [id, "Map " + id.slice(-2)]));
-options("person", Object.entries(people).map(([id,p]) => [id, `${id}  ·  ${p.name}`]));
-options("model", Object.entries(models));
-for (const id of ["map", "person", "model"]) $(id).onchange = () => setTrip();
-$("segment").onchange = event => selectEdge(event.target.value);
-$("mapSvg").onclick = event => {
-  const id = event.target.dataset.id;
-  if (id) selectEdge(id);
-};
-for (const [i,id] of ["pot","flood"].entries()) $(id).onclick = () => {
-  const pair = [...trialBits(selected)];
-  pair[i] = 1 - pair[i];
-  if (pair.every((v,n) => v === graph.edges[selected].pairs[method][n])) delete edits[selected];
-  else edits[selected] = pair;
-  evaluateEdits();
-};
-$("restore").onclick = () => { edits = {}; evaluateEdits(); };
-for (const sample of examples) {
-  const button = document.createElement("button");
-  button.textContent = sample[0];
-  button.onclick = () => {
-    loadSample(sample);
-    if ($("map").getBoundingClientRect().top < 0) {
-      document.querySelector(".inputs").scrollIntoView();
-      $("map").focus({preventScroll:true});
-    }
-  };
-  $("samples").append(button);
-}
-$("reset").onclick = () => loadSample(examples[0]);
-for (const id of ["notes","results"]) {
-  const dialog = $(id);
-  dialog.querySelector("button").onclick = () => dialog.close();
-  $(id+"Btn").onclick = () => {
-    if (id === "results") summary();
-    dialog.showModal();
-  };
-}
-loadSample(examples[0]);

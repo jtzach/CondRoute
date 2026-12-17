@@ -1,43 +1,26 @@
 # CondRoute
 
-How much can a single missed pothole change a route? CondRoute translates a traveler's request and street observations into exclusions and costs. Dijkstra's algorithm finds a minimum-cost route for those inputs. The evaluation checks the returned route against the reference conditions.
+**Preference-Conditioned Routing on Map Graphs with Street-Level Visual Evidence**
 
-## Try a route
+Can a pedestrian ask for a greener walk or a minimum sidewalk width and get a route that respects the request? CondRoute separates three steps. It interprets a request, estimates street attributes and runs a shortest-path solver. That separation lets us trace a bad decision to a particular observation.
 
-Download [docs/index.html](docs/index.html) using **Download raw file** and open the saved file in a browser. It works offline and makes no model calls. On Map 10, change the pothole prediction on e25 to **Yes** and see what happens to the Cautious Cyclist. You can compare six methods across ten maps and ten traveler profiles. The [demo guide](docs/README.md) explains how to rebuild, verify or serve the page as a static site.
+### Try a trip
 
-## What we found
+[Download the replay ZIP](CondRoute_replay.zip), extract it and open **demo/index.html** in a browser. The same [standalone demo](docs/index.html) is in this branch. Download the HTML to run it locally, or serve the docs directory as a static site. It runs offline with no API key. Keep docs/seoul next to the HTML for the [mapped coverage study](docs/seoul/index.html).
 
-The [expanded results](results/expanded.md) compare image recognition, route quality and responses to a change on the preferred path. On the fixed two-attribute test, GPT-5 returned 41 optimal paths in 49 solvable cases involving the two hazards. In 197 paired tests where the answer had to change, batched GPT-6.3 Astra handled both conditions correctly in 128 cases, a classifier on frozen CLIP embeddings in 103 and GPT-5 in 79. These experiments answer different questions.
+Start with Seoul observations on map 06 and profile A1. Compare travel time alone with GPT-6.3 Astra. Select edge e7 and set the first width estimate to No. See how one measurement changes the recommended path. The map is a controlled assignment. The real Seoul street geometry appears separately in the coverage explorer.
 
-Each of the 1,232 test photographs in the new evaluation has an external human annotation for the field tested. The photograph labels concern visible conditions. Graphs, times and authored preferences determine the reference routes. The original 19-image condition and the 36 Kypseli views remain separate.
+### Study and results
 
-## Reproduce the results
+- [Study design, data sources and attribution](results/pedestrian-study.md) covers 1,255 photographs, ten fixed maps with 336 links and ten profiles. CondRouteBench also retains 100 Kypseli tasks in Athens.
+- [Results and limitations](results/pedestrian-results.md) compare classical computer vision, segmentation, CLIP and prompted systems. The strongest method depends on the source. Accurate width and slope information matters for access constraints.
+- [Reproduction guide](experiments/README.md) lists the scripts, [prompts](experiments/pedestrian-prompts.json) and [profiles](experiments/pedestrian-profiles.json). The [archive checksum](CondRoute_replay.sha256) identifies this release.
 
-Download [CondRoute_replay.zip](CondRoute_replay.zip) and check the [SHA-256 digest](CondRoute_replay.sha256). Extract into a fresh directory, then run these commands at the extracted root with Python 3.11.
+Human annotations and field measurements describe the photographs. We compute the reference paths from those records and authored rules. We have no independent human ratings of the routes. The explorer is for research and cannot establish the safety or accessibility of an actual trip.
 
-```sh
-python -m pip install -r requirements.txt
-python -B replay.py
-python -B verify_revision.py
-python -B verify_expanded.py
-```
+### Data use and versions
 
-All three checks work offline with saved predictions after dependency installation. They require no account or API credits. The archive includes graphs, authored requests, label manifests, predictions, service measurements, scoring code, intervention pairs and comparison results. Follow the individual experiment instructions in the archive for optional refitting or new paid inference. Use a separate working copy for new runs.
+The public release contains derived observations and assignments. Obtain photographs from the original providers. Please retain the [source credits and licenses](results/pedestrian-study.md#attribution). WalkScapes derivatives are restricted to noncommercial use. The map data are derived from © OpenStreetMap contributors under the ODbL.
 
-- [Expanded evaluation and interpretation](results/expanded.md)
-- [Corrected replay of the archived routes](results/archived-replay.md)
-- [Initial matched photograph comparison](results/matched-photographs.md)
-- [Initial protocol and baselines](experiments/README.md)
+This branch's current replication package is **CondRoute_replay.zip**. The earlier hazard experiments, the original supplementary ZIP and the notes named archived-replay, matched-photographs and expanded are historical. The replay includes a frozen history.zip to recover the earlier results and audit Kypseli.
 
-The historical ZIP is retained for comparison. Its evaluator used a flat half point for any stored alternative. The corrected analysis reads the rank rewards of 0.75, 0.50 and 0.25 from the reference files. We also evaluate feasibility, minimum cost and excess cost. No independent user scores are available for those routes.
-
-## Photo sources
-
-The image-free replay omits the original pictures. Obtain photographs from the original providers and consult the credits and selection protocols in the archive.
-
-- [Attain version 1](https://doi.org/10.17632/nykrzdm74f.1) for pothole annotations
-- [AlleyFloodNet](https://doi.org/10.3390/electronics14102082) for visible flooding and [the image release](https://www.kaggle.com/datasets/seonyseony/alleyfloodnet)
-- [Open Images](https://storage.googleapis.com/openimages/web/download_v7.html) for human-verified traffic congestion and crowd labels, with [dataset description](https://doi.org/10.1007/s11263-020-01316-z)
-
-The graphs and assignments are research materials. A route in this simulation gives no assurance of accessibility or current conditions on a real street.

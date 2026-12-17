@@ -1,80 +1,46 @@
-// The two bits are ordered as Attain potholes, then AlleyFloodNet visible flooding.
-const attributes = ["pothole_present", "flooded_present"];
-const lighting = ["low", "medium", "high"];
-
-function uses(person, attribute) {
-  return person.hard.concat(person.soft).some(rule => rule.attribute === attribute);
-}
-
-function weigh(edge, person, pair) {
-  const values = {...edge.fixed, pothole_present: !!pair[0], flooded_present: !!pair[1]};
-  const failures = person.hard.filter(rule =>
-    (values[rule.attribute] === rule.value) !== (rule.op === "==")
-  ).map(rule => rule.attribute);
-  let cost = edge.minutes;
-  for (const rule of person.soft) {
-    const value = values[rule.attribute];
-    if (rule.penalty_if !== null) {
-      if (value === rule.penalty_if) cost += rule.weight;
-    } else {
-      cost += Math.abs(lighting.indexOf(value) - lighting.indexOf(rule.prefer)) / 2 * rule.weight;
+'use strict';
+function solve(graph,weights){
+  if (!weights) return null;
+  let q=[[0,graph.start,[]]], dist={[graph.start]:0}, adj={};
+  for(let n of graph.graph.nodes)adj[n.id]=[];
+  for(let {src:a,dst:b,id:k} of graph.graph.edges)if(k in weights){
+    adj[a].push([b,k]);adj[b].push([a,k]);
+  }
+  while(q.length){
+    q.sort((x,y)=>x[0]-y[0]||(x[1]<y[1]?-1:1));
+    let [cost,u,p]=q.shift();
+    if(cost>dist[u])continue;
+    if(u===graph.goal)return p;
+    for(let [v,k] of adj[u])if(cost+weights[k]<(dist[v]??Infinity)){
+      dist[v]=cost+weights[k];q.push([dist[v],v,[...p,k]]);
     }
   }
-  return {cost, failures};
+  return [];
 }
+function costMap(d,s,m,k,method,weight,over={}){
+  const g=d.maps[m],person=d.people[k],w={};
+  for(const e of g.graph.edges){
+    const row=d.evidence[s][d.assigned[s][m][e.id]];
+    if(method==='time'){w[e.id]=e.duration_min;continue;}
+    const bits=over[e.id]??row.flags[method];
+    if(bits==null)return null;
+    const cases=s==='Seoul'?{wide15:bits[0]==='1',wide20:bits[1]==='1',gentle:bits[2]==='1',level:bits[3]==='1',gradeA:bits[4]==='1'}:{green:bits[0]==='1',fewVehicles:bits[1]==='0',fewPeople:bits[2]==='0',manyPeople:bits[2]==='1'};
+    if(person.hard.every(f=>cases[f]))w[e.id]=e.duration_min*(1+weight*person.soft.filter(f=>!cases[f]).length/person.soft.length);
+  }
+  return w;
+}
+function evaluate(d,s,m,k,a,weight=.5,over={}){
+  if(s==='Kypseli'){
+    const z=d.ky.trips[m].routes[k][a],ref=d.ky.trips[m].routes[k].reference.path;
+    return {...z,ref,status:z.status==='valid'?(z.excess<1.e-7?'optimal':'costlier'):z.status};
+  }
+  const graph=d.maps[m],c=costMap(d,s,m,k,'reference',weight),guess=costMap(d,s,m,k,a,weight,over);
+  const ref=solve(graph,c),path=solve(graph,guess),fails=(path||[]).filter(e=>!(e in c));
+  const sum=p=>p.reduce((r,e)=>r+c[e],0);
+  const best=ref.length?sum(ref):null;
+  const excess=path&&path.length&&!fails.length?(sum(path)/best-1)*100:null;
+  const status=path===null?'missing':!path.length?(ref.length?'false_no_route':'correct_no_route'):fails.length?'constraint_violation':excess<1.e-7?'optimal':'costlier';
+  return {path:path||[],ref,fails,status,best,excess};
+}
+if(typeof module!=='undefined')module.exports={evaluate,solve,costMap};
 
-// On these small undirected maps, scanning unsettled nodes makes the released
-// (distance, lexicographic node ID) tie-break explicit. Keep input edge order.
-function solve(graph, weights) {
-  const {start, goal, edges} = graph;
-  const todo = new Set(Object.keys(graph.xy).sort());
-  const distance = {[start]: 0}, previous = {};
-  while (todo.size) {
-    let node, best = Infinity;
-    for (const id of todo) {
-      if (distance[id] < best) {
-        node = id;
-        best = distance[id];
-      }
-    }
-    if (node === undefined) return {edges: [], cost: null};
-    if (node === goal) break;
-    todo.delete(node);
-    for (const [id, edge] of Object.entries(edges)) {
-      if (weights[id].failures.length) continue;
-      const next = edge.a === node ? edge.b : edge.b === node ? edge.a : undefined;
-      if (!todo.has(next)) continue;
-      const candidate = best + weights[id].cost;
-      if (candidate < (distance[next] ?? Infinity)) {
-        distance[next] = candidate;
-        previous[next] = [node, id];
-      }
-    }
-  }
-  const route = [];
-  for (let at = goal; at !== start; at = previous[at][0]) route.unshift(previous[at][1]);
-  return {edges: route, cost: distance[goal]};
-}
-
-function compare(graph, person, method, edits = {}) {
-  const reference = {}, estimated = {};
-  for (const [id, edge] of Object.entries(graph.edges)) {
-    reference[id] = weigh(edge, person, edge.pairs.human);
-    estimated[id] = weigh(edge, person, edits[id] ?? edge.pairs[method]);
-  }
-  const ref = solve(graph, reference);
-  const trial = solve(graph, estimated);
-  const violations = trial.edges.filter(id => reference[id].failures.length);
-  const result = {ref, trial, violations, reference, estimated, score: null, gap: null, optimal: false};
-  if (!trial.edges.length) {
-    result.status = ref.cost === null ? "correct_no_route" : "false_no_route";
-  } else if (violations.length) {
-    result.status = "constraint_violation";
-  } else {
-    result.status = "valid";
-    result.score = trial.edges.reduce((cost, id) => cost + reference[id].cost, 0);
-    result.optimal = Math.abs(result.score - ref.cost) <= Math.max(1e-9, 1e-12 * result.score);
-    result.gap = result.optimal ? 0 : 100 * (result.score / ref.cost - 1);
-  }
-  return result;
-}
