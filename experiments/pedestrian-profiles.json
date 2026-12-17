@@ -1,0 +1,84 @@
+{
+  "A1": {
+    "name": "Wheelchair trip",
+    "request": "I need at least 1.5 m of sidewalk. I prefer a smaller cross slope.",
+    "required": "width>=1.5",
+    "penalties": [
+      "cross>2"
+    ]
+  },
+  "A2": {
+    "name": "Double stroller",
+    "request": "I need 2 m of sidewalk. I prefer the smoothest pavement grade.",
+    "required": "width>=2",
+    "penalties": [
+      "grade!=A"
+    ]
+  },
+  "A3": {
+    "name": "Gentle gradients",
+    "request": "I need a path no steeper than 3 degrees along the route. I prefer wider sidewalks.",
+    "required": "run<=3",
+    "penalties": [
+      "width<2"
+    ]
+  },
+  "A4": {
+    "name": "Walking aid",
+    "request": "Keep the sideways slope within 2 degrees. Avoid steep stretches where you can.",
+    "required": "cross<=2",
+    "penalties": [
+      "run>3"
+    ]
+  },
+  "A5": {
+    "name": "Walking together",
+    "request": "We prefer wider paths and smoother paving. A narrow or uneven stretch is acceptable.",
+    "required": "",
+    "penalties": [
+      "width<2",
+      "grade!=A"
+    ]
+  },
+  "C1": {
+    "name": "Green walk",
+    "request": "I prefer a route with more visible greenery.",
+    "required": "",
+    "penalties": [
+      "green<0.15"
+    ]
+  },
+  "C2": {
+    "name": "Less vehicle visibility",
+    "request": "I prefer streets where vehicles take up less of the view.",
+    "required": "",
+    "penalties": [
+      "vehicle>=0.01"
+    ]
+  },
+  "C3": {
+    "name": "Less busy",
+    "request": "I prefer streets where people take up less of the view.",
+    "required": "",
+    "penalties": [
+      "people>=0.01"
+    ]
+  },
+  "C4": {
+    "name": "Lively streets",
+    "request": "I prefer streets where people are more prominent in the view.",
+    "required": "",
+    "penalties": [
+      "people<0.01"
+    ]
+  },
+  "C5": {
+    "name": "Park-like setting",
+    "request": "I prefer greenery and less of the view taken up by vehicles.",
+    "required": "",
+    "penalties": [
+      "green<0.15",
+      "vehicle>=0.01"
+    ]
+  }
+}

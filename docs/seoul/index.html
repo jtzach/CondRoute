@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seoul sidewalk survey · CondRouteBench</title>
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+<header>
+  <div class="eyebrow"><span class="brand">CondRouteBench</span> <span>Seoul</span> <span>July 2026</span></div>
+  <div class="heading"><h1>Where do the photos cover a path?</h1><button id="method" aria-haspopup="dialog">How to read this map <span aria-hidden="true">↗</span></button></div>
+  <p>Explore 514 photographs from four sites. The map contains alternative paths, but gaps in the survey prevent a full comparison of two routes.</p>
+</header>
+<main>
+  <nav aria-label="Survey site" id="sites"></nav>
+  <section class="layout">
+    <article id="geo" aria-label="Street map">
+      <div class="controls">
+        <div id="layers" aria-label="View" role="group">
+          <button data-layer="all">Survey</button>
+          <button data-layer="first">Shortest</button>
+          <button data-layer="other">Alternative</button>
+        </div>
+        <label id="photoSwitch"><input type="checkbox" checked id="pins"> Photos</label>
+      </div>
+      <div id="map">
+        <canvas tabindex="0" aria-label="Street geometry and survey points. Select a dot to inspect a photo. Use the arrow keys to pan and plus or minus to zoom."></canvas>
+        <div id="zoom"><button title="Zoom in" aria-label="Zoom in" id="increase">+</button><button title="Zoom out" aria-label="Zoom out" id="decrease">−</button><button title="Fit view" aria-label="Fit view" id="reset">⌖</button></div>
+        <div class="north"><span>▲</span>N</div>
+        <div id="tooltip" hidden></div>
+        <div class="credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL</div>
+      </div>
+      <div class="key">
+        <span><b class="dot"></b> Photo</span><span><b class="line"></b> Mapped path</span>
+        <span><b class="teal line"></b> Local photo support</span>
+        <span id="routeKey" hidden><b class="dashed"></b> Unsupported</span>
+      </div>
+      <div class="stat">
+        <div><h2 id="measure"></h2><strong id="percent"></strong></div>
+        <div class="bar" id="bar"></div><p id="statText"></p>
+      </div>
+    </article>
+    <aside aria-label="Photo details">
+      <div class="photo-nav">
+        <button id="back" aria-label="Previous photograph">←</button>
+        <select id="photo" aria-label="Find a photograph"></select>
+        <button id="next" aria-label="Next photograph">→</button>
+      </div>
+      <button id="preview" title="Enlarge photograph"><img id="image" alt="" hidden><span id="missing" hidden>The replay contains map geometry and measurements. Run acquire.py to view the 514 photographs locally.</span><span class="expand" aria-hidden="true">⤢</span></button>
+      <div id="thumbs" aria-label="Nearby photos in file order"></div>
+      <div id="detail" aria-live="polite">
+        <div class="row"><strong id="status"></strong><small id="count"></small></div>
+        <p id="reason"></p>
+        <dl id="labels"></dl>
+        <div id="coords"></div>
+      </div>
+    </aside>
+  </section>
+</main>
+<footer>
+  <div><strong>Research use only.</strong> The photos describe individual locations. Neither path is verified for accessibility or intended for navigation.</div>
+  <div>Photos and measurements by <a href="https://doi.org/10.5281/zenodo.22908353" target="_blank" rel="noopener">Lieu et al. (CC0)</a>. Street geometry © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a>.</div>
+</footer>
+<dialog id="about">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <h2>Reading the survey</h2>
+  <p>Choose an area, then select an orange dot or a photograph number. Drag the map to pan. Zoom with the wheel or the + and − buttons. When two photos occupy the same location, the arrows and list give access to both.</p>
+  <h3>Which photos count?</h3>
+  <p>Of 514 photos, 513 have distinct coordinates. We keep the first file per position, project it onto the nearest mapped pedestrian segment and exclude distances above 10 m, crossing links and competing chains within 3 m of the best distance. The remaining 143 are tentative geometric matches.</p>
+  <p>Teal lines extend up to 10 m in either direction from a retained point on its own unbranched path. They illustrate proximity. A measured width or slope at one point cannot certify a whole segment. Light grey lines provide context, including roads that may lack a separately mapped sidewalk.</p>
+  <h3>Why show two paths?</h3>
+  <p>For junctions at least 75 m apart, we compare the shortest path with the shortest alternative using at most 50% of the first path’s length in common and at most 50% extra length. Of 6,831 such pairs, none have local support on half of both paths. When support stays on each unbranched path, the supported links contain no cycle across 36 settings.</p>
+  <p>The map shows one example per area when available. It favours the pair with the highest coverage on its less-supported path. S and T mark the endpoints. Dashed portions have no local support. The strip below the map follows the path from S to T.</p>
+  <h3>What was measured?</h3>
+  <p>Width and signed slopes are field measurements. Running slope follows the direction of travel. Cross slope is measured from right to left. The grade is a majority vote by three raters, from A (very good) to E (very poor). The graph uses the 11 July 2026 OpenStreetMap snapshot. No new links were drawn between photos.</p>
+</dialog>
+<dialog id="large"><form method="dialog"><button class="close" aria-label="Close">×</button></form><img alt=""><p></p></dialog>
+<script src="atlas.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>
