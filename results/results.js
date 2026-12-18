@@ -49,7 +49,7 @@ function render(){
  if(!people(s).includes(ac))ac=people(s)[0];
  if(p)ac=p;
  area.innerHTML='<div class="r-intro"><div><div class="r-eyebrow">CondRouteBench &nbsp; / &nbsp; Results</div><h1>Which routes met the request?</h1></div><a class="r-replay" href="https://github.com/jtzach/CondRoute/raw/refs/heads/codex/condroute-revision-2026-12/CondRoute_replay.zip">↓ &nbsp; Full study &amp; replay</a></div>'+
- '<p class="r-lead">Choose a study. Each card compares time-only Dijkstra with the highest-scoring main method across all personas. The reference serves as the answer key.</p>'+
+ '<p class="r-lead">Choose a study. Each card compares time-only Dijkstra with the highest-scoring main method across all personas. The reference serves as the answer key.</p><div class="cr-links"><a href="tour/explorer/">Compare 800 scripted requests →</a><a href="tour/ablation/">See all ablations →</a><a href="tour/?chapter=7">Watch the results chapter →</a></div>'+
  '<div class="r-sources">'+overview()+'</div>'+
  '<section class="r-panel"><div class="r-head"><div><h2>'+s+' <span>·</span> '+views[s][0].toLowerCase()+'</h2><p class="r-note">'+views[s][1]+' '+(s==='Kypseli'?'Ten trips × ten personas.':'Ten synthetic maps × five personas. The first draw assigns 336 photos to 336 edges with preference weight 0.5.')+'</p></div>'+
  choose('profile','Persona',opt('','All '+people(s).length+' personas',p)+people(s).map(k=>opt(k,k+' · '+d.people[k].name,p)).join(''))+'</div>'+

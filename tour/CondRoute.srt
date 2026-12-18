@@ -1,0 +1,437 @@
+1
+00:00:00,580 --> 00:00:02,880
+Imagine we’re meeting a friend for coffee.
+
+2
+00:00:02,880 --> 00:00:05,813
+The quickest way there takes us down this
+sidewalk.
+
+3
+00:00:06,088 --> 00:00:08,908
+Now, look at the space between the wall
+and the curb.
+
+4
+00:00:08,908 --> 00:00:12,091
+Would you feel comfortable taking a
+wheelchair through here?
+
+5
+00:00:12,367 --> 00:00:13,747
+Welcome to CondRoute.
+
+6
+00:00:13,747 --> 00:00:17,978
+Let’s see what happens when we tell a
+route planner exactly what we need.
+
+7
+00:00:18,253 --> 00:00:21,253
+Here on the home page, we’re looking at
+two ways
+
+8
+00:00:21,253 --> 00:00:23,860
+to get from the same start to the same
+destination.
+
+9
+00:00:24,332 --> 00:00:28,092
+Let’s open Personas. Each of these twenty
+profiles gives
+
+10
+00:00:28,092 --> 00:00:31,299
+us a different reason to choose one street
+over another.
+
+11
+00:00:31,574 --> 00:00:33,060
+Here’s our first traveler.
+
+12
+00:00:33,060 --> 00:00:35,550
+“I need at least a meter and a half of
+sidewalk.
+
+13
+00:00:35,550 --> 00:00:37,736
+I prefer a smaller cross slope.”
+
+14
+00:00:38,011 --> 00:00:40,341
+That first sentence is a requirement.
+
+15
+00:00:40,341 --> 00:00:42,996
+One narrow stretch rules out the whole
+path.
+
+16
+00:00:43,271 --> 00:00:44,981
+The second is a preference.
+
+17
+00:00:44,981 --> 00:00:49,515
+We’d like a sidewalk that tilts less from
+side to side, if we can find one.
+
+18
+00:00:49,790 --> 00:00:53,111
+Let’s open map six and start with travel
+time alone.
+
+19
+00:00:53,386 --> 00:00:55,176
+Follow the dashed blue line.
+
+20
+00:00:55,176 --> 00:00:58,648
+That walk takes fifty-seven and a half
+minutes in our example.
+
+21
+00:00:59,121 --> 00:01:01,211
+When I turn on the wheelchair profile,
+
+22
+00:01:01,211 --> 00:01:05,456
+the green line takes us around the other
+side. That adds six minutes.
+
+23
+00:01:05,731 --> 00:01:08,021
+Both routes use Dijkstra’s algorithm.
+
+24
+00:01:08,021 --> 00:01:12,331
+The difference is which streets we allow,
+and how much each one costs.
+
+25
+00:01:12,606 --> 00:01:15,376
+Let’s inspect the stretch highlighted in
+gold.
+
+26
+00:01:15,376 --> 00:01:17,797
+Here’s the sidewalk we saw at the
+beginning.
+
+27
+00:01:18,270 --> 00:01:21,880
+It measures just one meter and nineteen
+centimeters across.
+
+28
+00:01:21,880 --> 00:01:24,602
+Now we can see why the shorter route
+fails.
+
+29
+00:01:25,074 --> 00:01:27,094
+What if all we had was a photograph?
+
+30
+00:01:27,094 --> 00:01:30,680
+I’ll switch from field measurements to the
+estimates from Astra.
+
+31
+00:01:30,956 --> 00:01:32,376
+Look at the wheelchair row.
+
+32
+00:01:32,376 --> 00:01:36,412
+Even though this walk takes longer, it
+still breaks the width requirement.
+
+33
+00:01:36,687 --> 00:01:40,767
+The clue is on segment seven. Take a
+moment to look at this picture.
+
+34
+00:01:40,767 --> 00:01:43,007
+Does the sidewalk seem wide enough?
+
+35
+00:01:43,283 --> 00:01:44,740
+The model says yes.
+
+36
+00:01:44,740 --> 00:01:48,240
+The survey measured one meter and
+forty-seven centimeters.
+
+37
+00:01:48,240 --> 00:01:50,498
+A difference of just three centimeters.
+
+38
+00:01:50,773 --> 00:01:52,783
+I’ll change that one answer to no,
+
+39
+00:01:52,783 --> 00:01:54,897
+and leave every other prediction alone.
+
+40
+00:01:55,369 --> 00:01:57,619
+There’s our six-minute detour again.
+
+41
+00:01:57,619 --> 00:02:01,735
+The same algorithm now finds the best
+route under the measured conditions.
+
+42
+00:02:02,208 --> 00:02:05,558
+Clicking the photo’s name takes us to the
+Seoul atlas.
+
+43
+00:02:05,558 --> 00:02:08,384
+Here we can see where the picture was
+actually taken.
+
+44
+00:02:08,659 --> 00:02:11,199
+The orange dots are surveyed locations.
+
+45
+00:02:11,199 --> 00:02:16,012
+Notice how they cluster along a few
+streets, leaving long gaps in between.
+
+46
+00:02:16,287 --> 00:02:20,187
+Across all four sites, nearby photographs
+cover only
+
+47
+00:02:20,187 --> 00:02:22,827
+about eight percent of the mapped
+pedestrian network.
+
+48
+00:02:23,102 --> 00:02:26,992
+That’s why we place real observations on
+ten controlled maps.
+
+49
+00:02:26,992 --> 00:02:31,277
+We can test alternative paths without
+guessing what’s in those gaps.
+
+50
+00:02:31,553 --> 00:02:35,563
+The Photos page brings together over
+twelve hundred street views,
+
+51
+00:02:35,563 --> 00:02:38,637
+including walking footage and photographs
+from Poland.
+
+52
+00:02:39,109 --> 00:02:40,949
+Let’s try a different request.
+
+53
+00:02:40,949 --> 00:02:45,034
+This time, I’d love a little more greenery
+on my way to the café.
+
+54
+00:02:45,309 --> 00:02:49,059
+I’ve chosen the Polish collection,
+WalkScapes, and map two.
+
+55
+00:02:49,059 --> 00:02:52,428
+The fastest walk takes just over
+thirty-three minutes.
+
+56
+00:02:52,703 --> 00:02:55,743
+This street on the shortcut has almost no
+greenery.
+
+57
+00:02:55,743 --> 00:02:58,658
+Let’s open the first street on the
+alternative.
+
+58
+00:02:58,933 --> 00:03:02,243
+Here, greenery covers about a fifth of the
+image.
+
+59
+00:03:02,243 --> 00:03:05,405
+Those percentages come from human-refined
+labels.
+
+60
+00:03:05,877 --> 00:03:09,502
+The greener walk costs us just over a
+minute. Would you take it?
+
+61
+00:03:09,778 --> 00:03:13,478
+Watch what happens when I turn the
+preference weight down to zero.
+
+62
+00:03:13,478 --> 00:03:15,125
+The two paths come together.
+
+63
+00:03:15,400 --> 00:03:18,300
+Bring the weight back up, and the detour
+returns.
+
+64
+00:03:18,300 --> 00:03:21,447
+You can decide how much that extra
+greenery matters.
+
+65
+00:03:21,919 --> 00:03:24,830
+So far, we’ve given the planner a clear
+request.
+
+66
+00:03:24,830 --> 00:03:27,494
+What happens when we say it in our own
+words?
+
+67
+00:03:27,769 --> 00:03:29,960
+In the paper’s companion experiment,
+
+68
+00:03:29,960 --> 00:03:32,840
+we wrote 800 versions of ten plans.
+
+69
+00:03:32,840 --> 00:03:35,105
+Here’s the wheelchair example again.
+
+70
+00:03:35,380 --> 00:03:38,230
+It’s easy to spot the width in the short
+version.
+
+71
+00:03:38,230 --> 00:03:39,935
+Now listen to the longer one.
+
+72
+00:03:40,211 --> 00:03:41,470
+“Can you find me a way
+
+73
+00:03:41,470 --> 00:03:44,918
+where I’ve got at least a meter and a half
+to get through at every point?”
+
+74
+00:03:45,391 --> 00:03:48,201
+The keyword rules treat width as optional.
+
+75
+00:03:48,201 --> 00:03:51,974
+Astra recognizes it’s required, and the
+route changes.
+
+76
+00:03:52,249 --> 00:03:57,600
+Across those scripted requests, keywords
+recovered 324 plans.
+
+77
+00:03:57,600 --> 00:04:00,602
+Astra recovered 799.
+
+78
+00:04:01,074 --> 00:04:02,434
+Back on the website, Results
+
+79
+00:04:02,434 --> 00:04:05,388
+lets us compare methods across many trips.
+
+80
+00:04:05,663 --> 00:04:10,513
+A correct decision finds the lowest-cost
+route that meets the requirements,
+
+81
+00:04:10,513 --> 00:04:12,785
+or recognizes when none exists.
+
+82
+00:04:13,060 --> 00:04:16,760
+On SANPO, time alone gets thirty-two
+decisions right.
+
+83
+00:04:16,760 --> 00:04:21,683
+With Astra’s visual estimates, that rises
+to forty-seven out of fifty.
+
+84
+00:04:21,959 --> 00:04:25,849
+In Poland, an image segmentation model
+comes out ahead,
+
+85
+00:04:25,849 --> 00:04:27,649
+with forty-three out of fifty.
+
+86
+00:04:27,924 --> 00:04:30,754
+For Seoul, measured widths and slopes do
+best.
+
+87
+00:04:30,754 --> 00:04:35,404
+They give forty-eight correct decisions,
+compared with thirty-one for Astra.
+
+88
+00:04:35,876 --> 00:04:37,846
+And here’s Kypseli, in Athens.
+
+89
+00:04:37,846 --> 00:04:42,088
+We test ten profiles on ten trips, using a
+mapped street network.
+
+90
+00:04:42,363 --> 00:04:45,853
+Try choosing a different traveler and
+following their line.
+
+91
+00:04:45,853 --> 00:04:49,675
+Then open a street and ask what evidence
+supports that choice.
+
+92
+00:04:50,148 --> 00:04:52,580
+That’s the idea behind CondRoute.
+
+93
+00:04:52,580 --> 00:04:55,580
+A useful route starts with listening to
+the traveler,
+
+94
+00:04:55,580 --> 00:04:57,990
+and knowing which details we need to
+measure.
+

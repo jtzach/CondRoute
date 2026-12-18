@@ -1,0 +1,32 @@
+CondRoute   /   Guided website tour
+
+Use the player to choose a chapter, turn on English captions or follow the transcript. The closing QR code links to the route explorer.
+
+How the tour was made
+The recording combines captures from the CondRoute website files, timed scrolling, cursor movements and
+highlights. The narration is synthetic English speech rendered locally using Kokoro v1.0.
+The opening photograph is a cropped view of Seoul IMG_4425. The recording includes resized street previews.
+These examples are for noncommercial research and teaching. They do not certify accessibility or safe passage.
+The profiles and 800 English requests are authored examples. Observations support the route calculations.
+Travelers did not independently grade these paths.
+
+Links and credits
+CondRoute    https://jtzach.github.io/CondRoute/
+Photo sources and licenses    https://jtzach.github.io/CondRoute/photos.html#credits
+
+Seoul Sidewalk Accessibility Image Dataset, Seung Jae Lieu et al. (2026).
+https://doi.org/10.5281/zenodo.22908353
+CC0 1.0    https://creativecommons.org/publicdomain/zero/1.0/
+
+SANPO-Real, Sagar M. Waghmare et al. (2025).
+https://github.com/google-research-datasets/sanpo_dataset
+CC BY 4.0    https://creativecommons.org/licenses/by/4.0/
+
+WalkScapes, © 2026 Kacper Chabros et al.
+https://doi.org/10.3390/app16199781
+CC BY-NC 4.0    https://creativecommons.org/licenses/by-nc/4.0/
+https://github.com/KNSyNAPS-org/walkscapes-dataset/blob/main/TERMS_OF_USE.md
+
+Map data © OpenStreetMap contributors, ODbL 1.0    https://www.openstreetmap.org/copyright
+The Kypseli case uses Mapillary observation identifiers and spatial priors.
+Kokoro    https://huggingface.co/hexgrad/Kokoro-82M

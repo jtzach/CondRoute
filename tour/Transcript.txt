@@ -1,0 +1,72 @@
+CondRoute   /   Guided website tour
+
+00:00   One trip, two paths
+
+Imagine we’re meeting a friend for coffee. The quickest way there takes us down this sidewalk.
+Now, look at the space between the wall and the curb. Would you feel comfortable taking a wheelchair through here?
+Welcome to CondRoute. Let’s see what happens when we tell a route planner exactly what we need.
+Here on the home page, we’re looking at two ways to get from the same start to the same destination.
+
+00:24   The six-minute detour
+
+Let’s open Personas. Each of these twenty profiles gives us a different reason to choose one street over another.
+Here’s our first traveler. “I need at least a meter and a half of sidewalk. I prefer a smaller cross slope.”
+That first sentence is a requirement. One narrow stretch rules out the whole path.
+The second is a preference. We’d like a sidewalk that tilts less from side to side, if we can find one.
+Let’s open map six and start with travel time alone.
+Follow the dashed blue line. That walk takes fifty-seven and a half minutes in our example.
+When I turn on the wheelchair profile, the green line takes us around the other side. That adds six minutes.
+Both routes use Dijkstra’s algorithm. The difference is which streets we allow, and how much each one costs.
+Let’s inspect the stretch highlighted in gold. Here’s the sidewalk we saw at the beginning.
+It measures just one meter and nineteen centimeters across. Now we can see why the shorter route fails.
+
+01:24   Three centimeters short
+
+What if all we had was a photograph? I’ll switch from field measurements to the estimates from Astra.
+Look at the wheelchair row. Even though this walk takes longer, it still breaks the width requirement.
+The clue is on segment seven. Take a moment to look at this picture. Does the sidewalk seem wide enough?
+The model says yes. The survey measured one meter and forty-seven centimeters. A difference of just three centimeters.
+I’ll change that one answer to no, and leave every other prediction alone.
+There’s our six-minute detour again. The same algorithm now finds the best route under the measured conditions.
+
+02:01   Where the photos come from
+
+Clicking the photo’s name takes us to the Seoul atlas. Here we can see where the picture was actually taken.
+The orange dots are surveyed locations. Notice how they cluster along a few streets, leaving long gaps in between.
+Across all four sites, nearby photographs cover only about eight percent of the mapped pedestrian network.
+That’s why we place real observations on ten controlled maps. We can test alternative paths without guessing what’s in those gaps.
+The Photos page brings together over twelve hundred street views, including walking footage and photographs from Poland.
+
+02:38   A greener walk
+
+Let’s try a different request. This time, I’d love a little more greenery on my way to the café.
+I’ve chosen the Polish collection, WalkScapes, and map two. The fastest walk takes just over thirty-three minutes.
+This street on the shortcut has almost no greenery. Let’s open the first street on the alternative.
+Here, greenery covers about a fifth of the image. Those percentages come from human-refined labels.
+The greener walk costs us just over a minute. Would you take it?
+Watch what happens when I turn the preference weight down to zero. The two paths come together.
+Bring the weight back up, and the detour returns. You can decide how much that extra greenery matters.
+
+03:21   How wording changes a route
+
+So far, we’ve given the planner a clear request. What happens when we say it in our own words?
+In the paper’s companion experiment, we wrote eight hundred versions of ten plans. Here’s the wheelchair example again.
+It’s easy to spot the width in the short version. Now listen to the longer one.
+“Can you find me a way where I’ve got at least a meter and a half to get through at every point?”
+The keyword rules treat width as optional. Astra recognizes it’s required, and the route changes.
+Across those scripted requests, keywords recovered three hundred and twenty-four plans. Astra recovered seven hundred and ninety-nine.
+
+04:00   Which methods worked?
+
+Back on the website, Results lets us compare methods across many trips.
+A correct decision finds the lowest-cost route that meets the requirements, or recognizes when none exists.
+On SANPO, time alone gets thirty-two decisions right. With Astra’s visual estimates, that rises to forty-seven out of fifty.
+In Poland, an image segmentation model comes out ahead, with forty-three out of fifty.
+For Seoul, measured widths and slopes do best. They give forty-eight correct decisions, compared with thirty-one for Astra.
+
+04:35   A walk in Athens
+
+And here’s Kypseli, in Athens. We test ten profiles on ten trips, using a mapped street network.
+Try choosing a different traveler and following their line. Then open a street and ask what evidence supports that choice.
+That’s the idea behind CondRoute. A useful route starts with listening to the traveler, and knowing which details we need to measure.
+

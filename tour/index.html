@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Take a five-minute guided tour of CondRoute. Watch how different pedestrian preferences change a route, or jump to an example and try it on the live site.">
+<title>Five-minute guided tour | CondRoute</title>
+<meta property="og:title" content="CondRoute · Which way would you go?">
+<meta property="og:description" content="Explore a wheelchair detour, a greener walk and the effect of 800 different requests in five minutes.">
+<meta property="og:image" content="https://jtzach.github.io/CondRoute/tour/poster.jpg">
+<meta property="og:type" content="website">
+<style>
+:root {
+  --paper:#f6f6f1; --card:#fffefa; --ink:#133c37; --sub:#526a64; --green:#00695d;
+  --rule:#d8e0da; --accent:#ff9968; --bar:#102e2d; --gap:clamp(16px,1.65vw,28px);
+  --rail:clamp(282px,23vw,358px); --radius:16px;
+  font:16px/1.45 "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  background:var(--paper); color:var(--ink); font-synthesis:none;
+}
+* { box-sizing:border-box }
+body,h1,h2,p { margin:0 }
+button,input,select { font:inherit; color:inherit }
+button,select,input[type="range"] { cursor:pointer; touch-action:manipulation }
+button { background:none; padding:0; border:0 }
+a { color:inherit; text-decoration:none }
+a:hover { text-decoration:underline; text-underline-offset:.2em }
+svg { width:21px; height:21px; flex:none; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; vertical-align:middle }
+button,a,label { -webkit-tap-highlight-color:transparent }
+:focus-visible { outline:3px solid #067466; outline-offset:3px }
+[hidden] { display:none!important }
+.symbols,.sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0 }
+.page { width:min(94%,1580px,calc(max(380px,100svh - max(261px,31svh))*16/9 + var(--gap) + var(--rail))); margin:auto; padding-bottom:25px }
+header,.brand,.links,.link,.heading,.row,.tabs,.time,.hint,.action { display:flex; align-items:center }
+header { height:clamp(76px,9.4vh,104px); justify-content:space-between; gap:20px }
+.brand { gap:9px; font-size:clamp(22px,1.7vw,28px); letter-spacing:-.05em; font-weight:700; line-height:1 }
+.brand>svg { width:1.45em; height:1.45em; stroke:none }
+.brand small { padding-left:17px; margin-left:8px; border-left:1px solid #b8c5c0; font-size:.66em; letter-spacing:-.02em; font-weight:500; color:var(--sub); line-height:1.38 }
+.links { gap:clamp(14px,1.7vw,28px); font-size:.895rem; font-weight:600 }
+.link { gap:7px; color:var(--green) }
+.link svg,.action svg { width:17px; height:17px }
+.link.live { background:var(--ink); color:white; padding:10px 15px; border-radius:8px }
+.link.live:hover,.action:hover { background:#00685b; color:white; text-decoration:none; border-color:#00685b }
+main { display:grid; grid-template-columns:minmax(0,1fr) var(--rail); grid-template-areas:"player side" "copy copy"; gap:0 var(--gap); align-items:stretch }
+main:has(.rail[hidden]) { display:block }
+.player { grid-area:player; min-width:0; position:relative; border-radius:var(--radius); background:var(--bar); overflow:hidden; box-shadow:0 6px 20px #0e332e0b,0 1px 3px #0e332e0c; color:#fff }
+.screen { display:block; position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; background:#0b211f }
+video { display:block; width:100%; height:100%; object-fit:contain; object-position:center }
+video::cue { font-family:"Segoe UI",Arial,sans-serif; font-size:93%; line-height:1.35; color:white; background:#071e1cef; text-shadow:0 1px 2px #0005 }
+.shade { display:none; position:absolute; inset:0; cursor:pointer; align-items:center; justify-content:center; background:radial-gradient(ellipse at center,#0b201f17,#0b201f25) }
+.player.ready .shade { display:flex }
+.orb { width:clamp(58px,6.2vw,88px); height:clamp(58px,6.2vw,88px); border-radius:50%; display:grid; place-items:center; background:#fffffff7; color:var(--ink); box-shadow:0 0 0 7px #11363134,0 6px 30px #102e2d26; transition:transform .18s ease,background .18s ease }
+.orb svg { width:40%; height:40%; padding-left:2px }
+.shade:hover .orb { transform:scale(1.055); background:white }
+.shade.hiddenOrb { background:transparent }
+.shade.hiddenOrb .orb { visibility:hidden }
+.overlay { position:absolute; left:50%; bottom:6%; max-width:94%; width:max-content; transform:translateX(-50%); color:white; background:#0b2321ee; padding:.35em .72em; line-height:1.3; font-size:clamp(13px,1.4vw,27px); text-align:center; pointer-events:none; border-radius:5px; white-space:pre-line }
+.overlay.error { bottom:36%; pointer-events:auto; background:#0b2321; max-width:90%; width:440px; font-size:1rem; padding:1.2em; border-radius:12px }
+.controls { padding:2px 17px 10px; position:relative; z-index:2; background:var(--bar); color:white; user-select:none }
+.controls :focus-visible,.shade:focus-visible { outline-color:var(--accent); outline-offset:-2px }
+.scrub { height:25px; position:relative; margin:0 5px; display:flex; align-items:center }
+.line,.fill { border-radius:6px; height:5px; position:absolute; width:100%; pointer-events:none; left:0; background:#506a67 }
+.fill { width:0; background:var(--accent) }
+.tick { position:absolute; background:var(--bar); width:3px; height:9px; top:-2px; margin-left:-1px }
+input[type=range] { appearance:none; -webkit-appearance:none; display:block; margin:0; padding:0; background:transparent; min-width:0; height:100%; border:0; position:relative }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; height:13px; width:13px; border-radius:50%; background:#fff; box-shadow:0 0 0 1px #0002 }
+input[type=range]::-moz-range-thumb { height:13px; width:13px; border:none; border-radius:50%; background:#fff }
+#seek { width:100%; z-index:1; border-radius:4px }
+.scrub:hover .line { height:7px }
+.scrub:hover .tick { top:-1px }
+.tip { position:absolute; bottom:100%; background:#0c2422eb; font-size:.83rem; width:max-content; max-width:100%; font-variant-numeric:tabular-nums; padding:6px 10px; border-radius:6px; pointer-events:none }
+.row { gap:3px; min-height:38px }
+.icon,.speed { position:relative; width:38px; height:38px; flex:0 0 auto; display:grid; place-items:center; border-radius:7px; font-size:.94rem }
+.icon:hover,.speed:hover,.icon:focus-visible,.speed:focus-within { background:#ffffff1a }
+.icon svg { width:22px; height:22px }
+.icon.jump svg { width:25px; height:25px }
+.icon[aria-pressed=true]:after { content:""; position:absolute; bottom:2px; width:17px; height:3px; background:var(--accent); border-radius:3px }
+.speed { width:51px; font-weight:600 }
+.speed select { position:absolute; inset:0; width:100%; height:100%; opacity:0 }
+.speed:focus-within { outline:2px solid var(--accent) }
+.speed option { color:var(--ink); background:white }
+.time { gap:7px; margin-left:9px; font-size:.9rem; font-variant-numeric:tabular-nums; white-space:nowrap }
+.duration { color:#bcd1cc }
+.spacer { flex:1 }
+.volume { width:clamp(48px,5vw,86px); height:34px; display:grid; align-items:center; position:relative; margin-right:12px }
+.volume .line { height:4px }
+.volume .fill { height:100%; width:100%; background:white }
+#volume { width:100% }
+#volume::-webkit-slider-thumb { height:11px; width:11px }
+.player:fullscreen { border-radius:0; background:#000; width:100%; height:100%; display:flex; flex-direction:column; justify-content:center }
+.player:fullscreen .screen { flex:1; min-height:0; aspect-ratio:auto; width:100%; background:#000 }
+.player:fullscreen .controls { position:absolute; inset:auto 0 0; padding-bottom:max(10px,env(safe-area-inset-bottom)); background:linear-gradient(transparent,#071818db 24px,#071818ef); padding-top:22px; transition:opacity .2s ease }
+.player:fullscreen .overlay { font-size:clamp(16px,2.1vw,40px) }
+.player:fullscreen:not(.idle) .overlay:not(.error) { bottom:max(10%,90px) }
+.player:fullscreen .overlay.error { font-size:1.15rem }
+.player:fullscreen.idle .screen { cursor:none }
+.player:fullscreen.idle .shade { cursor:none }
+.player:fullscreen.idle .controls { opacity:0; pointer-events:none }
+.rail { grid-area:side; background:var(--card); border:1px solid var(--rule); border-radius:var(--radius); position:relative; overflow:hidden }
+.railContent { display:flex; flex-direction:column; position:absolute; inset:0 }
+.tabs { border-bottom:1px solid var(--rule); flex:none; padding:0 14px; gap:8px }
+.tabs button { position:relative; flex:1; padding:16px 3px 15px; font-size:.95rem; font-weight:600; color:var(--sub) }
+.tabs button[aria-selected=true] { color:var(--green) }
+.tabs button[aria-selected=true]:after { content:""; position:absolute; bottom:-1px; height:3px; border-radius:3px; left:3px; right:3px; background:var(--green) }
+.tabs button:focus-visible,.entry:focus-visible { outline-offset:-3px }
+.scroll { overflow:auto; scrollbar-width:thin; scrollbar-color:#c5d3cd transparent; flex:1; min-height:0; padding:12px 10px }
+.entry { text-align:left; display:grid; width:100%; position:relative; border-radius:9px; grid-template-columns:16px 1fr; column-gap:10px; row-gap:3px; padding:12px 12px; color:var(--ink); line-height:1.32; font-size:.953rem; font-weight:600; align-items:start }
+.entry:hover { background:#f2f4ee }
+.entry[aria-current=true] { background:#e2f0e9; color:#00594e }
+.entry time { font-size:.775rem; font-weight:500; font-variant-numeric:tabular-nums; color:var(--sub); line-height:1.25 }
+.entry[aria-current=true] time { color:#00594e }
+.pin { grid-row:1/3; justify-self:center; width:11px; height:11px; margin-top:3px; border-radius:50%; border:2px solid #98ada6; background:var(--card); z-index:1 }
+.step:before,.step:after { content:""; background:#c9d6d0; width:2px; position:absolute; left:19px; top:0; height:20px }
+.step:after { top:20px; bottom:0; height:auto }
+.step:first-child:before,.step:last-child:after { display:none }
+.step.past .pin { border-color:#128376; background:#128376 }
+.step.past:before,.step.past:after,.step[aria-current=true]:before { background:#128376 }
+.step[aria-current=true] .pin { background:#d35620; box-shadow:0 0 0 2px #d35620; border-color:#fff }
+.lineCue { display:block; font-size:.94rem; font-weight:400; line-height:1.5; padding:10px 12px }
+.lineCue time { display:block; margin-bottom:4px; color:var(--green); font-weight:600 }
+.follow { flex:none; align-self:center; font-size:.86rem; font-weight:600; color:var(--green); margin:5px; padding:6px 12px }
+.follow:hover { text-decoration:underline }
+.copy { grid-area:copy; padding:clamp(16px,2.2vh,28px) 2px 0; display:flex; justify-content:space-between; align-items:flex-start; gap:24px }
+.chapterNo { color:var(--green); font-size:.713rem; letter-spacing:.13em; text-transform:uppercase; font-weight:700 }
+h2 { font:500 clamp(24px,2.25vw,36px)/1.16 Georgia,"Times New Roman",serif; margin:6px 0; letter-spacing:-.025em; color:#103c36 }
+.summary { color:var(--sub); max-width:85ch; font-size:clamp(.94rem,1.07vw,1.05rem) }
+.action { border:1px solid #afc4bb; padding:10px 14px; font-size:.91rem; font-weight:600; color:var(--green); border-radius:8px; gap:10px; flex:none; margin-top:18px }
+.hint { flex-wrap:wrap; gap:12px 22px; color:var(--sub); font-size:.82rem; margin-top:26px; border-top:1px solid var(--rule); padding:18px 0 0 }
+.hint span { white-space:nowrap }
+kbd { display:inline-block; font:600 .75rem "Segoe UI",Arial,sans-serif; color:var(--ink); background:var(--card); padding:2px 6px; border:1px solid #d5dfd9; border-bottom-width:2px; min-width:23px; text-align:center; border-radius:5px; margin-right:3px }
+@media(min-width:1500px) { .entry { padding-top:15px; padding-bottom:15px; font-size:1rem } .step:before { height:23px } .step:after { top:23px } }
+@media(max-height:760px) and (min-width:951px) { header { height:68px } .page { width:min(95%,calc(max(348px,100svh - 249px)*16/9 + var(--gap) + var(--rail))) } .copy { padding-top:16px } .entry { padding-block:10px } .step:before { height:18px } .step:after { top:18px } }
+@media(max-width:950px) {
+  .page { width:94% }
+  main { grid-template-columns:100%; grid-template-areas:"player" "copy" "side" }
+  .copy { padding:18px 0 21px }
+  .rail { height:clamp(295px,46svh,500px) }
+  .hint { display:none }
+  .action { margin-top:15px }
+}
+@media(max-width:680px) {
+  :root { --radius:12px }
+  header { gap:8px; height:66px }
+  .brand { gap:6px; font-size:20px }
+  .brand small { font-size:.68em; margin-left:4px; padding-left:10px }
+  .link.live { padding:8px 10px; font-size:.82rem }
+  .link.download span { display:none }
+  .links { gap:12px }
+  .controls { padding:1px 8px 7px }
+  .icon { width:35px; height:38px }
+  .speed { width:44px; font-size:.85rem }
+  .row { gap:0 }
+  .volume { display:none }
+  .time { font-size:.8rem; gap:4px; margin-left:5px }
+  .copy { display:block }
+  .summary { font-size:.93rem }
+  .action { width:max-content; padding:8px 12px; margin-top:12px }
+  .scrub { height:23px; margin:0 6px }
+}
+@media(max-width:460px) {
+  .page { width:calc(100% - 24px) }
+  .brand small { font-size:.62em }
+  .link.live { font-size:.79rem; padding:7px 8px; gap:3px }
+  .links { gap:9px }
+  .icon { width:33px }
+  .speed { width:39px }
+  .icon svg { width:20px }
+  .icon.jump svg { width:23px }
+  .time { font-size:.76rem; margin-left:3px }
+  .controls { padding-inline:5px }
+}
+@media(max-width:380px) { .brand small,.time .duration { display:none } .icon { width:32px } }
+@media(max-width:322px) { .icon { width:30px } .speed { width:34px } .links { gap:7px } }
+@media(prefers-reduced-motion:reduce) { * { transition:none!important; scroll-behavior:auto!important } }
+@media(forced-colors:active) { .entry[aria-current=true],.icon[aria-pressed=true],.tabs [aria-selected=true] { outline:2px solid Highlight; outline-offset:-2px } .line,.pin { border:1px solid ButtonText } }
+.shade.firstFrame { padding-left:48% }
+#captions.upper { top:7.5%;bottom:auto!important; height:fit-content }
+.resources{display:flex;flex-wrap:wrap;gap:10px 21px;margin:18px 0 12px;font-size:.86rem;font-weight:600;color:var(--green)}
+@media(max-width:680px){.resources{padding-top:16px;border-top:1px solid var(--rule)}}
+</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+ <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+ <symbol id="iPlay" viewBox="0 0 24 24"><path d="M5.5 3.8Q5.5 2 7.3 3L21 11q1.6 1 0 2L7.3 21q-1.8 1-1.8-.8Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="iPause" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><rect x="5" y="3" height="18" width="5" rx="1"/><rect x="14" y="3" height="18" width="5" rx="1"/></g></symbol>
+ <symbol id="iBack" viewBox="0 0 24 24"><path d="M8 1 4 5l4 4M4 5h9a8 8 0 1 1-8 9"/><path d="M9 12l1.5-1v5M16.5 13.5c0 3.5-3.5 3.5-3.5 0s3.5-3.5 3.5 0Z" stroke-width="1.25"/></symbol>
+ <symbol id="iNext" viewBox="0 0 24 24"><path d="M16 1l4 4-4 4m4-4h-9a8 8 0 1 0 8 9"/><path d="M7 12l1.5-1v5M14.5 13.5c0 3.5-3.5 3.5-3.5 0s3.5-3.5 3.5 0Z" stroke-width="1.25"/></symbol>
+ <symbol id="iSound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+ <symbol id="iMuted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9l6 6m0-6-6 6"/></symbol>
+ <symbol id="iCC" viewBox="0 0 24 24"><rect x="2" y="4.3" width="20" height="15.4" rx="3"/><path d="M10 10a2.5 2.5 0 1 0 0 4m8-4a2.5 2.5 0 1 0 0 4"/></symbol>
+ <symbol id="iFull" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+ <symbol id="iSmall" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+</defs></svg>
+<div class="page">
+ <header>
+  <h1 class="brand"><svg aria-hidden="true" viewBox="0 0 42 42"><path d="M7 32L18 10L32 32L36 8" stroke="#00796d" stroke-width="4"/><g fill="white" stroke="#043c38" stroke-width="3"><circle cx="7" cy="32" r="4"/><circle cx="18" cy="10" r="4"/><circle cx="32" cy="32" r="4"/></g><circle cx="36" cy="8" r="5" fill="#ca5423"/></svg>CondRoute <small>Guided tour</small></h1>
+  <div class="links">
+   <a class="link download" href="CondRoute.mp4" download aria-label="Download the MP4 video" title="Download the MP4 video"><svg aria-hidden="true"><use href="#down"/></svg><span>Download video</span></a>
+   <a class="link live" href="../" aria-label="Home, route explorer">← Home</a>
+  </div>
+ </header>
+ <main>
+  <section class="player" id="player" aria-label="CondRoute video player">
+   <div class="screen">
+    <video id="video" controls playsinline preload="metadata" poster="poster.jpg" aria-label="Five-minute narrated tour of the CondRoute website">
+     <source src="CondRoute.mp4" type="video/mp4">
+     <a href="CondRoute.mp4">Watch the MP4 video</a>
+    </video>
+    <button id="surface" class="shade" type="button" aria-label="Play guided tour" tabindex="-1">
+     <span class="orb"><svg aria-hidden="true"><use href="#iPlay"/></svg></span>
+    </button>
+    <div class="overlay" id="captions" hidden></div>
+    <div class="overlay error" id="error" role="status" hidden></div>
+   </div>
+   <div class="controls" id="controls" hidden>
+    <div class="scrub" id="scrub">
+     <div class="line" aria-hidden="true"><div class="fill" id="played"></div><div id="marks"></div></div>
+     <input id="seek" type="range" min="0" max="300" step="0.05" value="0" aria-label="Seek through the tour">
+     <output id="tip" class="tip" aria-hidden="true" hidden></output>
+    </div>
+    <div class="row">
+     <button type="button" class="icon" id="toggle" aria-label="Play" title="Play (K)" aria-keyshortcuts="k"><svg aria-hidden="true"><use href="#iPlay"/></svg></button>
+     <button type="button" class="icon jump" id="back" aria-label="Back 10 seconds" title="Back 10 seconds (J)" aria-keyshortcuts="j"><svg aria-hidden="true"><use href="#iBack"/></svg></button>
+     <button type="button" class="icon jump" id="forward" aria-label="Forward 10 seconds" title="Forward 10 seconds (L)" aria-keyshortcuts="l"><svg aria-hidden="true"><use href="#iNext"/></svg></button>
+     <div class="time" aria-hidden="true"><span id="elapsed">0:00</span><span class="duration">/</span><span class="duration" id="duration">5:00</span></div>
+     <div class="spacer"></div>
+     <button type="button" class="icon" id="mute" aria-label="Mute" title="Mute (M)" aria-keyshortcuts="m"><svg aria-hidden="true"><use href="#iSound"/></svg></button>
+     <div class="volume"><div class="line" aria-hidden="true"><div id="level" class="fill"></div></div><input type="range" id="volume" min="0" max="1" value="1" step=".05" aria-label="Volume"></div>
+     <button type="button" class="icon" id="cc" aria-pressed="false" aria-label="English captions" title="English captions (C)" aria-keyshortcuts="c"><svg aria-hidden="true"><use href="#iCC"/></svg></button>
+     <label class="speed" title="Playback speed"><span id="speedText">1×</span>
+      <select aria-label="Playback speed" id="speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select>
+     </label>
+     <button type="button" class="icon" id="expand" aria-label="Full screen" title="Full screen (F)" aria-keyshortcuts="f"><svg aria-hidden="true"><use href="#iFull"/></svg></button>
+    </div>
+   </div>
+  </section>
+  <aside class="rail" id="rail" aria-label="Tour navigation" hidden>
+   <div class="railContent">
+    <div class="tabs" role="tablist" aria-label="Navigation">
+     <button type="button" id="chapterTab" role="tab" aria-selected="true" aria-controls="chapters">Chapters</button>
+     <button type="button" id="textTab" role="tab" aria-selected="false" aria-controls="transcript" tabindex="-1">Transcript</button>
+    </div>
+    <div class="scroll" id="chapters" role="tabpanel" aria-labelledby="chapterTab"></div>
+    <div class="scroll" id="transcript" role="tabpanel" aria-labelledby="textTab" hidden></div>
+    <button type="button" id="follow" class="follow" hidden>Return to current line</button>
+   </div>
+  </aside>
+  <section class="copy" id="copy" hidden aria-labelledby="title">
+   <div><p class="chapterNo" id="number"></p><h2 id="title"></h2><p id="summary" class="summary"></p></div>
+   <a id="open" class="action" target="_blank" rel="noopener" href="https://jtzach.github.io/CondRoute/"><span id="openLabel">Explore this view</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+  </section>
+ </main>
+ <noscript><p>Use your browser’s video controls or <a href="captions.vtt">read the English captions</a>.</p></noscript>
+ <footer class="hint" id="hint" aria-label="Keyboard shortcuts" hidden>
+  <span><kbd>Space</kbd> Play or pause</span><span><kbd>←</kbd><kbd>→</kbd> Skip 10 seconds</span>
+  <span><kbd>C</kbd> Captions</span><span><kbd>M</kbd> Mute</span><span><kbd>F</kbd> Full screen</span>
+  
+ </footer>
+<nav class="resources" aria-label="Study resources"><a href="explorer/">800 requests</a><a href="ablation/">Ablation tables</a><a href="../results.html">Results</a><a href="Transcript.txt">Transcript</a><a href="credits.txt">Sources &amp; credits</a></nav>
+</div>
+<script src="chapters.js"></script>
+<script src="player.js"></script>
+</body>
+</html>
