@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Street photographs · CondRoute</title>
+<meta name="description" content="Inspect the pedestrian photographs, measurements and visual annotations behind the CondRouteBench route comparisons.">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<header class="cr-bar"><div class="cr-wrap"><a class="cr-brand" href="index.html" aria-label="CondRoute home"><svg aria-hidden="true" viewBox="0 0 42 42" width="36" height="36"><path d="M7 32L18 10L32 32L36 8" stroke="#00796d" fill="none" stroke-width="4"/><g fill="white" stroke="#043c38" stroke-width="3"><circle cx="7" cy="32" r="4"/><circle cx="18" cy="10" r="4"/><circle cx="32" cy="32" r="4"/></g><circle cx="36" cy="8" r="5" fill="#ca5423"/></svg>CondRoute</a>
+<nav class="cr-nav" aria-label="Site navigation"><a href="index.html">Home</a><a href="personas.html">Personas</a><a href="results.html">Results</a><a href="photos.html" aria-current="page">Photos</a><a href="seoul/index.html">Seoul atlas</a></nav>
+<a class="cr-code" href="https://github.com/jtzach/CondRoute/tree/codex/condroute-revision-2026-12" target="_blank" rel="noopener">Code &amp; data ↗</a></div></header>
+
+<main id="gallery">
+  <div class="gl-intro">
+    <div>
+      <p class="gl-eyebrow">Street evidence</p>
+      <h1>Photo gallery</h1>
+      <p class="gl-lead">Explore measured sidewalks in Seoul and human-labeled street scenes from SANPO and WalkScapes. Open a photo to see how its labels affect a route.</p>
+    </div>
+    <a class="gl-creditlink" href="#credits">Image credits and licenses ↓</a>
+  </div>
+  <div class="gl-controls">
+    <div class="gl-sources" id="gl-sources" role="group" aria-label="Photo collection"></div>
+    <div class="gl-fields">
+      <label class="gl-search"><span>Find a photo</span><input id="gl-search" type="search" autocomplete="off" placeholder="Search photo ID or frame"></label>
+      <label><span>Street condition</span><select id="gl-condition"></select></label>
+      <label><span>First map assignment</span><select id="gl-assignment">
+        <option value="">All photos</option><option value="mapped">Used on a map</option><option value="pool">Outside first assignment</option>
+      </select></label>
+      <button id="gl-reset" class="gl-reset" type="button">Reset filters</button>
+    </div>
+  </div>
+  <div class="gl-bar">
+    <p id="gl-count" role="status"></p>
+    <div id="gl-top" class="gl-bar-actions"></div>
+  </div>
+  <noscript>Turn on JavaScript to view and filter the photographs.</noscript>
+  <div id="gl-cards" class="gl-cards"></div>
+  <div id="gl-pages" class="gl-pages" role="group" aria-label="Photo pages"></div>
+
+  <section id="credits" aria-labelledby="gl-credits-title">
+    <p class="gl-eyebrow">Sources and reuse</p>
+    <h2 id="gl-credits-title">Image credits and licenses</h2>
+    <p>These are resized, recompressed previews for noncommercial research. The sources apply privacy blurring. We selected photographs and frames, removed embedded metadata and summarized the annotations. A map link shows where we placed a photograph on a controlled graph for the first assignment. The <a href="seoul/index.html">Seoul atlas</a> shows the survey locations.</p>
+    <div class="gl-licenses">
+      <article><h3>Seoul</h3><p><a href="https://doi.org/10.5281/zenodo.22908353">Seoul Sidewalk Accessibility Image Dataset</a>, Seung Jae Lieu et al. (2026). Field measurements and pavement grades from three raters.</p><a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></article>
+      <article><h3>SANPO-Real</h3><p><a href="https://github.com/google-research-datasets/sanpo_dataset">SANPO</a>, Sagar M. Waghmare et al. (2025). Human-annotated frames from real pedestrian recordings.</p><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></article>
+      <article><h3>WalkScapes</h3><p><a href="https://doi.org/10.3390/app16199781">WalkScapes Dataset</a>, © 2026 Kacper Chabros et al. Polish street views with human-refined masks. For <a href="https://github.com/KNSyNAPS-org/walkscapes-dataset/blob/main/TERMS_OF_USE.md">noncommercial use</a> only.</p><a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></article>
+    </div>
+    <p class="gl-note">The <a href="index.html?source=Kypseli">Kypseli replay</a> retains 36 original <a href="https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data">Mapillary</a> image anchors. The archived records lack individual photo credits, so these images are omitted here. Street geometry © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.</p>
+  </section>
+
+  <dialog id="gl-dialog" aria-labelledby="gl-name">
+    <div class="gl-tools">
+      <button type="button" class="gl-icon" id="gl-close" aria-label="Close photo" title="Close photo (Esc)" autofocus>×</button>
+      <span id="gl-position" role="status"></span>
+      <button type="button" id="gl-zoom" class="gl-zoom" aria-pressed="false">Enlarge</button>
+      <button type="button" id="gl-prev" class="gl-icon" aria-label="Previous photo" title="Previous photo (←)">←</button>
+      <button type="button" id="gl-next" class="gl-icon" aria-label="Next photo" title="Next photo (→)">→</button>
+    </div>
+    <div class="gl-focus">
+      <button class="gl-visual" id="gl-visual" type="button" aria-label="Toggle photo size"><img id="gl-image" alt="" decoding="async"></button>
+      <div class="gl-detail" id="gl-detail"></div>
+    </div>
+  </dialog>
+</main>
+<footer class="cr-end"><div><strong>CondRouteBench</strong> · Noncommercial research demonstration. Simulated choices cannot establish safe passage.</div><div><a href="photos.html#credits">Photo credits &amp; licenses</a> · <a href="https://github.com/jtzach/CondRoute/raw/refs/heads/codex/condroute-revision-2026-12/CondRoute_replay.zip">Download study ZIP</a></div></footer>
+
+<script src="photos.js"></script>
+<script src="gallery.js"></script>
+<script src="browse.js"></script>
+</body>
+</html>

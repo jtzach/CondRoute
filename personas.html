@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Personas and tests · CondRoute</title><link rel="stylesheet" href="common.css"><link rel="stylesheet" href="people.css"></head><body>
+<header class="cr-bar"><div class="cr-wrap"><a class="cr-brand" href="index.html" aria-label="CondRoute home"><svg aria-hidden="true" viewBox="0 0 42 42" width="36" height="36"><path d="M7 32L18 10L32 32L36 8" stroke="#00796d" fill="none" stroke-width="4"/><g fill="white" stroke="#043c38" stroke-width="3"><circle cx="7" cy="32" r="4"/><circle cx="18" cy="10" r="4"/><circle cx="32" cy="32" r="4"/></g><circle cx="36" cy="8" r="5" fill="#ca5423"/></svg>CondRoute</a>
+<nav class="cr-nav" aria-label="Site navigation"><a href="index.html">Home</a><a href="personas.html" aria-current="page">Personas</a><a href="results.html">Results</a><a href="photos.html">Photos</a><a href="seoul/index.html">Seoul atlas</a></nav>
+<a class="cr-code" href="https://github.com/jtzach/CondRoute/tree/codex/condroute-revision-2026-12" target="_blank" rel="noopener">Code &amp; data ↗</a></div></header>
+
+<main id="guide">
+<div class="purpose"><div><div class="over">20 authored pedestrian profiles</div><h1>Who is walking?</h1></div><p>Five access profiles use Seoul measurements. Five visual profiles run on both SANPO and WalkScapes. The original ten Kypseli profiles use a mapped network in Athens.</p></div>
+<section class="process"><article><b>01</b><h2>Read the request</h2><p>Each persona is a written test scenario. A requirement removes streets that fail it. A preference adds a cost when a condition is missed.</p></article><article><b>02</b><h2>Find the path</h2><p>Time-only Dijkstra ignores the request. The persona route uses Dijkstra with the request and measured or predicted street attributes. Both use the same endpoints.</p></article><article><b>03</b><h2>Check the decision</h2><p>We use the reference attributes to check feasibility and cost on ten trips per profile. A correct answer finds a lowest-cost route or identifies an impossible trip.</p></article></section>
+<div class="settings">
+<div id="tabs" role="group" aria-label="Photograph collection"></div>
+<label>Street attributes<select id="pickModel"></select></label>
+</div>
+<p id="guideNote"></p>
+<div class="readkey"><b>Ten trips per row</b><span><i class="optimal">✓</i> Best cost</span><span><i class="correct_no_route">∅</i> Correct no route</span><span><i class="costlier">+</i> Extra cost</span><span><i class="constraint_violation">!</i> Violation</span><span><i class="false_no_route">×</i> Missed route</span><span><i class="missing">?</i> Missing input</span></div>
+<p class="picktip">Choose a numbered tile to open the corresponding trip. Each total counts the two correct outcomes.</p>
+<div id="cards"></div>
+<h2 class="extra">What counts as a preference?</h2>
+<p>On the controlled maps we charge travel time plus a penalty. A 10-minute street that misses one of two preferences costs 12.5 at the study weight of 0.50. If that street fails a hard condition it cannot be selected, regardless of travel time. The explorer also lets you try other weights.</p>
+<p>The study fixes authored plans to isolate perception in these comparisons. In Kypseli, the original plans and street predictions are replayed together with their fixed weights. All verification uses the study’s reference rules. There are no independent human ratings of the complete routes.</p><a href="results.html">See the language, perception and routing tests →</a>
+</main>
+<footer class="cr-end"><div><strong>CondRouteBench</strong> · Noncommercial research demonstration. Simulated choices cannot establish safe passage.</div><div><a href="photos.html#credits">Photo credits &amp; licenses</a> · <a href="https://github.com/jtzach/CondRoute/raw/refs/heads/codex/condroute-revision-2026-12/CondRoute_replay.zip">Download study ZIP</a></div></footer>
+
+<script src="cases.js"></script><script src="engine.js"></script><script src="profiles.js"></script><script src="people.js"></script></body></html>
