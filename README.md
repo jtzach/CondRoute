@@ -4,7 +4,13 @@
 
 Can a pedestrian ask for a greener walk or a minimum sidewalk width and get a route that respects the request? CondRoute separates three steps. It interprets a request, estimates street attributes and runs a shortest-path solver. That separation lets us trace a bad decision to a particular observation.
 
-### Try a trip
+### [Compare routes in the live demo](https://jtzach.github.io/CondRoute/)
+
+Choose a map, tick Dijkstra and any combination of personas, then inspect the streets where their routes diverge. The [persona guide](https://jtzach.github.io/CondRoute/personas.html) explains each request. The [results dashboard](https://jtzach.github.io/CondRoute/results.html) lets you follow individual decisions back to the route.
+
+Browse [1,255 street photographs and their credits](https://jtzach.github.io/CondRoute/photos.html#credits) and [the Seoul photo atlas](https://jtzach.github.io/CondRoute/seoul/). This noncommercial [site](https://github.com/jtzach/CondRoute/tree/gh-pages) includes resized previews from the three pedestrian collections. Kypseli retains the original routes, street attributes and image IDs. The 36 Mapillary photographs are omitted online because the archive lacks individual credits.
+
+### Replay without photos
 
 [Download the replay ZIP](CondRoute_replay.zip), extract it and open **demo/index.html** in a browser. The same [standalone demo](docs/index.html) is in this branch. Download the HTML to run it locally, or serve the docs directory as a static site. It runs offline with no API key. Keep docs/seoul next to the HTML for the [mapped coverage study](docs/seoul/index.html).
 
