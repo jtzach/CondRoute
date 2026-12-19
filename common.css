@@ -3,16 +3,45 @@
 @media(max-width:715px){.cr-bar .cr-wrap{padding-top:10px;display:grid;grid-template-columns:1fr auto;gap:2px}.cr-nav{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:6px}.cr-nav a{font-size:clamp(11px,3.35vw,14px);padding:11px 0 9px}.cr-end div:last-child{flex-shrink:1}.cr-bar .cr-brand{gap:5px}}
 @media(max-width:365px){.cr-bar .cr-wrap{padding-inline:10px}.cr-nav{gap:4px}}
 
-/* Keep the tour visible without loading media on the route pages. */
-.cr-actions{display:flex;align-items:center;gap:12px}
-.cr-bar a.cr-tour{background:#006b5d;color:white;border:1px solid #006b5d;border-radius:22px;font-size:14px;font-weight:650;gap:8px;line-height:1.35;padding:9px 15px}
-.cr-bar .cr-tour:hover{background:#103937;border-color:#103937}
-.cr-tour .cr-clock{font:550 12px/1.1 system-ui;color:#d4fcf3;border-left:1px solid #ffffff69;padding-left:9px;font-variant-numeric:tabular-nums}
-.cr-actions a.cr-code{font-size:13px;border-color:#bbcfcb}
-.cr-tour span::first-letter{text-transform:uppercase}
-@media(max-width:1050px){.cr-bar .cr-wrap{gap:12px;padding-inline:20px}.cr-nav{gap:16px}.cr-actions{gap:8px}.cr-actions .cr-code span{display:none}.cr-bar a.cr-tour{padding:8px 11px;font-size:13px}}
-@media(max-width:905px){.cr-bar .cr-wrap{font-size:13px}.cr-bar .cr-brand{font-size:21px}.cr-nav{gap:12px}.cr-long{display:none}.cr-bar a.cr-tour{padding:8px 11px;gap:6px}.cr-bar .cr-actions a.cr-code{padding:8px 10px;font-size:12px}}
-@media(max-width:795px){.cr-bar .cr-wrap{display:grid;grid-template-columns:1fr auto;gap:2px;padding:10px 18px 0}.cr-nav{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:6px}.cr-nav a{padding:12px 0 10px}.cr-long{display:inline}.cr-actions a.cr-code span{display:inline}.cr-bar .cr-brand{gap:6px}}
-@media(max-width:520px){.cr-actions a.cr-code span,.cr-long{display:none}.cr-bar .cr-wrap{padding-inline:13px}.cr-bar .cr-brand{font-size:20px}.cr-bar a.cr-tour{padding:7px 10px;gap:5px}}
-@media(max-width:367px){.cr-bar .cr-wrap{padding-inline:9px}.cr-bar .cr-brand{font-size:17px;gap:4px}.cr-bar .cr-brand svg{width:24px;height:24px}.cr-actions{gap:5px}.cr-bar a.cr-tour,.cr-bar .cr-actions a.cr-code{padding:7px 8px;font-size:12px}.cr-tour .cr-clock{font-size:11px;padding-left:5px}.cr-nav{gap:4px}}
+
+/* The demo stays centered independently of the brand and navigation widths. */
+.cr-bar .cr-wrap{
+  display:grid;grid-template-columns:1fr auto 1fr;
+  grid-template-areas:"brand demo menu";column-gap:20px;row-gap:0;
+}
+.cr-bar .cr-brand{grid-area:brand;justify-self:start}
+.cr-bar .cr-code{grid-area:brand;justify-self:start;margin-left:182px}
+.cr-bar .cr-nav{grid-area:menu;justify-self:end;gap:clamp(16px,1.9vw,29px)}
+.cr-bar .cr-nav a{padding:30px 0 27px}
+.cr-bar .cr-tour{
+  grid-area:demo;justify-self:center;justify-content:center;gap:13px;
+  min-height:58px;padding:10px 24px 10px 14px;border-radius:32px;
+  background:#00685b;color:#fff;box-shadow:0 3px 8px #003d341c;
+  font:700 20px/1.2 system-ui,sans-serif;letter-spacing:-.4px;
+}
+.cr-bar .cr-tour:hover,.cr-bar .cr-tour:focus-visible{background:#103937;color:#fff}
+.cr-tour .cr-clock{
+  border-left:1px solid #ffffff63;padding-left:14px;color:#edfffb;
+  font:600 16px/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0;
+}
+@media(max-width:1110px){
+  .cr-bar .cr-wrap{grid-template-areas:"brand demo code" "menu menu menu";padding:10px 20px 0}
+  .cr-bar .cr-code{grid-area:code;justify-self:end;margin:0}
+  .cr-bar .cr-nav{justify-self:center;gap:clamp(22px,6vw,65px)}
+  .cr-bar .cr-nav a{padding:11px 0 10px}
+  .cr-bar .cr-tour{min-height:54px;font-size:19px;padding-block:9px}
+}
+@media(max-width:674px){
+  .cr-bar .cr-wrap{grid-template-columns:auto auto;grid-template-areas:"brand code" "menu menu" "demo demo";padding:10px 14px 12px;column-gap:6px}
+  .cr-bar .cr-nav{justify-content:space-between;justify-self:stretch;gap:5px}
+  .cr-bar .cr-tour{width:min(100%,360px);margin-top:9px;padding:8px 15px;min-height:52px;gap:13px}
+  .cr-bar .cr-tour svg{width:32px;height:32px}
+  .cr-tour .cr-clock{font-size:15px}
+}
+@media(max-width:367px){
+  .cr-bar .cr-wrap{padding-inline:10px}
+  .cr-bar .cr-brand{font-size:19px}
+  .cr-bar .cr-code{font-size:11px;padding:7px 9px}
+  .cr-bar .cr-nav{gap:4px}
+}
 #results .cr-links{display:flex;flex-wrap:wrap;gap:9px 24px;margin:12px 0 22px}#results .cr-links a{font:600 14px/1.4 system-ui;color:#00665b;text-decoration:underline;text-underline-offset:3px}#results .cr-links a:hover{color:#aa3e0c}
