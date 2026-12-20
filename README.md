@@ -14,7 +14,7 @@ CondRoute translates a walking request into requirements and preferences. It use
 
 CondRouteBench brings together **250 routing tasks and 1,291 street images**. Each task pairs a pedestrian profile with a start and destination. Select a track to open its interactive map.
 
-[![The four CondRouteBench tracks and a worked example showing how an optimal path, a detour, a blocked shortcut and a correct no-route report are scored](media/condroutebench.jpg)](https://jtzach.github.io/CondRoute/#scoring)
+[![Four CondRouteBench tracks and one detour. The orange route is wide enough but costs 12 against a minimum of 10. It scores zero and costs 20% extra.](media/condroutebench.jpg)](https://jtzach.github.io/CondRoute/#scoring)
 
 [Explore the scoring example](https://jtzach.github.io/CondRoute/#scoring) · Illustrations depict the tracks. The experiments use measured or annotated data from the source collections and spatial priors for Kypseli.
 
