@@ -1,7 +1,12 @@
 'use strict';
 const names={reference:'Reference observations',astra:'GPT-6.3 Astra',gpt5:'GPT-5',mini:'GPT-5-mini',gemma:'Gemma 3 4B',segformer_b0:'SegFormer-B0',hog_svm:'HOG + HSV / SVM',clip:'CLIP + logistic',measured:'Measured geometry only','measured+astra':'Geometry + Astra grade','measured+gpt5':'Geometry + GPT-5 grade','measured+mini':'Geometry + Mini grade','measured+gemma':'Geometry + Gemma grade','measured+hog_svm':'Geometry + SVM grade','measured+clip':'Geometry + CLIP grade','gpt-5':'GPT-5','gpt-5-mini':'GPT-5-mini','qwen3-vl-235b':'Qwen3-VL-235B','gemma3-4b-fbf':'Gemma 3 4B (FBF)'};
-const sourceLabels={Seoul:'Seoul · accessibility',SANPO:'SANPO · visual comfort',WalkScapes:'WalkScapes · Poland',Kypseli:'Kypseli · Athens'};
-const note={Seoul:'Seoul measurements on a synthetic map. Which detours make the walk accessible? Try the wheelchair and gentle-gradient profiles together.',SANPO:'Human-annotated walking footage on a synthetic map. Compare streets with more greenery, fewer vehicles or different levels of activity.',WalkScapes:'Polish street photographs with human-refined masks on a synthetic map. Compare visual preferences on the same ten layouts.',Kypseli:'Original Athens network, ten trips and ten personas. Stored model runs use fixed weights. Reference conditions come from spatial priors.'};
+const sourceLabels={Seoul:'Seoul · accessibility',SANPO:'SANPO-Real · visual comfort',WalkScapes:'WalkScapes · Poland',Kypseli:'Kypseli · Athens'};
+const note={
+ Kypseli:'Athens · Compare ten profiles on the mapped Kypseli network. Mapillary IDs locate the observations. Spatial priors define the reference.',
+ Seoul:'Seoul · Test sidewalk width, slope and paving on ten synthetic maps. Select a street to inspect its measurements.',
+ WalkScapes:'Poland · Explore how greenery, vehicles and people change a route on the ten synthetic maps. People refined the image masks.',
+ SANPO:'SANPO-Real · Try the same visual preferences on ten synthetic maps using hand-labeled frames from pedestrian videos.'
+};
 const alerts={optimal:'Optimal',costlier:'Extra cost',constraint_violation:'Violation',false_no_route:'Missed route',correct_no_route:'No route ✓',missing:'Missing data'};
 const peopleFor=s=>s==='Kypseli'?d.ky.people:Object.fromEntries(Object.entries(d.people).filter(([k])=>k[0]===(s==='Seoul'?'A':'C')));
 const modelsFor=s=>{let ids=s==='Kypseli'?Object.keys(d.ky.trips.map_01.routes.P01):Object.keys(Object.values(d.evidence[s])[0].flags);return Object.fromEntries(Object.entries(names).filter(([id])=>ids.includes(id)))};

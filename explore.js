@@ -17,12 +17,13 @@ function source(preset=false){
   opt($('map'),Object.fromEntries(Object.keys(d.maps).map(x=>[x,(ky?'Trip ':'Map ')+x.slice(-2)])),preset&&Object.hasOwn(d.maps,param.get('map'))?param.get('map'):base);
   const mm=modelsFor(s),asked=param.get('method');
   opt($('model'),mm,preset&&Object.hasOwn(mm,asked)?asked:'reference');
-  k=preset&&Object.hasOwn(people,param.get('profile'))?param.get('profile'):keys()[0];
+  k=preset&&Object.hasOwn(people,param.get('profile'))?param.get('profile'):(ky?'P02':s==='SANPO'?'C4':keys()[0]);
   selected=new Set(['time',k,k===keys()[2]?keys()[1]:keys()[2]]);
   if(preset&&param.has('show')){
     const checked=param.get('show').split(',').filter(x=>order().includes(x));
     if(checked.length)selected=new Set(checked);
   }
+  document.querySelectorAll('[data-track]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.track===s)));
   $('weight').hidden=ky;$('subtitle').textContent=note[s];
   if(preset&&['0','0.25','0.5','1'].includes(param.get('weight')))$('penalty').value=param.get('weight');
   if(preset&&asked==='time')selected=new Set(['time']);
@@ -148,7 +149,7 @@ function inspect(){
   const images=photosFor(edge).map(i=>'<button class="preview" title="Enlarge photograph"><img alt="Street photograph for '+edge+'" data-photoid="'+escapes(i)+'"><span>Enlarge ↗</span></button>').join('');
   if(ky){
     const attrs=d.ky.truth[edge];
-    panel.innerHTML='<div>'+(d.kyPics?images:'')+'<h3>Kypseli · original street anchors</h3><p>'+photosFor(edge).join(' · ')+'</p><p>The 36 Mapillary observations are reused across 153 segments. The original spatial priors determine the reference attributes.'+(d.kyPics?'':' Individual photographer links are missing from the archive, so this public view shows their IDs.')+'</p>'+chips+'</div><div class="kytruth">'+Object.entries(attrs).map(([field,value])=>'<div class="field"><span>'+field.replaceAll('_',' ')+'</span><strong>'+String(value).replaceAll('_',' ')+'</strong></div>').join('')+'</div>';
+    panel.innerHTML='<div>'+(d.kyPics?images:'')+'<h3>Kypseli · Mapillary image IDs</h3><p>'+photosFor(edge).join(' · ')+'</p><p>The 36 Mapillary observations are reused across 153 segments. Spatial priors determine the reference attributes.'+(d.kyPics?'':' Individual photographer links are missing from the archive, so this public view shows their IDs.')+'</p>'+chips+'</div><div class="kytruth">'+Object.entries(attrs).map(([field,value])=>'<div class="field"><span>'+field.replaceAll('_',' ')+'</span><strong>'+String(value).replaceAll('_',' ')+'</strong></div>').join('')+'</div>';
   }else{
     const v=d.evidence[s][id],raw=v.ref,truth=v.flags.reference,bits=changes[edge]??v.flags[method],isRef=method==='reference',editable=!isRef&&bits!=null;
     const labels=s==='Seoul'?['Width ≥ 1.5 m','Width ≥ 2 m','Running slope ≤ 3°','Cross slope ≤ 2°','Pavement grade A']:['Greenery ≥ 15%','Vehicles ≥ 1%','People ≥ 1%'];
@@ -178,6 +179,11 @@ function inspect(){
 }
 opt($('source'),sourceLabels,param.get('source')||'Seoul');source(true);
 $('source').onchange=()=>source();
+document.querySelectorAll('[data-track]').forEach(btn=>btn.addEventListener('click',()=>{
+  if(btn.dataset.track===s)return;
+  $('source').value=btn.dataset.track;
+  source();
+}));
 for(let id of ['map','model'])$(id).onchange=()=>refresh();
 $('penalty').onchange=()=>draw();
 $('all').onclick=()=>{selected=new Set(order());draw()};

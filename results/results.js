@@ -2,11 +2,12 @@
 'use strict';
 const area=document.getElementById('results'), d=window.CondRouteResults;
 const tabs=Object.fromEntries(Object.entries(d.cols).map(([k,[headers,...rows]])=>[k,rows.map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]])))]));
+const trackNames={Seoul:'Seoul',SANPO:'SANPO-Real',WalkScapes:'WalkScapes (Poland)',Kypseli:'Kypseli (Athens)'};
 const views={
  SANPO:['Visual comfort','336 frames from 40 recordings with hand-drawn masks.','astra'],
  WalkScapes:['Visual comfort','405 Polish street scenes with human-refined masks.','segformer_b0'],
  Seoul:['Accessibility','514 sidewalk observations with field measurements and pavement grades.','astra'],
- Kypseli:['Mapped case','36 photos on a street network in Athens. The reference uses the original spatial priors.','qwen3-vl-235b']
+ Kypseli:['Mapped network','36 Mapillary images on a pedestrian network. Spatial priors provide the reference attributes.','qwen3-vl-235b']
 };
 const labels={time:'Dijkstra · time only',reference:'Reference inputs',astra:'GPT-6.3 Astra',mini:'GPT-5-mini',gpt5:'GPT-5',gemma:'Gemma 3 4B',hog_svm:'HOG + HSV / SVM',clip:'CLIP + logistic',segformer_b0:'SegFormer-B0',hog_transfer:'SVM from Poland',excess_rgb:'RGB rule · C1 only',segformer_jpeg:'SegFormer · JPEG',segformer_motor:'SegFormer · motor only',measured:'Measured geometry',keywords:'Keyword rules',templates:'Templates',gemma_unwrapped:'Gemma · remove fences',gemma_strict_repeat:'Gemma · strict repeat',direct:'GPT-5 · minimal',low:'GPT-5 · low',medium:'GPT-5 · medium',keyword_reference_images:'Rules + reference images','gemma3-4b-fbf':'Gemma 3 4B (FBF)','gpt-5':'GPT-5','gpt-5-mini':'GPT-5-mini','qwen3-vl-235b':'Qwen3-VL-235B',mini_svm:'GPT-5-mini + SVM',gemma_svm:'Gemma + SVM'};
 function name(m){
@@ -40,7 +41,7 @@ function overview(){
  return sources.map(v=>{
  const rows=tabs.primary.filter(r=>r.set===v&&choices(v).includes(r.method)),t=rows.find(r=>r.method==='time'),best=Math.max(...rows.map(r=>r.correct));
  const lead=rows.filter(r=>r.correct===best).map(r=>name(r.method)).join(' & ');
- return '<button class="r-sample" data-source="'+v+'" aria-pressed="'+(v===s)+'"><span class="r-where">'+(v==='SANPO'?'SANPO-Real':v)+' <span>↘</span></span><small>'+views[v][0]+'</small><span class="r-tally">'+t.correct+' <i>→</i> <b>'+best+'</b><small> / '+t.n+'</small></span><small>'+lead+'</small></button>';
+ return '<button class="r-sample" data-source="'+v+'" aria-pressed="'+(v===s)+'"><span class="r-where">'+trackNames[v]+' <span>↘</span></span><small>'+views[v][0]+'</small><span class="r-tally">'+t.correct+' <i>→</i> <b>'+best+'</b><small> / '+t.n+'</small></span><small>'+lead+'</small></button>';
  }).join('');
 }
 function render(){
@@ -49,15 +50,15 @@ function render(){
  if(!people(s).includes(ac))ac=people(s)[0];
  if(p)ac=p;
  area.innerHTML='<div class="r-intro"><div><div class="r-eyebrow">CondRouteBench &nbsp; / &nbsp; Results</div><h1>Which routes met the request?</h1></div><a class="r-replay" href="https://github.com/jtzach/CondRoute/raw/refs/heads/codex/condroute-revision-2026-12/CondRoute_replay.zip">↓ &nbsp; Full study &amp; replay</a></div>'+
- '<p class="r-lead">Choose a study. Each card compares time-only Dijkstra with the highest-scoring main method across all personas. The reference serves as the answer key.</p><div class="cr-links"><a href="tour/explorer/">Compare 800 scripted requests →</a><a href="tour/ablation/">See all ablations →</a><a href="tour/?chapter=7">Watch the results chapter →</a></div>'+
+ '<p class="r-lead">CondRouteBench covers 250 routing tasks and 1,291 street images. Choose a track. Each card compares time-only Dijkstra with the highest-scoring main method across all profiles in that track.</p><div class="cr-links"><a href="tour/explorer/">Compare 800 scripted requests →</a><a href="tour/ablation/">See all ablations →</a><a href="tour/?chapter=7">Watch the results chapter →</a></div>'+
  '<div class="r-sources">'+overview()+'</div>'+
- '<section class="r-panel"><div class="r-head"><div><h2>'+s+' <span>·</span> '+views[s][0].toLowerCase()+'</h2><p class="r-note">'+views[s][1]+' '+(s==='Kypseli'?'Ten trips × ten personas.':'Ten synthetic maps × five personas. The first draw assigns 336 photos to 336 edges with preference weight 0.5.')+'</p></div>'+
+ '<section class="r-panel"><div class="r-head"><div><h2>'+trackNames[s]+' <span>·</span> '+views[s][0].toLowerCase()+'</h2><p class="r-note">'+views[s][1]+' '+(s==='Kypseli'?'Ten trips × ten personas.':'Ten synthetic maps × five personas. The first draw assigns 336 photos to 336 edges with preference weight 0.5.')+'</p></div>'+
  choose('profile','Persona',opt('','All '+people(s).length+' personas',p)+people(s).map(k=>opt(k,k+' · '+d.people[k].name,p)).join(''))+'</div>'+
  (p?'<p class="r-request">“'+esc(d.people[p].request)+'”</p>':'')+
  '<div class="r-body"><div id="r-rank"></div><div id="r-summary" aria-live="polite"></div></div>'+
- '<p class="r-note r-caption">A correct decision is '+(s==='Kypseli'?'the original reference path':'a path with the lowest feasible reference cost')+' or a correct report that no route exists. Missing outputs count against the method. '+(s==='Kypseli'?'The model rows use predicted street attributes and plans. Rules use reference attributes.':'All rows use Dijkstra. Time alone ignores the persona. The other rows use the authored request with different sources of street evidence.')+'</p></section>'+
+ '<p class="r-note r-caption">A correct decision is '+(s==='Kypseli'?'the reference path for the trip and persona':'a path with the lowest feasible reference cost')+' or a correct report that no route exists. Missing outputs count against the method. '+(s==='Kypseli'?'The model rows use predicted street attributes and plans. Rules use reference attributes.':'All rows use Dijkstra. Time alone ignores the persona. The other rows use the authored request with different sources of street evidence.')+'</p></section>'+
  '<section class="r-panel" id="r-trips"></section>'+
- '<section class="r-panel"><div class="r-eyebrow">Study details</div><div id="r-nav" class="r-nav"></div><div id="r-detail"></div></section>'+
+ '<section class="r-panel"><div class="r-eyebrow">Track details</div><div id="r-nav" class="r-nav"></div><div id="r-detail"></div></section>'+
  '<footer class="r-foot"><strong>Research use</strong><span>Measurements and human annotations describe street features. The requests are authored and a solver computes reference paths. No independent panel graded routes.</span><a href="https://github.com/jtzach/CondRoute/tree/codex/condroute-revision-2026-12">Code &amp; attribution ↗</a></footer>';
  scores();trips();details();
 }
@@ -116,7 +117,7 @@ function methodTab(){
  outcomesTable(primary)+'<p class="r-note">Violations and missed trips count tasks that have a feasible path. ¹ A wrong path is a returned walk on an impossible trip. Failed counts missing or unusable outputs.</p>'+
  (ky?heading('Replace one module at a time','Only one model input is replaced by its reference counterpart. Both reference inputs recover all 100 decisions.')+
  outcomesTable(all.filter(r=>r.method.includes(' + ')))+
- '<p class="r-note">Kypseli retains the original inputs. Aligning the historical solver and scoring costs changes two GPT-5-mini choices and moves exact agreement from 48 to 49. FBF is the archived field-by-field label.</p>':
+ '<p class="r-note">Using the same costs for search and scoring changed two GPT-5-mini routes in Kypseli and raised exact agreement from 48 to 49 out of 100. FBF is the archived field-by-field label.</p>':
  heading('What if we change the request parser?', 'Parser only uses predicted plans with reference images. Joint uses predicted plans and images. The SVM, CLIP and SegFormer joint rows use keyword rules. “Remove fences” is a diagnostic repeat with a markdown wrapper stripped.')+
  outcomesTable(all.filter(r=>r.method.includes(':')))+
  heading('Can a language model pick the route directly?', 'GPT-5 received eligible edges with reference costs. These trials vary reasoning effort and token limits. The reference row uses Dijkstra on the same costs. Failed includes malformed or disconnected outputs.')+
@@ -126,7 +127,7 @@ function methodTab(){
 function visionTab(){
  if(s==='Kypseli'){
  const metrics=Object.entries(d.ky);
- return heading('Historical image and request extraction','Images are compared with the original spatial priors. Requests are checked against 14 authored persona flags. Each image has 12 fields.')+
+ return heading('Kypseli image and request extraction','We compare image attributes with spatial priors. Requests are checked against 14 authored persona flags. Each image has 12 fields.')+
  table(['Model','Image accuracy','Macro F1','Exact images','Plan accuracy','Plan macro F1','Exact plans'],metrics.map(([n,v])=>{const a=v.modules.image,b=v.modules.persona;return [name(n),pc(100*a.accuracy),pc(100*a.macro_f1),pair(a.exact,a.n),pc(100*b.accuracy),pc(100*b.macro_f1),pair(b.exact,b.n)]}))+
  heading('Changing how images are combined','Twenty segments have two photos. Across ten trips we recomputed eleven ordered fields with rounded means and street context with the mode.')+
  table(['Model','Changed descriptions','Changed routes'],metrics.map(([n,v])=>[name(n),pair(v.aggregation.changed_descriptors,v.aggregation.multi_edges),pair(v.aggregation.changed_routes,100)]))+download('kyfields','Kypseli field metrics');
@@ -143,7 +144,7 @@ function visionTab(){
 }
 function wordingTab(){
  const rows=tabs.language;
- return heading('How often did the parser recover the plan?','Across the three controlled studies, we tested ten core requests, 30 paraphrases and 136 closely related variants. Exact matches require the authored sets of both required conditions and preferences.')+
+ return heading('How often did the parser recover the plan?','Across the three controlled tracks, we tested ten core requests, 30 paraphrases and 136 closely related variants. Exact matches require the authored sets of both required conditions and preferences.')+
  table(['Parser','Core requests','Paraphrases','Paired variants','All exact','Usable'],[...new Set(rows.map(r=>r.model))].map(k=>{
  const lines=rows.filter(r=>r.model===k),sum=f=>lines.reduce((t,v)=>t+v[f],0);
  return [name(k),...['original','paraphrase','pairs'].map(g=>{const r=lines.find(a=>a.group===g);return r?pair(r.exact,r.n):'—'}),pair(sum('exact'),sum('n')),pair(sum('valid'),sum('n'))];
@@ -167,7 +168,7 @@ function missingTab(){
  return heading('What happens if one photo has no prediction?', 'A missing input invalidates all five requests on its map in the main comparison. The fallback fills only missing vectors with held-out SVM predictions. No model is rerun.')+
  [...new Set(subsets.map(r=>r.set))].map(panel=>{
  const rows=subsets.filter(r=>r.set===panel),ids=[...new Set(rows.map(r=>r.method))];
- return '<h4>'+s+' · Maps grouped by '+(panel==='Gemma · Seoul'?'Gemma':'GPT-5-mini')+' completeness</h4>'+
+ return '<h4>'+trackNames[s]+' · Maps grouped by '+(panel==='Gemma · Seoul'?'Gemma':'GPT-5-mini')+' completeness</h4>'+
  table(['Method','All correct','Complete maps','Incomplete maps','Failures across all maps'],ids.map(id=>{
  const by=k=>rows.find(r=>r.method===id&&r.group===k);
  return [name(id),...['all','complete','incomplete'].map(k=>by(k)?pair(by(k).correct,by(k).n):'—'),by('all').invalid];
@@ -177,8 +178,8 @@ function missingTab(){
 }
 function costTab(){
  const amount=Object.values(d.billing).reduce((a,r)=>a+r.reported_USD,0);
- return heading('How much time does routing take?', 'With observations and requests in memory, the controlled Python solver took '+fmt(d.warm.median_ms,3)+' ms at the median and '+fmt(d.warm.p95_ms,3)+' ms at the 95th percentile across 15,000 decisions. The original Kypseli implementation took 3.49 and 10.10 ms respectively.')+
- heading('Hosted inference · OpenRouter','All new runs cost $'+fmt(amount,2)+' in returned usage charges. Times sum service durations over attempts per item and exclude queue waits and retry delays. Rows include all three controlled studies and the separate wording and route trials.')+
+ return heading('How much time does routing take?', 'With observations and requests in memory, the controlled Python solver took '+fmt(d.warm.median_ms,3)+' ms at the median and '+fmt(d.warm.p95_ms,3)+' ms at the 95th percentile across 15,000 decisions. The Kypseli implementation took 3.49 and 10.10 ms respectively.')+
+ heading('Hosted inference · OpenRouter','All new runs cost $'+fmt(amount,2)+' in returned usage charges. Times sum service durations over attempts per item and exclude queue waits and retry delays. Rows include all three controlled tracks and the wording and route trials.')+
  table(['Model','Task','Items','Attempts','First usable','Final usable','Median (s)','P95 (s)','USD'],tabs.timing.map(r=>[name(r.model),r.set==='direct'?'Routing · '+(r.study==='diagnostic'?'minimal':r.study):r.study==='diagnostic'?'Language repeat':r.set,r.items,r.attempts,r.first_valid,r.last_valid,fmt(r.median_seconds,2),fmt(r.p95_seconds,2),'$'+fmt(r.USD,5)]))+
  heading('GPT-6.3 Astra · Codex','Astra used up to eight images per batch. A session includes overhead. Codex costs were unavailable and are excluded from the OpenRouter total.')+
  table(['Task','Items','Sessions','Median per session (s)','Mean per item (s)'],Object.entries(d.astra).map(([k,a])=>[k.replace('single_','Single · '),a.items,a.sessions,fmt(a.median_request_seconds,2),fmt(a.mean_seconds_per_item,2)]))+
