@@ -1,32 +1,47 @@
-# CondRoute
+# CondRoute and CondRouteBench
 
 **Preference-Conditioned Routing on Map Graphs with Street-Level Visual Evidence**
 
-Can a pedestrian ask for a greener walk or a minimum sidewalk width and get a route that respects the request? CondRoute separates three steps. It interprets a request, estimates street attributes and runs a shortest-path solver. That separation lets us trace a bad decision to a particular observation.
+[**Watch the five-minute demo**](https://jtzach.github.io/CondRoute/tour/) · [Open the route explorer](https://jtzach.github.io/CondRoute/) · [Compare results](https://jtzach.github.io/CondRoute/results.html) · [Download the replay](CondRoute_replay.zip)
 
-### [Compare routes in the live demo](https://jtzach.github.io/CondRoute/)
+## CondRoute · The method
 
-Choose a map, tick Dijkstra and any combination of personas, then inspect the streets where their routes diverge. The [persona guide](https://jtzach.github.io/CondRoute/personas.html) explains each request. The [results dashboard](https://jtzach.github.io/CondRoute/results.html) lets you follow individual decisions back to the route.
+Which detours are worth taking? CondRoute interprets a pedestrian’s request, derives street attributes from images or measurements and runs Dijkstra’s algorithm. Requirements remove ineligible streets. Preferences add costs to the remaining streets. Inspect a segment to trace a route decision back to its evidence.
 
-Browse [1,255 street photographs and their credits](https://jtzach.github.io/CondRoute/photos.html#credits) and [the Seoul photo atlas](https://jtzach.github.io/CondRoute/seoul/). This noncommercial [site](https://github.com/jtzach/CondRoute/tree/gh-pages) includes resized previews from the three pedestrian collections. Kypseli retains the original routes, street attributes and image IDs. The 36 Mapillary photographs are omitted online because the archive lacks individual credits.
+**Try it on [map 06](https://jtzach.github.io/CondRoute/?source=Seoul&map=map_06&profile=A1#explorer).** Compare time-only Dijkstra with the wheelchair profile A1. The 57.5-minute route includes two stretches below 1.5 m. The feasible detour takes 63.5 minutes. Switch to GPT-6.3 Astra and inspect edge e7 to see how a width estimate changes the route.
 
-### Replay without photos
+## CondRouteBench · The benchmark
 
-[Download the replay ZIP](CondRoute_replay.zip), extract it and open **demo/index.html** in a browser. The same [standalone demo](docs/index.html) is in this branch. Download the HTML to run it locally, or serve the docs directory as a static site. It runs offline with no API key. Keep docs/seoul next to the HTML for the [mapped coverage study](docs/seoul/index.html).
+CondRouteBench brings together **250 routing tasks, 1,291 street images and 20 pedestrian profiles**. Each task pairs a profile with a start and destination. Select a track to open it in the explorer.
 
-Start with Seoul observations on map 06 and profile A1. Compare travel time alone with GPT-6.3 Astra. Select edge e7 and set the first width estimate to No. See how one measurement changes the recommended path. The map is a controlled assignment. The real Seoul street geometry appears separately in the coverage explorer.
+[![The four CondRouteBench tracks and a worked example showing how an optimal path, a detour, a blocked shortcut and a correct no-route report are scored](media/condroutebench.jpg)](https://jtzach.github.io/CondRoute/#scoring)
 
-### Study and results
+[Explore the scoring example](https://jtzach.github.io/CondRoute/#scoring) · Illustrations depict the tracks. The experiments use measured or annotated data from the source collections and spatial priors for Kypseli.
 
-- [Study design, data sources and attribution](results/pedestrian-study.md) covers 1,255 photographs, ten fixed maps with 336 links and ten profiles. CondRouteBench also retains 100 Kypseli tasks in Athens.
-- [Results and limitations](results/pedestrian-results.md) compare classical computer vision, segmentation, CLIP and prompted systems. The strongest method depends on the source. Accurate width and slope information matters for access constraints.
-- [Reproduction guide](experiments/README.md) lists the scripts, [prompts](experiments/pedestrian-prompts.json) and [profiles](experiments/pedestrian-profiles.json). The [archive checksum](CondRoute_replay.sha256) identifies this release.
+| Track | Images | Routing tasks | What it tests |
+|---|---:|---:|---|
+| [Kypseli, Athens](https://jtzach.github.io/CondRoute/?source=Kypseli#explorer) | 36 | 100 | Ten pedestrian profiles on a mapped network with Mapillary image anchors |
+| [Seoul](https://jtzach.github.io/CondRoute/?source=Seoul#explorer) | 514 | 50 | Sidewalk width, slope and pavement quality |
+| [WalkScapes, Poland](https://jtzach.github.io/CondRoute/?source=WalkScapes#explorer) | 405 | 50 | Visible greenery, vehicles and people in photographs with human-refined masks |
+| [SANPO-Real](https://jtzach.github.io/CondRoute/?source=SANPO#explorer) | 336 | 50 | The same visual preferences in hand-labeled frames from pedestrian videos |
+| **Total** | **1,291** | **250** | **Four tracks** |
 
-Human annotations and field measurements describe the photographs. We compute the reference paths from those records and authored rules. We have no independent human ratings of the routes. The explorer is for research and cannot establish the safety or accessibility of an actual trip.
+Kypseli tests ten trips on the Athens network. The three controlled tracks share ten synthetic maps with 336 edges in total. Each track assigns 336 distinct images per draw and tests five profiles per map. Repeated assignments and alternative request wordings reuse the same tasks.
 
-### Data use and versions
+We score each decision against a reference plan and reference observations. Any minimum-cost feasible path is correct, including ties. When no feasible path exists, the correct decision is to report that outcome. These scores measure compliance with the specified objective. They do not establish traveler satisfaction or safe passage.
 
-The public release contains derived observations and assignments. Obtain photographs from the original providers. Please retain the [source credits and licenses](results/pedestrian-study.md#attribution). WalkScapes derivatives are restricted to noncommercial use. The map data are derived from © OpenStreetMap contributors under the ODbL.
+## Explore the evidence
 
-This branch's current replication package is **CondRoute_replay.zip**. The earlier hazard experiments, the original supplementary ZIP and the notes named archived-replay, matched-photographs and expanded are historical. The replay includes a frozen history.zip to recover the earlier results and audit Kypseli.
+- [Study design, scoring and attribution](results/pedestrian-study.md) · [Results and limitations](results/pedestrian-results.md)
+- [Persona guide](https://jtzach.github.io/CondRoute/personas.html) · [Compare 800 scripted requests](https://jtzach.github.io/CondRoute/tour/explorer/) · [All ablations](https://jtzach.github.io/CondRoute/tour/ablation/)
+- [Photo gallery and credits](https://jtzach.github.io/CondRoute/photos.html#credits) · [Seoul coverage atlas](https://jtzach.github.io/CondRoute/seoul/) · [Website source](https://github.com/jtzach/CondRoute/tree/gh-pages)
 
+The gallery shows 1,255 resized previews from the controlled tracks. For Kypseli the explorer displays the 36 Mapillary image IDs and the associated street attributes. The archive lacks individual photographer credits for those images.
+
+## Replay the core experiments
+
+Extract [CondRoute_replay.zip](CondRoute_replay.zip) and open **demo/index.html** locally. The [standalone demo](docs/index.html) also runs without an API key. Keep [docs/seoul](docs/seoul/) beside it for the geographic coverage study. The [reproduction guide](experiments/README.md) lists the scripts, [prompts](experiments/pedestrian-prompts.json), [profiles](experiments/pedestrian-profiles.json) and [checksum](CondRoute_replay.sha256). The live site also offers the 800-request wording experiment, which is outside the core ZIP.
+
+The release contains derived observations and assignments. Obtain photographs from the original providers and retain the [source credits and licenses](results/pedestrian-study.md#attribution). WalkScapes derivatives are restricted to noncommercial use. Map geometry is derived from © OpenStreetMap contributors under the ODbL.
+
+The earlier hazard experiments, the original supplementary ZIP and the notes named archived-replay, matched-photographs and expanded are historical. The replay includes a frozen history.zip to recover the earlier results and audit Kypseli.
