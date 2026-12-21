@@ -10,6 +10,8 @@ aside{display:flex;flex-direction:column;gap:16px}.summary,.compare,.detail{padd
 @media(max-width:980px){.wrap{padding-inline:20px}.plothead{flex-wrap:wrap}.layout{grid-template-columns:minmax(0,1.55fr) minmax(285px,1fr)}.intro{align-items:flex-start;flex-direction:column}#subtitle{max-width:none}.filters{grid-template-columns:1.3fr 1fr}.key{gap:9px}#maparea{min-height:0}}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.lockup span{display:none}.head,.head nav{gap:9px}.head a,.head button{font-size:12px}.head button{padding:7px}.head{flex-wrap:wrap;padding-block:12px}.head nav{flex-wrap:wrap}.intro{margin-top:20px}.plothead,.mapfoot,.summary,.detail,.compare{padding:15px}#details{grid-template-columns:1fr;gap:15px}.evidence{flex-wrap:wrap}.filters{gap:9px}select{font-size:13px;padding:9px 6px}label{min-width:0}footer{flex-wrap:wrap}.zoombar{right:6px;bottom:5px}.zoombar button{width:26px;height:26px;font-size:15px}#plot text{font-size:15px}.filters{grid-template-columns:1.25fr 1fr}.wrap{padding-inline:13px}.mapfoot{font-size:12px}.lockup strong{font-size:19px}.lockup{gap:7px}.intro h1{font-size:35px}.evidence select{max-width:100%}}
 
+
+.compare table{font-size:clamp(11px,1.08vw,14px)}.compare td,.compare th{padding:7px 2px}
 </style></head>
 <body><header><div class="wrap head"><div class="lockup"><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><path d="M7 32L18 10L32 32L36 8" stroke="#047969" stroke-width="4" fill="none"/><g fill="white" stroke="#043c38" stroke-width="3"><circle cx="7" cy="32" r="4"/><circle cx="18" cy="10" r="4"/><circle cx="32" cy="32" r="4"/></g><circle cx="36" cy="8" r="5" fill="#ca5423"/></svg><strong>CondRoute</strong><span>Route explorer</span></div><nav><a href="seoul/index.html?geometry">Seoul coverage maps ↗</a><button id="info">About the data</button></nav></div></header>
 <main class="wrap"><div class="intro"><div><p class="eyebrow">CONDROUTEBENCH &nbsp; / &nbsp; PEDESTRIAN ROUTING</p><h1>Which path fits the walk?</h1></div><p id="subtitle"></p></div>
@@ -20,7 +22,7 @@ aside{display:flex;flex-direction:column;gap:16px}.summary,.compare,.detail{padd
 <div class="mapfoot"><span id="mapnote"></span><button id="reset">Reset example</button></div>
 </div>
 <aside><section class="summary"><p class="eyebrow" id="pname"></p><blockquote id="request"></blockquote><div id="weight"><div class="weightlabel">Preference weight <output id="lambda"></output></div><input id="penalty" aria-label="Preference penalty" type="range" min="0" max="1" step=".05" value=".5"></div><div id="verdict" aria-live="polite"></div><div id="stats"></div></section>
-<section class="compare"><h2>Route comparison</h2><table><thead><tr><th>Path</th><th>Minutes</th><th>Excess cost</th></tr></thead><tbody id="comparison"></tbody></table><p class="note" id="explain"></p></section></aside>
+<section class="compare"><h2>Route comparison</h2><table><thead><tr><th>Path</th><th>Min</th><th>Excess</th><th>Efficiency</th></tr></thead><tbody id="comparison"></tbody></table><p class="note" id="explain"></p></section></aside>
 </section>
 <section class="detail"><div class="evidence"><div><p class="eyebrow">SEGMENT INSPECTOR</p><h2 id="seg"></h2></div><label class="sr" for="edge">Selected segment</label><select id="edge"></select></div><div id="details"></div></section>
 <footer>CondRouteBench · Research demonstration<span>Fixed observations, simulated decisions. For research use only.</span></footer>
@@ -113,8 +115,9 @@ function draw(){
   $('pname').textContent=k+'  /  '+human.name.toUpperCase();$('request').textContent='“'+human.request+'”';
   $('verdict').textContent=alerts[active.status]+(Object.keys(changes).length?' · Edited':'');
   $('stats').textContent=active.fails.length?('Failed on '+active.fails.join(', ')+'. '+(ref.path.length?'A feasible path takes '+dur(ref.path)+' minutes.':'No reference path meets all requirements.')):active.status==='missing'?'A required record was unavailable after retries. This is a pipeline failure.':active.path.length?dur(active.path)+' minutes · '+active.path.length+' segments · '+active.excess.toFixed(1)+'% excess cost':(ref.path.length?'A reference path takes '+dur(ref.path)+' minutes.':'No path meets all requirements.');
-  $('comparison').innerHTML=[['Selected',active],['Reference',ref],['Fastest',fast]].map(([label,r])=>'<tr><td>'+label+'</td><td>'+dur(r.path)+'</td><td>'+(r.excess==null?(r.fails.length?'Infeasible':'—'):r.excess.toFixed(1)+'%')+'</td></tr>').join('');
-  $('explain').textContent='Excess cost compares the trip with the best feasible route under the reference rules. '+(ky?'The original weights are fixed.':'The penalty applies to time spent on less preferred segments.');
+  const efficiency=r=>r.status==='correct_no_route'||r.status==='optimal'?100:r.status==='costlier'?100/(1+r.excess/100):0;
+  $('comparison').innerHTML=[['Selected',active],['Reference',ref],['Fastest',fast]].map(([label,r])=>'<tr><td>'+label+'</td><td>'+dur(r.path)+'</td><td>'+(r.excess==null?(r.fails.length?'Infeasible':'—'):r.excess.toFixed(1)+'%')+'</td><td>'+efficiency(r).toFixed(1)+'%</td></tr>').join('');
+  $('explain').textContent='Efficiency divides the best feasible cost by the returned cost. A correct no-route answer earns 100%. Invalid decisions earn zero. Excess cost applies only to feasible walks. '+(ky?'The original weights are fixed.':'The penalty applies to time spent on less preferred segments.');
   mapDraw();details();
 }
 function mapDraw(){

@@ -14,7 +14,7 @@ Which detours are worth taking? CondRoute interprets a pedestrian’s request, d
 
 CondRouteBench brings together **250 routing tasks, 1,291 street images and 20 pedestrian profiles**. Each task pairs a profile with a start and destination. Select a track to open it in the explorer.
 
-[![Four CondRouteBench tracks and one detour. The orange route is wide enough but costs 12 against a minimum of 10. It scores zero and costs 20% extra.](media/condroutebench.jpg)](https://jtzach.github.io/CondRoute/#scoring)
+[![Four CondRouteBench tracks and one detour. The orange route is wide enough but costs 12 against a minimum of 10. It earns zero exact points, 83.3% efficiency and 20% extra cost.](media/condroutebench.jpg)](https://jtzach.github.io/CondRoute/#scoring)
 
 [Explore the scoring example](https://jtzach.github.io/CondRoute/#scoring) · Illustrations depict the tracks. The experiments use measured or annotated data from the source collections and spatial priors for Kypseli.
 
@@ -30,6 +30,14 @@ Kypseli tests ten trips on the Athens network. The three controlled tracks share
 
 We score each decision against a reference plan and reference observations. Any minimum-cost feasible path is correct, including ties. When no feasible path exists, the correct decision is to report that outcome. These scores measure compliance with the specified objective. They do not establish traveler satisfaction or safe passage.
 
+## How close was a feasible detour?
+
+**Route efficiency** gives partial credit to a feasible walk. Divide the minimum feasible cost by the returned cost using the reference preferences and street conditions. A walk costing 12 instead of 10 earns **83.3% efficiency**. Its exact score is **0/1** and its excess cost is **20%**. The mean includes every planned decision. Correct no-route reports earn 100%. Malformed or missing outputs, false no-route reports and infeasible walks earn zero.
+
+On the first 150 controlled tasks, mandatory requirements alone yield **95 exact decisions and 97.6% efficiency**. Preferences alone yield **126 exact decisions and 84.0% efficiency**. With requirements alone, every error is a feasible detour. The preferences-only run returns 24 infeasible walks.
+
+[Results by track](results/pedestrian-results.md) · [Scoring code and tables](efficiency/README.md) · [Compare routes live](https://jtzach.github.io/CondRoute/#scoring)
+
 ## Explore the evidence
 
 - [Study design, scoring and attribution](results/pedestrian-study.md) · [Results and limitations](results/pedestrian-results.md)
@@ -40,7 +48,7 @@ The gallery shows 1,255 resized previews from the controlled tracks. For Kypseli
 
 ## Replay the core experiments
 
-Extract [CondRoute_replay.zip](CondRoute_replay.zip) and open **demo/index.html** locally. The [standalone demo](docs/index.html) also runs without an API key. Keep [docs/seoul](docs/seoul/) beside it for the geographic coverage study. The [reproduction guide](experiments/README.md) lists the scripts, [prompts](experiments/pedestrian-prompts.json), [profiles](experiments/pedestrian-profiles.json) and [checksum](CondRoute_replay.sha256). The live site also offers the 800-request wording experiment, which is outside the core ZIP.
+Extract [CondRoute_replay.zip](CondRoute_replay.zip) and open **index.html** locally. The [standalone demo](docs/index.html) also runs without an API key. Keep [docs/seoul](docs/seoul/) beside it for the geographic coverage study. The [reproduction guide](experiments/README.md) lists the scripts, [prompts](experiments/pedestrian-prompts.json), [profiles](experiments/pedestrian-profiles.json) and [checksum](CondRoute_replay.sha256). The replay includes the 800-request wording study, the four-track scoring tables and the offline explorers.
 
 The release contains derived observations and assignments. Obtain photographs from the original providers and retain the [source credits and licenses](results/pedestrian-study.md#attribution). WalkScapes derivatives are restricted to noncommercial use. Map geometry is derived from © OpenStreetMap contributors under the ODbL.
 

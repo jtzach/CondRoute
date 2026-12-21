@@ -1,0 +1,17 @@
+set,method,n,correct,efficiency_pct
+SANPO,time,50,32,98.2807484971
+WalkScapes,time,50,24,95.919236024
+Seoul,time,50,21,49.4100290357
+pooled,time,150,77,81.2033378523
+SANPO,mandatory,50,32,98.2807484971
+WalkScapes,mandatory,50,24,95.919236024
+Seoul,mandatory,50,39,98.5849515205
+pooled,mandatory,150,95,97.5949786806
+SANPO,preferences,50,50,100.0
+WalkScapes,preferences,50,50,100.0
+Seoul,preferences,50,26,52.0
+pooled,preferences,150,126,84.0
+SANPO,reference,50,50,100.0
+WalkScapes,reference,50,50,100.0
+Seoul,reference,50,50,100.0
+pooled,reference,150,150,100.0

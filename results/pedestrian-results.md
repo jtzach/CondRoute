@@ -2,6 +2,29 @@
 
 The [four tracks](pedestrian-study.md) cover **250 routing tasks and 1,291 street images**. We evaluate 150 tasks on the controlled maps and 100 on the mapped Kypseli network. The reference observations and penalty rules differ, so we report the tracks individually. [Explore the decisions and their street evidence](https://jtzach.github.io/CondRoute/results.html).
 
+### Exact decisions and route efficiency
+
+Each cell gives **exact decisions out of 50 / mean efficiency** on the first assignment with specified plans and preference weight 0.5. Efficiency counts missing and infeasible returns as zero. A correct no-route report earns 100%. A dash marks an inapplicable setting.
+
+| Street observations | SANPO-Real | WalkScapes | Seoul |
+|---|---:|---:|---:|
+| Travel time only | 32 / 98.28% | 24 / 95.92% | 21 / 49.41% |
+| HOG + HSV SVM | 32 / 97.35% | 31 / 97.19% | 18 / 50.91% |
+| CLIP + logistic | 36 / 97.58% | 29 / 97.56% | 19 / 50.17% |
+| SegFormer-B0 | 39 / 99.27% | 43 / 99.32% | — |
+| Gemma 3 4B | 23 / 95.32% | 20 / 94.84% | 2 / 4.00% |
+| GPT-5-mini | 19 / 67.44% | 12 / 57.53% | 18 / 41.51% |
+| GPT-5 | 32 / 97.94% | 29 / 96.49% | 18 / 47.21% |
+| GPT-6.3 Astra | 47 / 99.58% | 39 / 99.42% | 31 / 72.91% |
+| Measured geometry | — | — | 48 / 99.64% |
+| Geometry and Astra grade | — | — | 48 / 99.71% |
+
+On SANPO-Real, Astra finds eight more optima than SegFormer, yet the difference in mean efficiency is just 0.31 percentage points (paired 95% interval −0.03 to 0.66). On Seoul, measured geometry with grade A everywhere reaches 99.64% efficiency against 72.91% for Astra alone. These scores assess the specified objective. They do not establish safe passage.
+
+On the 100 Kypseli tasks, keyword rules with reference observations and Qwen3-VL-235B both make 72 exact decisions. The rules reach 93.34% efficiency and Qwen reaches 85.64%. Qwen returns a walk on every impossible trip.
+
+With reference observations across 12,000 repeated decisions per parser, mean efficiencies are 85.75% for keywords, 90.42% for context rules, 98.97% for GPT-5 and 99.9995% for Astra (11,999 exact). [See the calculations and all comparison files](../efficiency/README.md).
+
 ### Controlled tracks · Seoul, WalkScapes (Poland) and SANPO-Real
 
 The table gives correct decisions out of 50 per source on the first assignment with weight 0.5. Each column uses ten fixed maps and five profiles. All methods here receive the same authored preference plans. A correct answer achieves minimum reference cost on a feasible path or correctly reports that no feasible route exists. Missing outputs count against the method. Results conditional on readable records are reported separately.

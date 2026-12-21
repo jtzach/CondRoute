@@ -37,8 +37,9 @@ function draw(){
   $('pname').textContent=k+'  /  '+human.name.toUpperCase();$('request').textContent='“'+human.request+'”';
   $('verdict').textContent=alerts[active.status]+(Object.keys(changes).length?' · Edited':'');
   $('stats').textContent=active.fails.length?('Failed on '+active.fails.join(', ')+'. '+(ref.path.length?'A feasible path takes '+dur(ref.path)+' minutes.':'No reference path meets all requirements.')):active.status==='missing'?'A required record was unavailable after retries. This is a pipeline failure.':active.path.length?dur(active.path)+' minutes · '+active.path.length+' segments · '+active.excess.toFixed(1)+'% excess cost':(ref.path.length?'A reference path takes '+dur(ref.path)+' minutes.':'No path meets all requirements.');
-  $('comparison').innerHTML=[['Selected',active],['Reference',ref],['Fastest',fast]].map(([label,r])=>'<tr><td>'+label+'</td><td>'+dur(r.path)+'</td><td>'+(r.excess==null?(r.fails.length?'Infeasible':'—'):r.excess.toFixed(1)+'%')+'</td></tr>').join('');
-  $('explain').textContent='Excess cost compares the trip with the best feasible route under the reference rules. '+(ky?'The original weights are fixed.':'The penalty applies to time spent on less preferred segments.');
+  const efficiency=r=>r.status==='correct_no_route'||r.status==='optimal'?100:r.status==='costlier'?100/(1+r.excess/100):0;
+  $('comparison').innerHTML=[['Selected',active],['Reference',ref],['Fastest',fast]].map(([label,r])=>'<tr><td>'+label+'</td><td>'+dur(r.path)+'</td><td>'+(r.excess==null?(r.fails.length?'Infeasible':'—'):r.excess.toFixed(1)+'%')+'</td><td>'+efficiency(r).toFixed(1)+'%</td></tr>').join('');
+  $('explain').textContent='Efficiency divides the best feasible cost by the returned cost. A correct no-route answer earns 100%. Invalid decisions earn zero. Excess cost applies only to feasible walks. '+(ky?'The original weights are fixed.':'The penalty applies to time spent on less preferred segments.');
   mapDraw();details();
 }
 function mapDraw(){

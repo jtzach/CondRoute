@@ -2,7 +2,7 @@
 
 [CondRouteBench](../results/pedestrian-study.md) covers 250 tasks and 1,291 street images across four tracks. The core replay checks 150 tasks on ten controlled graphs using Seoul, WalkScapes (Poland) and SANPO-Real observations. The extended command below also reconstructs the 100 Kypseli tasks on the mapped network in Athens. The comparisons use saved image records. Kypseli references its 36 Mapillary anchors by ID.
 
-The [live route explorer](https://jtzach.github.io/CondRoute/) and [five-minute demo](https://jtzach.github.io/CondRoute/tour/) are the quickest way to try CondRoute. The [800-request language test](https://jtzach.github.io/CondRoute/tour/explorer/) is available online as a separate experiment outside the core ZIP.
+The [live route explorer](https://jtzach.github.io/CondRoute/) and [five-minute demo](https://jtzach.github.io/CondRoute/tour/) are the quickest way to try CondRoute. The [800-request language test](https://jtzach.github.io/CondRoute/tour/explorer/) is included in the replay alongside the [route efficiency tables](../efficiency/README.md).
 
 ## Run the replay
 
@@ -10,19 +10,23 @@ Download [CondRoute_replay.zip](../CondRoute_replay.zip), check [the SHA-256 dig
 
 ~~~sh
 python -m pip install -r requirements.txt
-python -B supplement/verify.py
+python -B verify_all.py --quick
 ~~~
 
 Install Node.js for the optional cross-checks of the standalone demo. The following command also tests the historical replay and reconstructs the Kypseli results.
 
 ~~~sh
-python -B supplement/verify.py --demo --history
+python -B verify_all.py
 ~~~
 
 Verification uses saved predictions, measurements and labels. It does not need photographs, model weights, a login or an API key. Keep assertions enabled. Networked experiment scripts require explicit opt-in and may incur charges.
 
 | Look inside the ZIP | Contents |
 |---|---|
+| index.html | Scoring example, aggregate results and links to interactive reports |
+| efficiency/ | Reference-cost replay scripts, individual decision scores, pooled comparisons and sensitivity tables |
+| evaluation/ and language/ | Matched requests, parser outputs and crossed decisions |
+| explorer/ and ablation/ | Offline request explorer and intervention tables |
 | supplement/README.md | Protocol, commands, attribution and access to source photographs |
 | supplement/data | Ten controlled graphs, profile definitions, observation assignments and source selection |
 | supplement/seoul | Street geometry, map matching, local coverage, candidate paths and sensitivity tests |

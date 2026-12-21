@@ -1,0 +1,4 @@
+solver,n,correct,efficiency_sum,efficiency_pct
+direct_minimal,150,2,1630.4523648124,10.8696824321
+direct_low,150,129,13734.4482282358,91.5629881882
+direct_medium,150,23,2300.0,15.3333333333
