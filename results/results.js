@@ -1,6 +1,22 @@
 (() => {
 'use strict';
 const area=document.getElementById('results'), d=window.CondRouteResults;
+// Append route efficiency to both the displayed data and the CSV downloads.
+// The published means are computed per planned decision before averaging.
+for(const [key,values] of Object.entries(window.CondRouteEfficiency)){
+ const [header,...records]=d.cols[key];
+ if(records.length!==values.length)throw Error('Mismatched results for '+key);
+ if(key==='intervals')header.push('difference_pp','low_pp','high_pp');
+ else header.push('efficiency_pct');
+ records.forEach((row,i)=>row.push(...(key==='intervals'?values[i]:[values[i]])));
+}
+const [routeKeys,...decisions]=d.cols.routes;
+routeKeys.push('efficiency_pct');
+for(const r of decisions){
+ const event=r[routeKeys.indexOf('outcome')],excess=r[routeKeys.indexOf('excess')];
+ const value=event==='optimal'||event==='correct_empty'?100:event==='costlier'?10000/(100+excess):0;
+ r.push(Number(value.toFixed(5)));
+}
 const tabs=Object.fromEntries(Object.entries(d.cols).map(([k,[headers,...rows]])=>[k,rows.map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]])))]));
 const trackNames={Seoul:'Seoul',SANPO:'SANPO-Real',WalkScapes:'WalkScapes (Poland)',Kypseli:'Kypseli (Athens)'};
 const views={
@@ -25,6 +41,8 @@ let s=sources.includes(q.get('source'))?q.get('source'):'SANPO', p=q.get('profil
 let tab='Methods',lw=0.5,group='all';
 const fmt=(x,n=1)=>x==null?'—':Number(x).toFixed(n),plus=x=>x>0?'+'+x:x;
 const pc=(x,n=1)=>x==null?'—':fmt(x,n)+'%',pair=(x,n)=>n?x+' / '+n:'—';
+const efficiency=r=>r.efficiency_pct===100?'100%':r.efficiency_pct===0?'0%':pc(r.efficiency_pct,r.efficiency_pct>=99.995?4:2);
+const pp=x=>plus(fmt(x,2));
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const get=id=>area.querySelector('#r-'+id);
 const opt=(k,v,selected)=>'<option value="'+esc(k)+'" '+(k===selected?'selected':'')+'>'+esc(v)+'</option>';
@@ -50,13 +68,13 @@ function render(){
  if(!people(s).includes(ac))ac=people(s)[0];
  if(p)ac=p;
  area.innerHTML='<div class="r-intro"><div><div class="r-eyebrow">CondRouteBench &nbsp; / &nbsp; Results</div><h1>Which routes met the request?</h1></div><a class="r-replay" href="https://github.com/jtzach/CondRoute/raw/refs/heads/codex/condroute-revision-2026-12/CondRoute_replay.zip">↓ &nbsp; Full study &amp; replay</a></div>'+
- '<p class="r-lead">CondRouteBench covers 250 routing tasks and 1,291 street images. Choose a track. Each card compares time-only Dijkstra with the highest-scoring main method across all profiles in that track.</p><div class="cr-links"><a href="tour/explorer/">Compare 800 scripted requests →</a><a href="tour/ablation/">See all ablations →</a><a href="tour/?chapter=7">Watch the results chapter →</a></div>'+
+ '<p class="r-lead">CondRouteBench covers 250 routing tasks and 1,291 street images. Choose a track. Each card compares the number of exact decisions for time-only Dijkstra and the main method with the most exact decisions across all profiles.</p><div class="cr-links"><a href="index.html#scoring">How efficiency works →</a><a href="tour/explorer/">Compare 800 scripted requests →</a><a href="tour/ablation/">See all ablations →</a><a href="tour/?chapter=7">Watch the results chapter →</a></div>'+
  '<div class="r-sources">'+overview()+'</div>'+
  '<section class="r-panel"><div class="r-head"><div><h2>'+trackNames[s]+' <span>·</span> '+views[s][0].toLowerCase()+'</h2><p class="r-note">'+views[s][1]+' '+(s==='Kypseli'?'Ten trips × ten personas.':'Ten synthetic maps × five personas. The first draw assigns 336 photos to 336 edges with preference weight 0.5.')+'</p></div>'+
  choose('profile','Persona',opt('','All '+people(s).length+' personas',p)+people(s).map(k=>opt(k,k+' · '+d.people[k].name,p)).join(''))+'</div>'+
  (p?'<p class="r-request">“'+esc(d.people[p].request)+'”</p>':'')+
  '<div class="r-body"><div id="r-rank"></div><div id="r-summary" aria-live="polite"></div></div>'+
- '<p class="r-note r-caption">A correct decision is '+(s==='Kypseli'?'the reference path for the trip and persona':'a path with the lowest feasible reference cost')+' or a correct report that no route exists. Missing outputs count against the method. '+(s==='Kypseli'?'The model rows use predicted street attributes and plans. Rules use reference attributes.':'All rows use Dijkstra. Time alone ignores the persona. The other rows use the authored request with different sources of street evidence.')+'</p></section>'+
+ '<p class="r-note r-caption"><strong>Correct</strong> counts minimum-cost feasible paths, including ties, and correct no-route decisions. <strong>Route efficiency</strong> averages all planned decisions. Divide the minimum cost by the returned cost for each feasible walk. A detour costing 12 instead of 10 earns 83.3%. A correct no-route report earns 100%. Violations, missed routes and failed outputs earn 0%. '+(s==='Kypseli'?'The model rows use predicted street attributes and plans. Rules use reference attributes.':'All rows use Dijkstra. Time alone ignores the persona. The other rows use the authored request with different sources of street evidence.')+'</p></section>'+
  '<section class="r-panel" id="r-trips"></section>'+
  '<section class="r-panel"><div class="r-eyebrow">Track details</div><div id="r-nav" class="r-nav"></div><div id="r-detail"></div></section>'+
  '<footer class="r-foot"><strong>Research use</strong><span>Measurements and human annotations describe street features. The requests are authored and a solver computes reference paths. No independent panel graded routes.</span><a href="https://github.com/jtzach/CondRoute/tree/codex/condroute-revision-2026-12">Code &amp; attribution ↗</a></footer>';
@@ -68,12 +86,12 @@ function scores(){
  const order=choices(s);
  rows.sort((a,b)=>a.method==='time'?-1:b.method==='time'?1:b.correct-a.correct||order.indexOf(a.method)-order.indexOf(b.method));
  const more=['reference',...sourceRows().filter(a=>a.method.startsWith('measured+')).map(a=>a.method)];
- get('rank').innerHTML='<div class="r-rank-head"><strong>Select a method</strong><span>Correct</span><span>vs time</span></div>'+rows.map(a=>'<button class="r-line '+(a.method==='time'?'r-base':'')+'" data-method="'+a.method+'" aria-pressed="'+(a.method===m)+'"><span>'+name(a.method)+'</span>'+chart(100*a.correct/a.n)+'<b>'+a.correct+'<small> / '+a.n+'</small></b>'+(a.method==='time'?'<span class="r-net">—</span>':delta(a,base))+'</button>').join('')+
+ get('rank').innerHTML='<div class="r-rank-head"><strong>Select a method</strong><span>Correct</span><span>vs time</span><span>Efficiency</span></div>'+rows.map(a=>'<button class="r-line '+(a.method==='time'?'r-base':'')+'" data-method="'+a.method+'" aria-pressed="'+(a.method===m)+'"><span>'+name(a.method)+'</span>'+chart(100*a.correct/a.n)+'<b>'+a.correct+'<small> / '+a.n+'</small></b>'+(a.method==='time'?'<span class="r-net">—</span>':delta(a,base))+'<b class="r-eff">'+efficiency(a)+'</b></button>').join('')+
  choose('extra','Additional comparison',opt('','Reference'+(s==='Seoul'?' or geometry + grade':''),m)+more.map(v=>opt(v,name(v),m)).join(''));
  const ci=tabs.intervals.find(a=>selected(a)&&a.method===m&&a.control==='time');
  const uncertainty=p?'':s==='Kypseli'?'95% interval for exact matches, '+d.kyci[m].join(' to ')+' out of 100.':ci?'95% interval for the gain over time alone, '+plus(ci.low)+' to '+plus(ci.high)+' decisions.':'';
  const split=[['optimal','Optimal paths'],['correct_empty','Correct no route'],['costlier','Costlier paths'],['violation','Requirements violated'],['missed','Feasible trips missed'],['on_impossible','Paths on impossible trips'],['invalid','No usable output']].filter(([key])=>r[key]>0);
- get('summary').innerHTML='<div class="r-selected"><b>'+name(m)+'</b><strong>'+pc(100*r.correct/r.n,0)+'</strong></div>'+
+ get('summary').innerHTML='<div class="r-selected"><b>'+name(m)+'</b></div><div class="r-comparison"><div><strong>'+pc(100*r.correct/r.n,0)+'</strong>Exact decisions</div><div><strong>'+efficiency(r)+'</strong>Route efficiency</div></div>'+
  '<div class="r-stack" aria-hidden="true">'+split.map(([key])=>'<i class="r-'+key+'" style="width:'+100*r[key]/r.n+'%"></i>').join('')+'</div>'+
  '<div class="r-counts">'+split.map(([key,label])=>'<span><i class="r-'+key+'"></i>'+label+'</span><b>'+r[key]+'</b>').join('')+'</div>'+
  '<p class="r-summary-note">'+r.solvable+' of '+r.n+' tasks had a feasible route. '+(r.valid?'Across '+r.valid+' valid walks, mean excess cost was '+pc(r.excess,2)+'.':'No valid walks to price.')+'</p>'+
@@ -88,7 +106,7 @@ function trips(){
  const display=v=>ky?'Trip '+v.slice(-2):'Map '+v.slice(-2);
  const cell=(k,j)=>{
   const t=rows.find(r=>r.profile===k&&r.map===j),key=t.outcome;
-  const title=d.people[k].name+' · '+display(j)+' · '+outcomes[key];
+  const title=d.people[k].name+' · '+display(j)+' · '+outcomes[key]+' · '+efficiency(t)+' efficiency';
   return '<button aria-label="'+esc(title)+'" aria-pressed="'+(k===ac&&j===map)+'" title="'+esc(title)+'" class="r-tile r-'+key+'" data-cell="'+k+'|'+j+'">'+({optimal:'✓',correct_empty:'∅',costlier:'+',violation:'×',missed:'!',on_impossible:'×',schema:'?',disconnected:'?'})[key]+'</button>';
  };
  const target=m==='keyword_reference_images'?'reference':m;
@@ -101,13 +119,13 @@ function trips(){
  all.map(k=>'<strong>'+k+'<span> · '+esc(d.people[k].name)+'</span></strong>'+maps.map(j=>cell(k,j)).join('')+'<b>'+rows.filter(r=>r.profile===k&&r.good).length+'/10</b>').join('')+
  '</div><div class="r-key">'+[['optimal','✓','Optimal'],['correct_empty','∅','Correct no route'],['costlier','+','Costlier'],['violation','×','Infeasible'],['missed','!','Missed'],['schema','?','Failed']].filter(([key])=>rows.some(r=>r.outcome===key||(r.outcome==='on_impossible'&&key==='violation'))).map(([k,icon,label])=>'<span><i class="r-'+k+'">'+icon+'</i>'+label+'</span>').join('')+'</div></div>'+
  '<article class="r-trip"><div class="r-eyebrow">'+display(map)+' &nbsp; / &nbsp; '+ac+'</div><h3>'+esc(d.people[ac].name)+'</h3><p>“'+esc(d.people[ac].request)+'”</p>'+
- '<p><b>'+name(m)+'</b> · '+outcomes[row.outcome]+(row.excess!=null?' ('+pc(row.excess,2)+' excess)':'')+'</p>'+
- (m!=='time'?'<p><b>Time alone</b> · '+outcomes[base.outcome]+'</p>':'')+
+ '<p><b>'+name(m)+'</b> · '+outcomes[row.outcome]+(row.excess!=null?' ('+pc(row.excess,2)+' excess)':'')+' · <b>'+efficiency(row)+' efficiency</b></p>'+
+ (m!=='time'?'<p><b>Time alone</b> · '+outcomes[base.outcome]+' · '+efficiency(base)+' efficiency</p>':'')+
  '<a class="r-link" href="'+href+'">'+(target===m?'Explore this route':'View reference route')+' →</a></article></div>';
 }
 function outcomesTable(rows){
- return table(['Method','Correct','Optimal','Valid','Excess','Costlier','Violations','Missed','Right no route','Wrong path¹','Failed'],rows.map(r=>[
-  name(r.method),'<b>'+pair(r.correct,r.n)+'</b>',pair(r.optimal,r.solvable),r.valid,pc(r.excess,2),r.costlier,r.violation,r.missed,r.correct_empty,r.on_impossible,r.invalid
+ return table(['Method','Correct','Efficiency','Optimal','Valid','Excess','Costlier','Violations','Missed','Right no route','Wrong path¹','Failed'],rows.map(r=>[
+  name(r.method),'<b>'+pair(r.correct,r.n)+'</b>',efficiency(r),pair(r.optimal,r.solvable),r.valid,pc(r.excess,2),r.costlier,r.violation,r.missed,r.correct_empty,r.on_impossible,r.invalid
  ]));
 }
 function methodTab(){
@@ -157,10 +175,11 @@ function repeatedTab(){
  const ci=tabs.intervals.filter(a=>selected(a)&&a.control==='time');
  return heading('Does the result depend on photo placement?',s+' · Each weight uses the same 100 assignments, including the first. The maps and photographs recur across draws. A weight of 0.5 adds up to 50% of a segment’s time for unmet preferences.')+
  choose('weight','Preference weight',[0.25,0.5,1].map(v=>opt(v,v.toFixed(2),lw)).join(''))+
- table(['Method','Minimum','Median / 50','Maximum','Median gain','Wins','Ties','Losses'],r.map(a=>[name(a.method),a.minimum,'<b>'+a.median+'</b>',a.maximum,plus(a.median_net),a.wins,a.ties,a.losses]))+
- '<p class="r-note">A win means more correct decisions than time alone on the same assignment. Gains compare matched draws, so the median gain can differ from the difference of the two medians.</p>'+
+ table(['Method','Mean efficiency','Minimum','Median / 50','Maximum','Median gain','Wins','Ties','Losses'],r.map(a=>[name(a.method),efficiency(a),a.minimum,'<b>'+a.median+'</b>',a.maximum,plus(a.median_net),a.wins,a.ties,a.losses]))+
+ '<p class="r-note">Mean efficiency covers all 5,000 decisions per row. The count columns show exact decisions. A win means more correct decisions than time alone on the same assignment. Gains compare matched draws, so the median gain can differ from the difference of the two medians.</p>'+
  heading('Uncertainty on the first assignment','Fixed weight 0.5. We resampled the ten maps together with their five personas 10,000 times. Intervals describe paired differences in correct counts versus time alone.')+
- table(['Method','Gain','95% interval'],ci.map(a=>[name(a.method),plus(a.net),plus(a.low)+' to '+plus(a.high)]))+
+ table(['Method','Gain','95% interval','Efficiency gain (pp)','95% interval (pp)'],ci.map(a=>[name(a.method),plus(a.net),plus(a.low)+' to '+plus(a.high),pp(a.difference_pp),fmt(a.low_pp,2)+' to '+fmt(a.high_pp,2)]))+
+ '<p class="r-note">Efficiency gains compare the method and time alone in percentage points (pp).</p>'+
  '<div class="r-downloads">'+download('distribution','All weights')+download('intervals','All paired intervals')+'</div>';
 }
 function missingTab(){
@@ -169,9 +188,9 @@ function missingTab(){
  [...new Set(subsets.map(r=>r.set))].map(panel=>{
  const rows=subsets.filter(r=>r.set===panel),ids=[...new Set(rows.map(r=>r.method))];
  return '<h4>'+trackNames[s]+' · Maps grouped by '+(panel==='Gemma · Seoul'?'Gemma':'GPT-5-mini')+' completeness</h4>'+
- table(['Method','All correct','Complete maps','Incomplete maps','Failures across all maps'],ids.map(id=>{
+ table(['Method','Correct','Efficiency','Complete maps','Efficiency','Incomplete maps','Efficiency','Failures across all maps'],ids.map(id=>{
  const by=k=>rows.find(r=>r.method===id&&r.group===k);
- return [name(id),...['all','complete','incomplete'].map(k=>by(k)?pair(by(k).correct,by(k).n):'—'),by('all').invalid];
+ return [name(id),...['all','complete','incomplete'].flatMap(k=>by(k)?[pair(by(k).correct,by(k).n),efficiency(by(k))]:['—','—']),by('all').invalid];
  }));
  }).join('')+
  '<p class="r-note">Each fraction counts correct decisions within that subset. Complete maps can differ in difficulty from incomplete maps. Across 150 tasks, the SVM fallback lifted GPT-5-mini from 49 to 66 correct decisions.</p>'+download('fallback','All fallback panels');

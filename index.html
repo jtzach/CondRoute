@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Explore CondRoute, a pedestrian routing method, and CondRouteBench, its four-track benchmark of 250 routing tasks and 1,291 street images."><title>CondRoute &amp; CondRouteBench · Compare walking routes</title><link rel="stylesheet" href="common.css?v=demo2"><link rel="stylesheet" href="explore.css?v=tracks3"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Explore CondRoute, a pedestrian routing method, and CondRouteBench, its four-track benchmark of 250 routing tasks and 1,291 street images."><title>CondRoute &amp; CondRouteBench · Compare walking routes</title><link rel="stylesheet" href="common.css?v=demo2"><link rel="stylesheet" href="explore.css?v=efficiency"></head>
 <body>
 <header class="cr-bar"><div class="cr-wrap"><a class="cr-brand" href="index.html" aria-label="CondRoute home"><svg aria-hidden="true" viewBox="0 0 42 42" width="36" height="36"><path d="M7 32L18 10L32 32L36 8" stroke="#00796d" fill="none" stroke-width="4"/><g fill="white" stroke="#043c38" stroke-width="3"><circle cx="7" cy="32" r="4"/><circle cx="18" cy="10" r="4"/><circle cx="32" cy="32" r="4"/></g><circle cx="36" cy="8" r="5" fill="#ca5423"/></svg>CondRoute</a>
 <a class="cr-code" href="https://github.com/jtzach/CondRoute/tree/codex/condroute-revision-2026-12" target="_blank" rel="noopener">Code<span>&nbsp;&amp; data</span>&nbsp;↗</a>
@@ -38,8 +38,8 @@
 </article>
 <aside class="compare">
 <div class="topline"><h2>Compare routes</h2><div class="switches"><button id="all">Show all</button><button id="pair">Pair only</button></div></div>
-<p class="hint">Tick routes to overlay them. Select a name to inspect its rules and outcome.</p>
-<div id="cols"><span>Show</span><span>Route</span><span>min</span><span>Outcome</span></div>
+<p class="hint">Tick routes to overlay them. Select a name to inspect its rules. <a href="#scoring">How is efficiency scored?</a></p>
+<div id="cols"><span>Show</span><span>Route</span><span>min</span><span>Outcome</span><span>Efficiency</span></div>
 <div id="choices"></div>
 <div class="story" aria-live="polite">
 <div class="cap" id="pname"></div>
@@ -59,13 +59,15 @@
 </section>
 <section class="scoring" id="scoring" aria-labelledby="scoretitle">
   <div class="why"><p class="cap">CondRouteBench</p>
-  <h2 id="scoretitle">How does a route earn a point?</h2>
-  <p>Run the same trip twice. The reference run uses the specified preferences and reference street conditions. The test run can change the parser, the vision model or the route solver.</p>
-  <p><b>1 point</b> for any feasible route with the lowest reference cost, including ties. If the trip is impossible, only a “no route” answer earns the point.</p>
-  <p><b>0 points</b> for other answers. The orange detour is wide enough, but it costs 12. The green route also meets the width rule and costs only 10. We report the extra 2 separately as <b>20% excess cost</b>.</p>
+  <h2 id="scoretitle">How close is the detour?</h2>
+  <p>Run the same trip twice. The reference run uses the specified preferences and street conditions. The test run can change the parser, vision model or route solver. We score both under the reference rules.</p>
+  <p><b>Exact decision.</b> Any feasible route with minimum cost earns 1 point, including ties. Other routes earn 0.</p>
+  <p><b>Route efficiency.</b> Divide the minimum cost by the cost of a feasible route. The orange detour is wide enough, but costs 12 when the green route costs 10. Its efficiency is 10 ÷ 12.</p>
+  <div class="detour-score"><span><b>0 / 1</b>Exact</span><span><b>83.3%</b>Efficiency</span><span><b>20%</b>Excess cost</span></div>
+  <p>Correctly reporting no feasible route earns 1 point and 100% efficiency. Violations, missed routes and failed outputs earn 0 on both scores. Excess cost applies only to feasible walks.</p>
   <a href="results.html">Compare results by track →</a>
   </div>
-  <figure><a href="media/condroutebench.jpg?v=detour" target="_blank" rel="noopener" aria-label="Open the full-size illustrated benchmark and scoring example"><img width="1800" height="1303" src="media/condroutebench.jpg?v=detour" alt="Four CondRouteBench tracks and one trip. The orange detour meets a wheelchair user's 1.5 m width requirement but costs 12 against a minimum of 10. It scores zero and costs 20% extra."></a><figcaption>Illustrated example · <a href="media/condroutebench.jpg?v=detour" target="_blank" rel="noopener">View full size ↗</a></figcaption></figure>
+  <figure><a href="media/condroutebench.jpg?v=efficiency" target="_blank" rel="noopener" aria-label="Open the full-size illustrated benchmark and scoring example"><img width="1800" height="1303" src="media/condroutebench.jpg?v=efficiency" alt="Four CondRouteBench tracks and one trip. The orange detour meets a wheelchair user's 1.5 m width requirement but costs 12 against a minimum of 10. It earns zero exact points, 83.3% efficiency and 20% excess cost."></a><figcaption>Illustrated example · <a href="media/condroutebench.jpg?v=efficiency" target="_blank" rel="noopener">View full size ↗</a></figcaption></figure>
 </section>
 <div class="more"><div><p class="cap">Requests</p><h2>20 pedestrian profiles</h2><p>Requirements remove streets from the graph. Preferences change the cost of the remaining streets. See what happens when the same need is worded differently.</p><a href="personas.html">Explore the profiles →</a><a href="tour/explorer/">Try 800 ways to ask for a route →</a></div>
 <div><p class="cap">Street evidence</p><h2>1,291 images across four tracks</h2><p>Browse 1,255 images from Seoul, WalkScapes and SANPO-Real. The 36 Kypseli Mapillary photos are represented by their image IDs because individual credits are unavailable.</p><a href="photos.html">Browse the photos →</a></div>
@@ -75,11 +77,11 @@
 
 <dialog id="about"><button id="close" class="outline">Close</button><h2>Reading this map</h2>
 <p>Each checked row draws one route. On shared segments, the colors run side by side. S and G are the same start and goal for all personas. Gold highlights the selected segment. Use the street selector below the map for overlapping streets.</p>
-<p>The time-only Dijkstra path ignores street conditions. Its outcome is scored for the focused persona. Other rows are scored independently against their own persona, so compare travel times across people, and excess cost within a person. An empty path can be the right answer.</p>
+<p>The time-only Dijkstra path ignores street conditions. Its outcome is scored for the focused persona. Other rows are scored against their own persona. Compare efficiency and excess cost within a person. Route efficiency is the lowest feasible cost divided by the returned cost. A correct no-route decision earns 100%. A violation, missed route or failed output earns 0%.</p>
 <p>Controlled tracks use measurements and human annotations. Kypseli uses spatial priors. Choosing a model changes the data the solver sees. The outcome is still evaluated with reference observations. Predictions are precomputed and require no live AI calls. A missing prediction prevents a complete map. Changing an estimate is a temporary experiment.</p>
 <p>On controlled maps each minute is multiplied by 1 + the preference weight × the fraction of missed preferences on that street. A 10-minute segment missing one of two preferences costs 12.5 at weight 0.50. Hard requirements apply at every weight. Weight zero is an illustration outside the paper’s three settings.</p>
 <p>The mapped Kypseli trips use their own fixed weights and stored model outputs. The reference uses spatial priors. No human panel selected the routes. The trip times are benchmark values and these recommendations are for research only.</p>
 <a href="personas.html">Read the persona rules →</a></dialog>
 <dialog id="light"><button class="outline" id="lightClose">Close</button><img id="large" alt=""><p id="caption"></p></dialog>
-<script src="photos.js"></script><script src="cases.js"></script><script src="engine.js"></script><script src="profiles.js?v=tracks3"></script><script src="explore.js?v=tracks3"></script>
+<script src="photos.js"></script><script src="cases.js"></script><script src="engine.js"></script><script src="profiles.js?v=tracks3"></script><script src="explore.js?v=efficiency"></script>
 </body></html>

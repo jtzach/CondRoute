@@ -6,6 +6,13 @@ let s,m,people,k,method,g,ky,rows,weights,edge,changes={},zoom=1,selected=new Se
 const keys=()=>Object.keys(people),order=()=>['time',...keys()];
 const label=id=>id==='time'?'Dijkstra · time only':id+' · '+people[id].name;
 const duration=path=>path.length?pretty(path.reduce((t,e)=>t+weights[e].duration_min,0)):'—';
+// For a feasible path, 1 + excess/100 is returned cost / optimum.
+function efficiency(route){
+  if(route.status==='optimal'||route.status==='correct_no_route')return '100%';
+  if(route.status!=='costlier')return '0%';
+  const score=10000/(100+route.excess);
+  return score>=99.995?'&lt;100%':score.toFixed(score>=99.95?2:1)+'%';
+}
 const tidy=id=>id==='time'?'Dijkstra':id;
 const direct=()=>({source:s,map:m,profile:k,method:method});
 const toResults=()=> 'results.html?'+query(direct());
@@ -58,7 +65,7 @@ function draw(){
     let detail=alerts[route.status]||route.status;
     if(route.status==='costlier')detail='+'+pretty(route.excess)+'% cost';
     const title=id==='time'?'Dijkstra · time only <small>(vs '+k+')</small>':people[id].name;
-    return '<div class="choice '+(id===k?'focus':'')+'" style="--clr:'+color[id]+'"><label class="tick"><input type="checkbox" aria-label="Show '+label(id)+'" data-pick="'+id+'" '+(selected.has(id)?'checked':'')+'></label><button class="selectPerson" data-role="'+id+'" aria-pressed="'+(k===id)+'"><span class="pTitle">'+(id==='time'?'<b>↗</b>':'<b>'+id+'</b>')+title+'</span><span class="duration">'+duration(route.path)+'</span><span class="state '+route.status+'">'+detail+'</span></button></div>';
+    return '<div class="choice '+(id===k?'focus':'')+'" style="--clr:'+color[id]+'"><label class="tick"><input type="checkbox" aria-label="Show '+label(id)+'" data-pick="'+id+'" '+(selected.has(id)?'checked':'')+'></label><button class="selectPerson" data-role="'+id+'" aria-pressed="'+(k===id)+'"><span class="pTitle">'+(id==='time'?'<b>↗</b>':'<b>'+id+'</b>')+title+'</span><span class="duration">'+duration(route.path)+'</span><span class="state '+route.status+'">'+detail+'</span><span class="route-eff" aria-label="Route efficiency '+efficiency(route)+'">'+efficiency(route)+'</span></button></div>';
   }).join('');
   $('choices').querySelectorAll('input').forEach(el=>el.onchange=()=>{
     if(el.checked)selected.add(el.dataset.pick);else selected.delete(el.dataset.pick);

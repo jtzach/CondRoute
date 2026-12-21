@@ -111,7 +111,7 @@ summary:hover{text-decoration:underline}
 .wide .current{background:var(--mint);box-shadow:inset 4px 0 var(--teal)}
 .wide .current button{color:var(--ink)}
 .wide td:last-child{font-weight:600}
-.mode{gap:.35rem}.mode button{padding:.55rem .8rem}
+.mode{gap:.35rem;flex-wrap:wrap}.mode button{padding:.55rem .8rem}
 .results td{min-width:117px}.results td:last-child{background:#f3f8f6}
 .results td em{display:block;font-style:normal;font-size:.77rem;color:var(--gray);font-weight:400}
 .results td strong{font-size:1.04rem}
@@ -229,18 +229,18 @@ nav{flex-wrap:wrap} @media(max-width:650px){nav{gap:9px 15px!important;justify-c
 <div class="heading"><div><p class="overline">One request &nbsp; / &nbsp; All methods</p><h2 id="all">Which interpretations change the decision?</h2></div><a href="#controls">Back to controls ↑</a></div>
 <p id="tableNote"></p>
 <div class="scroll"><table class="wide">
-<thead><tr><th scope="col">Text input</th><th scope="col">Required</th><th scope="col">Preferred</th><th scope="col">Plan match</th><th id="mapNumber" scope="col">Decision</th><th scope="col">Correct on 10 maps</th></tr></thead><tbody id="allRows"></tbody>
+<thead><tr><th scope="col">Text input</th><th scope="col">Required</th><th scope="col">Preferred</th><th scope="col">Plan match</th><th id="mapNumber" scope="col">Decision</th><th scope="col">Correct on 10 maps</th><th scope="col">Mean efficiency</th></tr></thead><tbody id="allRows"></tbody>
 </table></div>
 <p class="hint">Select a method to trace its route. The intended plan is a control. It supplies the stated conditions directly, skipping text interpretation.</p>
 </section>
 <section class="overview" id="study" aria-labelledby="overall">
 <div class="heading"><div><p class="overline">All 800 requests &nbsp; / &nbsp; Reference observations</p><h2 id="overall">How does the wording affect performance?</h2></div>
-<div class="mode" role="group" aria-label="Choose summary metric"><button data-mode="0">Plan match</button><button data-mode="2">Correct decision</button></div></div>
+<div class="mode" role="group" aria-label="Choose summary metric"><button data-mode="0">Plan match</button><button data-mode="2">Correct decision</button><button data-mode="4">Route efficiency</button></div></div>
 <p id="basis"></p>
 <div class="scroll"><table class="wide results">
 <thead><tr><th scope="col">Parser</th><th scope="col">L1 · Explicit</th><th scope="col">L2 · Conversational</th><th scope="col">L3 · Context</th><th scope="col">L4 · Distractor</th><th scope="col">All four forms</th></tr></thead>
 <tbody id="studyRows"></tbody></table></div>
-<p class="hint">Each bar shows the proportion correct among observed outputs. Missing records are excluded. Unreadable records count as errors. Related prompts and repeated maps share inputs. The totals describe performance on scripted cases.</p>
+<p class="hint">Plan match and correct decision use observed outputs. Route efficiency includes missing records as zero. Unreadable records count as errors. Related prompts and repeated maps share inputs. The totals describe performance on scripted cases.</p>
 <div class="examples" id="examples" hidden>
 <div><h3>One way to read these results</h3><p>“Some room across the path” gives no number. The benchmark interprets this preference as 2 m. Astra chose 1.5 m. Nine maps still yielded the same optimum. On the tenth, this interpretation changed the route.</p></div>
 <button id="trace">Inspect the width example →</button></div>
@@ -250,7 +250,7 @@ nav{flex-wrap:wrap} @media(max-width:650px){nav{gap:9px 15px!important;justify-c
 <div class="steps">
 <article><h3>One intended plan</h3><p>Each set of four synthetic English requests shares the same conditions. L2 rephrases L1. L3 adds a trip narrative to L2. L4 adds an irrelevant detail. The highlighted phrases show the construction after parsing. Models receive plain text.</p></article>
 <article><h3>One routing rule</h3><p>Dijkstra excludes every street that fails a requirement. A segment’s cost equals its time multiplied by 1 plus half the share of missed preferences. Missing one of two preferences raises a 10-minute segment to 12.5 equivalent minutes.</p></article>
-<article><h3>One reference decision</h3><p>We score every route against the intended plan and reference observations. Any feasible minimum-cost path counts, including ties. Reporting no route counts when none exists. Excess cost compares feasible routes only.</p></article>
+<article><h3>One reference decision</h3><p>We score every route against the intended plan and reference observations. Any feasible minimum-cost path counts, including ties. Reporting no route counts when none exists. Excess cost compares feasible routes only. Route efficiency divides the minimum feasible cost by the returned cost. A route costing 12 when 10 is possible earns 83.3%. Correct no-route decisions earn 100%. All other failures earn 0%.</p></article>
 </div>
 <details><summary>What the conditions and methods mean</summary>
 <div class="notes">
@@ -450,6 +450,11 @@ function showSequences(g,r,w,bad,status){
   }
   $('sequences').innerHTML=h;
 }
+
+const routeMeans = {"authored":[[100.0,12000],[100.0,3000],[100.0,3000],[100.0,3000],[100.0,3000]],"keywords":[[85.745169989,12000],[94.01604459,3000],[84.577103841,3000],[84.577103841,3000],[79.810427683,3000]],"scoped":[[90.423572157,12000],[98.19520094,3000],[90.616366688,3000],[89.658084545,3000],[83.224636457,3000]],"astra":[[99.999517857,12000],[100.0,3000],[100.0,3000],[100.0,3000],[99.99807143,3000]],"gemma":[[0.0,12000],[0.0,3000],[0.0,3000],[0.0,3000],[0.0,3000]],"gemma_unwrapped":[[47.889127521,12000],[51.348935956,3000],[54.01486781,3000],[47.511369654,3000],[38.681336665,3000]],"gpt5":[[98.972198212,12000],[98.321416405,3000],[99.122406126,3000],[99.348648779,3000],[99.096321537,3000]],"mini":[[92.118575922,12000],[99.059040839,3000],[98.637576148,3000],[91.831039897,3000],[78.946646805,3000]]};
+const efficiency = row => !row ? 0 : row[0] < 2 ? 100 : row[0] === 2 ? 10000/(100+row[3]) : 0;
+const meanEfficiency = rows => rows ? rows.reduce((a,r)=>a+efficiency(r),0)/rows.length : 0;
+const ef = value => value === 100 || value === 0 ? value+'%' : fmt(value,value>=99.995?4:2)+'%';
 function route(){
   const s=state.source,v=state.vision,m=state.index,g=D.maps[m],d=decisions(state.parser);
   const fallback=decisions('authored')[m];
@@ -472,7 +477,7 @@ function route(){
     'At least one street record is unreadable on this map. The search is counted as a failure.',
     'This parser has no recorded output for the request. Only the reference result is shown.'
   ];
-  $('narrative').textContent=messages[status];
+  $('narrative').textContent=messages[status]+' Route efficiency is '+ef(efficiency(rec))+'.';
   $('success').textContent=d?correct(d)+' / 10 correct':'No recorded result';
   const box=document.querySelector('.strip');
   if(!box.children.length)for(let j=0;j<10;j++){
@@ -495,16 +500,20 @@ function compare(){
     const pid=pred(m),p=D.plans[pid],d=decisions(m),active=m===state.parser;
     const valid=pid==='missing'?'Unavailable':!p?'Unreadable':pid===pred('authored')?'Exact':'Different';
     const match=pid==='missing'?'na':pid===pred('authored')?'ok':'bad';
-    return '<tr class="'+(active?'current':'')+'"><th scope="row"><button data-p="'+safe(m)+'" aria-pressed="'+active+'">'+safe(title(m))+'</button></th><td>'+(p?list(p[0]):'—')+'</td><td>'+(p?list(p[1]):'—')+'</td><td class="'+match+'">'+valid+'</td><td>'+routeLabel(d?d[state.index][0]:8)+'</td><td>'+(d?correct(d)+' / 10':'—')+'</td></tr>';
+    return '<tr class="'+(active?'current':'')+'"><th scope="row"><button data-p="'+safe(m)+'" aria-pressed="'+active+'">'+safe(title(m))+'</button></th><td>'+(p?list(p[0]):'—')+'</td><td>'+(p?list(p[1]):'—')+'</td><td class="'+match+'">'+valid+'</td><td>'+routeLabel(d?d[state.index][0]:8)+'</td><td>'+(d?correct(d)+' / 10':'—')+'</td><td>'+ef(meanEfficiency(d))+'</td></tr>';
   }).join('');
   document.querySelectorAll('[data-p]').forEach(n=>n.onclick=()=>{state.parser=n.dataset.p;update();$('parser').focus()});
 }
 function study(){
   const metric=state.metric;
   document.querySelectorAll('[data-mode]').forEach(n=>n.setAttribute('aria-pressed',String(+n.dataset.mode===metric)));
-  $('basis').textContent=metric===0?'A plan matches when both condition sets agree with the intended plan. Each level contains 200 requests.':'Each level tests up to 3,000 decisions with reference observations. Each visual request runs on two photo sources and each access request runs on one. The route filters above do not change these totals.';
+  $('basis').textContent=metric===4?'Mean route efficiency covers all 3,000 planned decisions per wording level. Each feasible route earns 100 × minimum cost ÷ returned cost, using the reference rules. Correct no-route decisions earn 100%. Failures and missing decisions earn 0%.':metric===0?'A plan matches when both condition sets agree with the intended plan. Each level contains 200 requests.':'Each level tests up to 3,000 decisions with reference observations. Each visual request runs on two photo sources and each access request runs on one. The route filters above do not change these totals.';
   $('studyRows').innerHTML=D.methods.filter(m=>m!=='authored').map(m=>{
     const cells=[1,2,3,4,0].map(l=>{
+      if(metric===4){
+        const [score,n]=routeMeans[m][l];
+        return '<td><strong>'+ef(score)+'</strong><span class="line" aria-hidden="true"><i style="width:'+score+'%"></i></span><em>'+n.toLocaleString('en-US')+' decisions</em></td>';
+      }
       const a=D.summary[m][l][metric],b=D.summary[m][l][metric+1],pct=b?100*a/b:0;
       return '<td>'+(b?'<strong>'+fmt(pct,(pct>99.9&&pct<100)||(pct>0&&pct<.1)?2:1)+'%</strong><span class="line" aria-hidden="true"><i style="width:'+pct+'%"></i></span><em>'+a.toLocaleString('en-US')+' / '+b.toLocaleString('en-US')+'</em>':'Unavailable')+'</td>';
     }).join('');
