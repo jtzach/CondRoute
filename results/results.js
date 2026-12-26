@@ -38,7 +38,7 @@ const choices=s=>s==='Kypseli'?['time','qwen3-vl-235b','keyword_reference_images
 const people=s=>Object.keys(d.people).filter(p=>p.startsWith(s==='Kypseli'?'P':s==='Seoul'?'A':'C'));
 const q=new URLSearchParams(location.search);
 let s=sources.includes(q.get('source'))?q.get('source'):'SANPO', p=q.get('profile')||'',m=q.get('method')||views[s][2],map=q.get('map')||'map_01',ac=p||people(s)[0];
-let tab='Methods',lw=0.5,group='all';
+let tab=q.get('tab')||'Methods',lw=0.5,group='all';
 const fmt=(x,n=1)=>x==null?'—':Number(x).toFixed(n),plus=x=>x>0?'+'+x:x;
 const pc=(x,n=1)=>x==null?'—':fmt(x,n)+'%',pair=(x,n)=>n?x+' / '+n:'—';
 const efficiency=r=>r.efficiency_pct===100?'100%':r.efficiency_pct===0?'0%':pc(r.efficiency_pct,r.efficiency_pct>=99.995?4:2);
@@ -162,11 +162,11 @@ function visionTab(){
 }
 function wordingTab(){
  const rows=tabs.language;
- return heading('How often did the parser recover the plan?','Across the three controlled tracks, we tested ten core requests, 30 paraphrases and 136 closely related variants. Exact matches require the authored sets of both required conditions and preferences.')+
- table(['Parser','Core requests','Paraphrases','Paired variants','All exact','Usable'],[...new Set(rows.map(r=>r.model))].map(k=>{
+ return heading('How often did the parser recover the plan?','Across the three controlled tracks, we tested ten core requests, 30 paraphrases and 136 combinations of one requirement and one preference. Exact matches require the authored sets of both required conditions and preferences.')+
+ table(['Parser','Core requests','Paraphrases','Combinations','All exact','Usable'],[...new Set(rows.map(r=>r.model))].map(k=>{
  const lines=rows.filter(r=>r.model===k),sum=f=>lines.reduce((t,v)=>t+v[f],0);
  return [name(k),...['original','paraphrase','pairs'].map(g=>{const r=lines.find(a=>a.group===g);return r?pair(r.exact,r.n):'—'}),pair(sum('exact'),sum('n')),pair(sum('valid'),sum('n'))];
- }))+'<p class="r-note">Astra received only the ten core requests. The two Gemma repeat rows score the same second responses, first strictly and then allowing an outer markdown code fence. Usable plans can contain conflicting conditions.</p>'+
+ }))+'<p class="r-note">Astra processed the ten core requests first and the other 166 in a follow-up run. With reference street observations, its 30 paraphrases yielded 450 correct decisions out of 450. <a href="tour/ablation/#language">Compare route outcomes</a>. The two Gemma repeat rows score the same second responses, first strictly and then allowing an outer markdown code fence. Usable plans can contain conflicting conditions.</p>'+
  heading('Requirements versus preferences','The two components can each match independently. Unreadable records count as incorrect in both columns.')+
  table(['Parser','Request set','Usable','Requirements exact','Preferences exact'],rows.map(r=>[name(r.model),r.group,pair(r.valid,r.n),pair(r.hard_exact,r.n),pair(r.soft_exact,r.n)]))+download('language','Plan scores and missed IDs');
 }
@@ -200,7 +200,7 @@ function costTab(){
  return heading('How much time does routing take?', 'With observations and requests in memory, the controlled Python solver took '+fmt(d.warm.median_ms,3)+' ms at the median and '+fmt(d.warm.p95_ms,3)+' ms at the 95th percentile across 15,000 decisions. The Kypseli implementation took 3.49 and 10.10 ms respectively.')+
  heading('Hosted inference · OpenRouter','All new runs cost $'+fmt(amount,2)+' in returned usage charges. Times sum service durations over attempts per item and exclude queue waits and retry delays. Rows include all three controlled tracks and the wording and route trials.')+
  table(['Model','Task','Items','Attempts','First usable','Final usable','Median (s)','P95 (s)','USD'],tabs.timing.map(r=>[name(r.model),r.set==='direct'?'Routing · '+(r.study==='diagnostic'?'minimal':r.study):r.study==='diagnostic'?'Language repeat':r.set,r.items,r.attempts,r.first_valid,r.last_valid,fmt(r.median_seconds,2),fmt(r.p95_seconds,2),'$'+fmt(r.USD,5)]))+
- heading('GPT-6.3 Astra · Codex','Astra used up to eight images per batch. A session includes overhead. Codex costs were unavailable and are excluded from the OpenRouter total.')+
+ heading('GPT-6.3 Astra · Codex','Astra used up to eight images per batch. Each compact language request used its own session. The ten core requests used CLI 0.178.0-alpha.5 and the 166 follow-up requests used 0.180.0-alpha.5.1. Times include session overhead. Codex costs were unavailable and are excluded from the OpenRouter total.')+
  table(['Task','Items','Sessions','Median per session (s)','Mean per item (s)'],Object.entries(d.astra).map(([k,a])=>[k.replace('single_','Single · '),a.items,a.sessions,fmt(a.median_request_seconds,2),fmt(a.mean_seconds_per_item,2)]))+
  heading('Local vision · CPU','Elapsed milliseconds per image including decoding. Separate 20-image probes reached peak process working sets of 336 MiB for the SVM including fitting from cached features and 794 MiB for frozen SegFormer.')+
  table(['Method','Study','Items','Decode median','Inference median','Total median','Total P95'],tabs.cpu.map(r=>[name(r.model),r.set,r.n,fmt(r.decode_median_ms),fmt(r.predict_median_ms),fmt(r.total_median_ms),fmt(r.total_p95_ms)]))+
