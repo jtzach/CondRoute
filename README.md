@@ -38,6 +38,10 @@ On the first 150 controlled tasks, mandatory requirements alone yield **95 exact
 
 [Results by track](https://github.com/jtzach/CondRoute/blob/codex/condroute-revision-2026-12/results/pedestrian-results.md) · [Scoring code and tables](https://github.com/jtzach/CondRoute/blob/codex/condroute-revision-2026-12/efficiency/README.md) · [Compare routes live](https://jtzach.github.io/CondRoute/#scoring)
 
+## Interpreting a walking request
+
+GPT-6.3 Astra recovered both the required and preferred conditions on **176 of 176 requests**. It matched 10 of 10 core plans, 30 of 30 paraphrases and 136 of 136 constructed combinations. The [compact comparison](https://jtzach.github.io/CondRoute/results.html?source=Seoul&tab=Language) shows each parser’s scores. The [800-request experiment](https://jtzach.github.io/CondRoute/tour/explorer/) separately tests longer descriptions and changes of mind.
+
 ## Explore and reproduce
 
 - [Study design, route scoring and image credits](https://github.com/jtzach/CondRoute/blob/codex/condroute-revision-2026-12/results/pedestrian-study.md)
