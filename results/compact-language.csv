@@ -1,0 +1,25 @@
+model,group,n,valid,exact,hard_exact,soft_exact,errors
+keywords,original,10,10,10,10,10,
+keywords,paraphrase,30,30,27,29,27,A1v3 A2v2 A3v3
+keywords,pairs,136,136,136,136,136,
+templates,original,10,10,10,10,10,
+templates,paraphrase,30,30,27,29,27,A1v3 A2v2 A3v3
+templates,pairs,136,136,136,136,136,
+mini,original,10,10,10,10,10,
+mini,paraphrase,30,30,27,29,27,A3v3 A5v2 A5v3
+mini,pairs,136,136,136,136,136,
+gpt5,original,10,10,10,10,10,
+gpt5,paraphrase,30,30,25,28,26,A3v3 A4v1 A5v3 C1v3 C3v3
+gpt5,pairs,136,136,136,136,136,
+gemma,original,10,0,0,0,0,A1 A2 A3 A4 A5 C1 C2 C3 C4 C5
+gemma,paraphrase,30,0,0,0,0,A1v1 A1v2 A1v3 A2v1 A2v2 A2v3 A3v1 A3v2 A3v3 A4v1 A4v2 A4v3 A5v1 A5v2 A5v3 C1v1 C1v2 C1v3 C2v1 C2v2 C2v3 C3v1 C3v2 C3v3 C4v1 C4v2 C4v3 C5v1 C5v2 C5v3
+gemma,pairs,136,0,0,0,0,pair01-0 pair01-1 pair02-0 pair02-1 pair03-0 pair03-1 pair04-0 pair04-1 pair05-0 pair05-1 pair06-0 pair06-1 pair07-0 pair07-1 pair09-0 pair09-1 pair10-0 pair10-1 pair11-0 pair11-1 pair12-0 pair12-1 pair13-0 pair13-1 pair14-0 pair14-1 pair15-0 pair15-1 pair16-0 pair16-1 pair17-0 pair17-1 pair18-0 pair18-1 pair19-0 pair19-1 pair20-0 pair20-1 pair21-0 pair21-1 pair22-0 pair22-1 pair23-0 pair23-1 pair24-0 pair24-1 pair25-0 pair25-1 pair26-0 pair26-1 pair27-0 pair27-1 pair28-0 pair28-1 pair29-0 pair29-1 pair30-0 pair30-1 pair31-0 pair31-1 pair32-0 pair32-1 pair33-0 pair33-1 pair34-0 pair34-1 pair35-0 pair35-1 pair36-0 pair36-1 pair37-0 pair37-1 pair38-0 pair38-1 pair39-0 pair39-1 pair40-0 pair40-1 pair41-0 pair41-1 pair42-0 pair42-1 pair43-0 pair43-1 pair44-0 pair44-1 pair45-0 pair45-1 pair46-0 pair46-1 pair47-0 pair47-1 pair48-0 pair48-1 pair49-0 pair49-1 pair50-0 pair50-1 pair51-0 pair51-1 pair52-0 pair52-1 pair53-0 pair53-1 pair54-0 pair54-1 pair55-0 pair55-1 pair56-0 pair56-1 pair57-0 pair57-1 pair58-0 pair58-1 pair59-0 pair59-1 pair60-0 pair60-1 pair61-0 pair61-1 pair62-0 pair62-1 pair64-0 pair64-1 pair65-0 pair65-1 pair66-0 pair66-1 pair67-0 pair67-1 pair68-0 pair68-1 pair69-0 pair69-1 pair70-0 pair70-1
+gemma_strict_repeat,original,10,0,0,0,0,A1 A2 A3 A4 A5 C1 C2 C3 C4 C5
+gemma_strict_repeat,paraphrase,30,0,0,0,0,A1v1 A1v2 A1v3 A2v1 A2v2 A2v3 A3v1 A3v2 A3v3 A4v1 A4v2 A4v3 A5v1 A5v2 A5v3 C1v1 C1v2 C1v3 C2v1 C2v2 C2v3 C3v1 C3v2 C3v3 C4v1 C4v2 C4v3 C5v1 C5v2 C5v3
+gemma_strict_repeat,pairs,136,0,0,0,0,pair01-0 pair01-1 pair02-0 pair02-1 pair03-0 pair03-1 pair04-0 pair04-1 pair05-0 pair05-1 pair06-0 pair06-1 pair07-0 pair07-1 pair09-0 pair09-1 pair10-0 pair10-1 pair11-0 pair11-1 pair12-0 pair12-1 pair13-0 pair13-1 pair14-0 pair14-1 pair15-0 pair15-1 pair16-0 pair16-1 pair17-0 pair17-1 pair18-0 pair18-1 pair19-0 pair19-1 pair20-0 pair20-1 pair21-0 pair21-1 pair22-0 pair22-1 pair23-0 pair23-1 pair24-0 pair24-1 pair25-0 pair25-1 pair26-0 pair26-1 pair27-0 pair27-1 pair28-0 pair28-1 pair29-0 pair29-1 pair30-0 pair30-1 pair31-0 pair31-1 pair32-0 pair32-1 pair33-0 pair33-1 pair34-0 pair34-1 pair35-0 pair35-1 pair36-0 pair36-1 pair37-0 pair37-1 pair38-0 pair38-1 pair39-0 pair39-1 pair40-0 pair40-1 pair41-0 pair41-1 pair42-0 pair42-1 pair43-0 pair43-1 pair44-0 pair44-1 pair45-0 pair45-1 pair46-0 pair46-1 pair47-0 pair47-1 pair48-0 pair48-1 pair49-0 pair49-1 pair50-0 pair50-1 pair51-0 pair51-1 pair52-0 pair52-1 pair53-0 pair53-1 pair54-0 pair54-1 pair55-0 pair55-1 pair56-0 pair56-1 pair57-0 pair57-1 pair58-0 pair58-1 pair59-0 pair59-1 pair60-0 pair60-1 pair61-0 pair61-1 pair62-0 pair62-1 pair64-0 pair64-1 pair65-0 pair65-1 pair66-0 pair66-1 pair67-0 pair67-1 pair68-0 pair68-1 pair69-0 pair69-1 pair70-0 pair70-1
+gemma_unwrapped,original,10,10,2,3,3,A1 A3 A5 C1 C2 C3 C4 C5
+gemma_unwrapped,paraphrase,30,29,5,6,5,A1v3 A2v3 A3v1 A3v2 A3v3 A4v1 A4v3 A5v1 A5v2 A5v3 C1v1 C1v2 C1v3 C2v1 C2v2 C2v3 C3v1 C3v2 C3v3 C4v1 C4v2 C4v3 C5v1 C5v2 C5v3
+gemma_unwrapped,pairs,136,135,68,82,70,pair02-1 pair03-1 pair04-1 pair05-1 pair06-1 pair07-1 pair11-1 pair13-1 pair16-0 pair16-1 pair17-0 pair17-1 pair18-1 pair19-1 pair20-1 pair21-1 pair22-1 pair23-1 pair24-1 pair25-1 pair26-1 pair27-1 pair28-1 pair29-1 pair30-1 pair31-1 pair32-1 pair33-1 pair34-1 pair37-1 pair40-0 pair40-1 pair41-0 pair41-1 pair42-1 pair43-1 pair44-1 pair45-1 pair46-1 pair47-0 pair47-1 pair48-1 pair49-1 pair50-1 pair51-1 pair52-1 pair53-1 pair54-1 pair55-1 pair56-0 pair56-1 pair57-1 pair58-1 pair59-1 pair60-1 pair61-1 pair62-1 pair64-0 pair64-1 pair65-0 pair65-1 pair66-0 pair66-1 pair67-0 pair67-1 pair68-1 pair69-1 pair70-1
+astra,original,10,10,10,10,10,
+astra,paraphrase,30,30,30,30,30,
+astra,pairs,136,136,136,136,136,

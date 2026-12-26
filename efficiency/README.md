@@ -14,7 +14,7 @@ The mean uses every planned decision within that configuration. For a route cost
 
 | Comparison | Files in this folder | Unit |
 |---|---|---|
-| Core, controls and substitutions | controlled_summary.csv, controlled_profiles.csv, controlled_decisions.csv | 706 configurations, 59,720 decisions |
+| Core, controls and substitutions | controlled_summary.csv, controlled_profiles.csv, controlled_decisions.csv | 741 configurations, 64,970 decisions |
 | Requirements and preferences | controlled_components.csv | By track and pooled over 150 tasks |
 | Direct edge generation | controlled_direct.csv | Three settings, each on 150 tasks |
 | First assignment | controlled_primary.csv, controlled_primary_profiles.csv, controlled_routes.csv | 4,420 decisions across 90 groups |

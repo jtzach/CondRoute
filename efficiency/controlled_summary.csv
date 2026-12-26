@@ -15,6 +15,7 @@ core,SANPO,templates,reference,dijkstra,50,50,50,50,0.0,0,0,0,0,0,0,50,18,18,0,,
 reworded,SANPO,keywords,reference,dijkstra,150,150,150,150,0.0,0,0,0,0,0,0,150,54,54,0,,0,0,15000.0,100.0
 reworded,SANPO,gpt5,reference,dijkstra,150,150,136,147,2.10936,11,0,3,0,0,0,136,54,48,8,28.18866,0,0,14500.6859552825,96.6712397019
 reworded,SANPO,mini,reference,dijkstra,150,150,150,150,0.0,0,0,0,0,0,0,150,54,54,0,,0,0,15000.0,100.0
+reworded,SANPO,astra,reference,dijkstra,150,150,150,150,0.0,0,0,0,0,0,0,150,54,54,0,,0,0,15000.0,100.0
 reworded,SANPO,gemma,reference,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,54,0,96,,150,0,0.0,0.0
 reworded,SANPO,gemma_unwrapped,reference,dijkstra,150,150,15,50,15.60369,35,0,100,0,0,0,15,54,0,81,22.29098,0,0,4473.7517511344,29.8250116742
 reworded,SANPO,gemma_strict_repeat,reference,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,54,0,96,,150,0,0.0,0.0
@@ -31,6 +32,7 @@ core,SANPO,templates,hog_svm,dijkstra,50,50,32,50,3.06899,18,0,0,0,0,0,32,18,4,4
 reworded,SANPO,keywords,hog_svm,dijkstra,150,150,96,150,3.06899,54,0,0,0,0,0,96,54,12,12,8.52498,0,0,14602.6244272392,97.3508295149
 reworded,SANPO,gpt5,hog_svm,dijkstra,150,150,94,148,3.36873,54,0,2,0,0,0,94,54,13,15,9.23283,0,0,14376.306676727,95.8420445115
 reworded,SANPO,mini,hog_svm,dijkstra,150,150,96,150,3.06899,54,0,0,0,0,0,96,54,12,12,8.52498,0,0,14602.6244272392,97.3508295149
+reworded,SANPO,astra,hog_svm,dijkstra,150,150,96,150,3.06899,54,0,0,0,0,0,96,54,12,12,8.52498,0,0,14602.6244272392,97.3508295149
 reworded,SANPO,gemma,hog_svm,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,54,0,96,,150,0,0.0,0.0
 reworded,SANPO,gemma_unwrapped,hog_svm,dijkstra,150,150,22,45,9.86813,23,0,105,0,0,0,22,54,1,75,19.3072,0,0,4163.9771442185,27.7598476281
 reworded,SANPO,gemma_strict_repeat,hog_svm,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,54,0,96,,150,0,0.0,0.0
@@ -47,6 +49,7 @@ core,SANPO,templates,clip,dijkstra,50,50,36,50,2.80368,14,0,0,0,0,0,36,18,8,4,10
 reworded,SANPO,keywords,clip,dijkstra,150,150,108,150,2.80368,42,0,0,0,0,0,108,54,24,12,10.01313,0,0,14636.3435003956,97.575623336
 reworded,SANPO,gpt5,clip,dijkstra,150,150,98,148,4.22719,50,0,2,0,0,0,98,54,21,19,12.51249,0,0,14299.1029355635,95.3273529038
 reworded,SANPO,mini,clip,dijkstra,150,150,108,150,2.80368,42,0,0,0,0,0,108,54,24,12,10.01313,0,0,14636.3435003956,97.575623336
+reworded,SANPO,astra,clip,dijkstra,150,150,108,150,2.80368,42,0,0,0,0,0,108,54,24,12,10.01313,0,0,14636.3435003956,97.575623336
 reworded,SANPO,gemma,clip,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,54,0,96,,150,0,0.0,0.0
 reworded,SANPO,gemma_unwrapped,clip,dijkstra,150,150,28,62,20.56089,34,0,88,0,0,0,28,54,2,70,37.49339,0,0,5411.2649496885,36.0750996646
 reworded,SANPO,gemma_strict_repeat,clip,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,54,0,96,,150,0,0.0,0.0
@@ -63,6 +66,7 @@ core,SANPO,templates,segformer_b0,dijkstra,50,50,39,50,0.77879,11,0,0,0,0,0,39,1
 reworded,SANPO,keywords,segformer_b0,dijkstra,150,150,117,150,0.77879,33,0,0,0,0,0,117,54,36,15,3.53996,0,0,14890.1640961451,99.267760641
 reworded,SANPO,gpt5,segformer_b0,dijkstra,150,150,105,144,2.42379,39,0,6,0,0,0,105,54,31,22,8.94938,0,0,14146.3381322202,94.3089208815
 reworded,SANPO,mini,segformer_b0,dijkstra,150,150,117,150,0.77879,33,0,0,0,0,0,117,54,36,15,3.53996,0,0,14890.1640961451,99.267760641
+reworded,SANPO,astra,segformer_b0,dijkstra,150,150,117,150,0.77879,33,0,0,0,0,0,117,54,36,15,3.53996,0,0,14890.1640961451,99.267760641
 reworded,SANPO,gemma,segformer_b0,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,54,0,96,,150,0,0.0,0.0
 reworded,SANPO,gemma_unwrapped,segformer_b0,dijkstra,150,150,12,26,37.56149,14,0,124,0,0,0,12,54,2,86,69.75706,0,0,2159.7936627427,14.3986244183
 reworded,SANPO,gemma_strict_repeat,segformer_b0,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,54,0,96,,150,0,0.0,0.0
@@ -79,6 +83,7 @@ core,SANPO,templates,gpt5,dijkstra,50,50,32,50,2.26778,18,0,0,0,0,0,32,18,7,7,6.
 reworded,SANPO,keywords,gpt5,dijkstra,150,150,96,150,2.26778,54,0,0,0,0,0,96,54,21,21,6.29938,0,0,14691.1981593514,97.9413210623
 reworded,SANPO,gpt5,gpt5,dijkstra,150,150,89,146,3.9371,57,0,4,0,0,0,89,54,20,27,10.08449,0,0,14128.9989475576,94.1933263171
 reworded,SANPO,mini,gpt5,dijkstra,150,150,96,150,2.26778,54,0,0,0,0,0,96,54,21,21,6.29938,0,0,14691.1981593514,97.9413210623
+reworded,SANPO,astra,gpt5,dijkstra,150,150,96,150,2.26778,54,0,0,0,0,0,96,54,21,21,6.29938,0,0,14691.1981593514,97.9413210623
 reworded,SANPO,gemma,gpt5,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,54,0,96,,150,0,0.0,0.0
 reworded,SANPO,gemma_unwrapped,gpt5,dijkstra,150,150,8,49,39.51968,41,0,101,0,0,0,8,54,0,88,47.23084,0,0,3750.0601071296,25.0004007142
 reworded,SANPO,gemma_strict_repeat,gpt5,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,54,0,96,,150,0,0.0,0.0
@@ -95,6 +100,7 @@ core,SANPO,templates,mini,dijkstra,50,50,19,35,4.3436,16,0,0,0,0,15,19,18,2,15,9
 reworded,SANPO,keywords,mini,dijkstra,150,150,57,105,4.3436,48,0,0,0,0,45,57,54,6,45,9.50163,45,0,10116.2997220169,67.4419981468
 reworded,SANPO,gpt5,mini,dijkstra,150,150,55,105,4.61537,50,0,0,0,0,45,55,54,5,46,9.69229,45,0,10091.9352540458,67.2795683603
 reworded,SANPO,mini,mini,dijkstra,150,150,57,105,4.3436,48,0,0,0,0,45,57,54,6,45,9.50163,45,0,10116.2997220169,67.4419981468
+reworded,SANPO,astra,mini,dijkstra,150,150,57,105,4.3436,48,0,0,0,0,45,57,54,6,45,9.50163,45,0,10116.2997220169,67.4419981468
 reworded,SANPO,gemma,mini,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,54,0,96,,150,0,0.0,0.0
 reworded,SANPO,gemma_unwrapped,mini,dijkstra,150,150,16,53,19.3683,37,0,52,0,0,45,16,54,1,81,27.74379,45,0,4614.5136315579,30.7634242104
 reworded,SANPO,gemma_strict_repeat,mini,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,54,0,96,,150,0,0.0,0.0
@@ -111,6 +117,7 @@ core,SANPO,templates,astra,dijkstra,50,50,47,50,0.47885,3,0,0,0,0,0,47,18,15,0,7
 reworded,SANPO,keywords,astra,dijkstra,150,150,141,150,0.47885,9,0,0,0,0,0,141,54,45,0,7.98076,0,0,14936.4959726201,99.5766398175
 reworded,SANPO,gpt5,astra,dijkstra,150,150,128,148,2.58139,20,0,2,0,0,0,128,54,39,7,19.1023,0,0,14537.1276406029,96.9141842707
 reworded,SANPO,mini,astra,dijkstra,150,150,141,150,0.47885,9,0,0,0,0,0,141,54,45,0,7.98076,0,0,14936.4959726201,99.5766398175
+reworded,SANPO,astra,astra,dijkstra,150,150,141,150,0.47885,9,0,0,0,0,0,141,54,45,0,7.98076,0,0,14936.4959726201,99.5766398175
 reworded,SANPO,gemma,astra,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,54,0,96,,150,0,0.0,0.0
 reworded,SANPO,gemma_unwrapped,astra,dijkstra,150,150,22,53,13.59332,31,0,97,0,0,0,22,54,0,74,23.24019,0,0,4827.0942017122,32.1806280114
 reworded,SANPO,gemma_strict_repeat,astra,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,54,0,96,,150,0,0.0,0.0
@@ -127,6 +134,7 @@ core,SANPO,templates,gemma,dijkstra,50,50,23,50,5.82692,27,0,0,0,0,0,23,18,1,10,
 reworded,SANPO,keywords,gemma,dijkstra,150,150,69,150,5.82692,81,0,0,0,0,0,69,54,3,30,10.79059,0,0,14298.3831428849,95.3225542859
 reworded,SANPO,gpt5,gemma,dijkstra,150,150,67,149,6.16511,82,0,1,0,0,0,67,54,2,31,11.20246,0,0,14168.1394193286,94.4542627955
 reworded,SANPO,mini,gemma,dijkstra,150,150,69,150,5.82692,81,0,0,0,0,0,69,54,3,30,10.79059,0,0,14298.3831428849,95.3225542859
+reworded,SANPO,astra,gemma,dijkstra,150,150,69,150,5.82692,81,0,0,0,0,0,69,54,3,30,10.79059,0,0,14298.3831428849,95.3225542859
 reworded,SANPO,gemma,gemma,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,54,0,96,,150,0,0.0,0.0
 reworded,SANPO,gemma_unwrapped,gemma,dijkstra,150,150,29,100,10.7284,71,0,50,0,0,0,29,54,4,71,15.11043,0,0,9169.2630884988,61.12842059
 reworded,SANPO,gemma_strict_repeat,gemma,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,54,0,96,,150,0,0.0,0.0
@@ -143,6 +151,7 @@ core,SANPO,templates,segformer_motor,dijkstra,50,50,39,50,0.77879,11,0,0,0,0,0,3
 reworded,SANPO,keywords,segformer_motor,dijkstra,150,150,117,150,0.77879,33,0,0,0,0,0,117,54,36,15,3.53996,0,0,14890.1640961451,99.267760641
 reworded,SANPO,gpt5,segformer_motor,dijkstra,150,150,105,144,2.42379,39,0,6,0,0,0,105,54,31,22,8.94938,0,0,14146.3381322202,94.3089208815
 reworded,SANPO,mini,segformer_motor,dijkstra,150,150,117,150,0.77879,33,0,0,0,0,0,117,54,36,15,3.53996,0,0,14890.1640961451,99.267760641
+reworded,SANPO,astra,segformer_motor,dijkstra,150,150,117,150,0.77879,33,0,0,0,0,0,117,54,36,15,3.53996,0,0,14890.1640961451,99.267760641
 reworded,SANPO,gemma,segformer_motor,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,54,0,96,,150,0,0.0,0.0
 reworded,SANPO,gemma_unwrapped,segformer_motor,dijkstra,150,150,13,42,21.07507,29,0,108,0,0,0,13,54,0,83,30.52251,0,0,3646.337895836,24.3089193056
 reworded,SANPO,gemma_strict_repeat,segformer_motor,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,54,0,96,,150,0,0.0,0.0
@@ -159,6 +168,7 @@ core,SANPO,templates,segformer_jpeg,dijkstra,50,50,37,50,1.32813,13,0,0,0,0,0,37
 reworded,SANPO,keywords,segformer_jpeg,dijkstra,150,150,111,150,1.32813,39,0,0,0,0,0,111,54,33,18,5.10821,0,0,14817.6151399387,98.7841009329
 reworded,SANPO,gpt5,segformer_jpeg,dijkstra,150,150,101,144,2.61176,43,0,6,0,0,0,101,54,29,24,8.74636,0,0,14105.5326874544,94.036884583
 reworded,SANPO,mini,segformer_jpeg,dijkstra,150,150,111,150,1.32813,39,0,0,0,0,0,111,54,33,18,5.10821,0,0,14817.6151399387,98.7841009329
+reworded,SANPO,astra,segformer_jpeg,dijkstra,150,150,111,150,1.32813,39,0,0,0,0,0,111,54,33,18,5.10821,0,0,14817.6151399387,98.7841009329
 reworded,SANPO,gemma,segformer_jpeg,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,54,0,96,,150,0,0.0,0.0
 reworded,SANPO,gemma_unwrapped,segformer_jpeg,dijkstra,150,150,10,34,30.06202,24,0,116,0,0,0,10,54,0,86,42.58786,0,0,2866.7063452021,19.1113756347
 reworded,SANPO,gemma_strict_repeat,segformer_jpeg,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,54,0,96,,150,0,0.0,0.0
@@ -175,6 +185,7 @@ core,SANPO,templates,hog_transfer,dijkstra,50,50,24,50,4.75952,26,0,0,0,0,0,24,1
 reworded,SANPO,keywords,hog_transfer,dijkstra,150,150,72,150,4.75952,78,0,0,0,0,0,72,54,3,27,9.15292,0,0,14398.8338221226,95.9922254808
 reworded,SANPO,gpt5,hog_transfer,dijkstra,150,150,72,150,4.75952,78,0,0,0,0,0,72,54,3,27,9.15292,0,0,14398.8338221226,95.9922254808
 reworded,SANPO,mini,hog_transfer,dijkstra,150,150,72,150,4.75952,78,0,0,0,0,0,72,54,3,27,9.15292,0,0,14398.8338221226,95.9922254808
+reworded,SANPO,astra,hog_transfer,dijkstra,150,150,72,150,4.75952,78,0,0,0,0,0,72,54,3,27,9.15292,0,0,14398.8338221226,95.9922254808
 reworded,SANPO,gemma,hog_transfer,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,54,0,96,,150,0,0.0,0.0
 reworded,SANPO,gemma_unwrapped,hog_transfer,dijkstra,150,150,40,104,11.04293,64,0,46,0,0,0,40,54,2,58,17.94476,0,0,9503.7850620023,63.35856708
 reworded,SANPO,gemma_strict_repeat,hog_transfer,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,54,0,96,,150,0,0.0,0.0
@@ -233,6 +244,7 @@ core,WalkScapes,templates,reference,dijkstra,50,50,50,50,0.0,0,0,0,0,0,0,50,26,2
 reworded,WalkScapes,keywords,reference,dijkstra,150,150,150,150,0.0,0,0,0,0,0,0,150,78,78,0,,0,0,15000.0,100.0
 reworded,WalkScapes,gpt5,reference,dijkstra,150,150,138,150,0.725,12,0,0,0,0,0,138,78,69,3,9.06254,0,0,14902.8293358934,99.3521955726
 reworded,WalkScapes,mini,reference,dijkstra,150,150,150,150,0.0,0,0,0,0,0,0,150,78,78,0,,0,0,15000.0,100.0
+reworded,WalkScapes,astra,reference,dijkstra,150,150,150,150,0.0,0,0,0,0,0,0,150,78,78,0,,0,0,15000.0,100.0
 reworded,WalkScapes,gemma,reference,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,78,0,72,,150,0,0.0,0.0
 reworded,WalkScapes,gemma_unwrapped,reference,dijkstra,150,150,21,70,15.14863,49,0,80,0,0,0,21,78,13,64,21.6409,0,0,6215.8103789831,41.4387358599
 reworded,WalkScapes,gemma_strict_repeat,reference,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,78,0,72,,150,0,0.0,0.0
@@ -249,6 +261,7 @@ core,WalkScapes,templates,hog_svm,dijkstra,50,50,31,50,3.25592,19,0,0,0,0,0,31,2
 reworded,WalkScapes,keywords,hog_svm,dijkstra,150,150,93,150,3.25592,57,0,0,0,0,0,93,78,39,18,8.5682,0,0,14578.0226483653,97.1868176558
 reworded,WalkScapes,gpt5,hog_svm,dijkstra,150,150,86,150,3.94058,64,0,0,0,0,0,86,78,35,21,9.23574,0,0,14497.1990207245,96.6479934715
 reworded,WalkScapes,mini,hog_svm,dijkstra,150,150,93,150,3.25592,57,0,0,0,0,0,93,78,39,18,8.5682,0,0,14578.0226483653,97.1868176558
+reworded,WalkScapes,astra,hog_svm,dijkstra,150,150,93,150,3.25592,57,0,0,0,0,0,93,78,39,18,8.5682,0,0,14578.0226483653,97.1868176558
 reworded,WalkScapes,gemma,hog_svm,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,78,0,72,,150,0,0.0,0.0
 reworded,WalkScapes,gemma_unwrapped,hog_svm,dijkstra,150,150,15,83,24.10823,68,0,67,0,0,0,15,78,6,63,29.42622,0,0,6897.1685619525,45.9811237463
 reworded,WalkScapes,gemma_strict_repeat,hog_svm,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,78,0,72,,150,0,0.0,0.0
@@ -265,6 +278,7 @@ core,WalkScapes,templates,clip,dijkstra,50,50,29,50,2.64604,21,0,0,0,0,0,29,26,9
 reworded,WalkScapes,keywords,clip,dijkstra,150,150,87,150,2.64604,63,0,0,0,0,0,87,78,27,12,6.30008,0,0,14634.094682046,97.5606312136
 reworded,WalkScapes,gpt5,clip,dijkstra,150,150,82,150,3.49447,68,0,0,0,0,0,82,78,23,13,7.70838,0,0,14542.7341034516,96.9515606897
 reworded,WalkScapes,mini,clip,dijkstra,150,150,87,150,2.64604,63,0,0,0,0,0,87,78,27,12,6.30008,0,0,14634.094682046,97.5606312136
+reworded,WalkScapes,astra,clip,dijkstra,150,150,87,150,2.64604,63,0,0,0,0,0,87,78,27,12,6.30008,0,0,14634.094682046,97.5606312136
 reworded,WalkScapes,gemma,clip,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,78,0,72,,150,0,0.0,0.0
 reworded,WalkScapes,gemma_unwrapped,clip,dijkstra,150,150,16,58,14.7012,42,0,92,0,0,0,16,78,8,64,20.30166,0,0,5152.9667069166,34.3531113794
 reworded,WalkScapes,gemma_strict_repeat,clip,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,78,0,72,,150,0,0.0,0.0
@@ -281,6 +295,7 @@ core,WalkScapes,templates,segformer_b0,dijkstra,50,50,43,50,0.75277,7,0,0,0,0,0,
 reworded,WalkScapes,keywords,segformer_b0,dijkstra,150,150,129,150,0.75277,21,0,0,0,0,0,129,78,69,12,5.37694,0,0,14898.4485357492,99.3229902383
 reworded,WalkScapes,gpt5,segformer_b0,dijkstra,150,150,120,150,1.58292,30,0,0,0,0,0,120,78,62,14,7.91461,0,0,14798.5853225103,98.6572354834
 reworded,WalkScapes,mini,segformer_b0,dijkstra,150,150,129,150,0.75277,21,0,0,0,0,0,129,78,69,12,5.37694,0,0,14898.4485357492,99.3229902383
+reworded,WalkScapes,astra,segformer_b0,dijkstra,150,150,129,150,0.75277,21,0,0,0,0,0,129,78,69,12,5.37694,0,0,14898.4485357492,99.3229902383
 reworded,WalkScapes,gemma,segformer_b0,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,78,0,72,,150,0,0.0,0.0
 reworded,WalkScapes,gemma_unwrapped,segformer_b0,dijkstra,150,150,16,80,21.77489,64,0,70,0,0,0,16,78,11,67,27.21861,0,0,6752.2732697281,45.0151551315
 reworded,WalkScapes,gemma_strict_repeat,segformer_b0,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,78,0,72,,150,0,0.0,0.0
@@ -297,6 +312,7 @@ core,WalkScapes,templates,gpt5,dijkstra,50,50,29,50,3.98656,21,0,0,0,0,0,29,26,1
 reworded,WalkScapes,keywords,gpt5,dijkstra,150,150,87,150,3.98656,63,0,0,0,0,0,87,78,33,18,9.4918,0,0,14473.7368891745,96.4915792612
 reworded,WalkScapes,gpt5,gpt5,dijkstra,150,150,86,150,4.10121,64,0,0,0,0,0,86,78,32,18,9.61221,0,0,14459.0725694279,96.3938171295
 reworded,WalkScapes,mini,gpt5,dijkstra,150,150,87,150,3.98656,63,0,0,0,0,0,87,78,33,18,9.4918,0,0,14473.7368891745,96.4915792612
+reworded,WalkScapes,astra,gpt5,dijkstra,150,150,87,150,3.98656,63,0,0,0,0,0,87,78,33,18,9.4918,0,0,14473.7368891745,96.4915792612
 reworded,WalkScapes,gemma,gpt5,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,78,0,72,,150,0,0.0,0.0
 reworded,WalkScapes,gemma_unwrapped,gpt5,dijkstra,150,150,20,80,10.87643,60,0,70,0,0,0,20,78,8,60,14.50191,0,0,7288.866804418,48.5924453628
 reworded,WalkScapes,gemma_strict_repeat,gpt5,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,78,0,72,,150,0,0.0,0.0
@@ -313,6 +329,7 @@ core,WalkScapes,templates,mini,dijkstra,50,50,12,30,4.5689,18,0,0,0,0,20,12,26,2
 reworded,WalkScapes,keywords,mini,dijkstra,150,150,36,90,4.5689,54,0,0,0,0,60,36,78,6,42,7.61484,60,0,8630.2185542172,57.5347903614
 reworded,WalkScapes,gpt5,mini,dijkstra,150,150,38,90,4.30063,52,0,0,0,0,60,38,78,6,40,7.44339,60,0,8650.7546282616,57.6716975217
 reworded,WalkScapes,mini,mini,dijkstra,150,150,36,90,4.5689,54,0,0,0,0,60,36,78,6,42,7.61484,60,0,8630.2185542172,57.5347903614
+reworded,WalkScapes,astra,mini,dijkstra,150,150,36,90,4.5689,54,0,0,0,0,60,36,78,6,42,7.61484,60,0,8630.2185542172,57.5347903614
 reworded,WalkScapes,gemma,mini,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,78,0,72,,150,0,0.0,0.0
 reworded,WalkScapes,gemma_unwrapped,mini,dijkstra,150,150,12,61,18.99292,49,0,29,0,0,60,12,78,4,64,23.64424,60,0,5252.3446454535,35.0156309697
 reworded,WalkScapes,gemma_strict_repeat,mini,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,78,0,72,,150,0,0.0,0.0
@@ -329,6 +346,7 @@ core,WalkScapes,templates,astra,dijkstra,50,50,39,50,0.61031,11,0,0,0,0,0,39,26,
 reworded,WalkScapes,keywords,astra,dijkstra,150,150,117,150,0.61031,33,0,0,0,0,0,117,78,54,9,2.77415,0,0,14912.7435674708,99.4182904498
 reworded,WalkScapes,gpt5,astra,dijkstra,150,150,108,150,1.27633,42,0,0,0,0,0,108,78,48,12,4.5583,0,0,14824.16234234,98.8277489489
 reworded,WalkScapes,mini,astra,dijkstra,150,150,117,150,0.61031,33,0,0,0,0,0,117,78,54,9,2.77415,0,0,14912.7435674708,99.4182904498
+reworded,WalkScapes,astra,astra,dijkstra,150,150,117,150,0.61031,33,0,0,0,0,0,117,78,54,9,2.77415,0,0,14912.7435674708,99.4182904498
 reworded,WalkScapes,gemma,astra,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,78,0,72,,150,0,0.0,0.0
 reworded,WalkScapes,gemma_unwrapped,astra,dijkstra,150,150,22,79,19.35345,57,0,71,0,0,0,22,78,13,63,26.8232,0,0,6796.4004478829,45.3093363192
 reworded,WalkScapes,gemma_strict_repeat,astra,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,78,0,72,,150,0,0.0,0.0
@@ -345,6 +363,7 @@ core,WalkScapes,templates,gemma,dijkstra,50,50,20,50,6.16964,30,0,0,0,0,0,20,26,
 reworded,WalkScapes,keywords,gemma,dijkstra,150,150,60,150,6.16964,90,0,0,0,0,0,60,78,3,15,10.28273,0,0,14225.6265328318,94.8375102189
 reworded,WalkScapes,gpt5,gemma,dijkstra,150,150,61,150,6.12152,89,0,0,0,0,0,61,78,3,14,10.31716,0,0,14232.3584690866,94.8823897939
 reworded,WalkScapes,mini,gemma,dijkstra,150,150,60,150,6.16964,90,0,0,0,0,0,60,78,3,15,10.28273,0,0,14225.6265328318,94.8375102189
+reworded,WalkScapes,astra,gemma,dijkstra,150,150,60,150,6.16964,90,0,0,0,0,0,60,78,3,15,10.28273,0,0,14225.6265328318,94.8375102189
 reworded,WalkScapes,gemma,gemma,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,78,0,72,,150,0,0.0,0.0
 reworded,WalkScapes,gemma_unwrapped,gemma,dijkstra,150,150,40,114,8.25147,74,0,36,0,0,0,40,78,5,37,12.71172,0,0,10646.2254637615,70.9748364251
 reworded,WalkScapes,gemma_strict_repeat,gemma,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,78,0,72,,150,0,0.0,0.0
@@ -361,6 +380,7 @@ core,WalkScapes,templates,segformer_motor,dijkstra,50,50,42,50,0.78629,8,0,0,0,0
 reworded,WalkScapes,keywords,segformer_motor,dijkstra,150,150,126,150,0.78629,24,0,0,0,0,0,126,78,66,12,4.91431,0,0,14893.5036645661,99.2900244304
 reworded,WalkScapes,gpt5,segformer_motor,dijkstra,150,150,117,150,1.61644,33,0,0,0,0,0,117,78,59,14,7.34745,0,0,14793.6404513272,98.6242696755
 reworded,WalkScapes,mini,segformer_motor,dijkstra,150,150,126,150,0.78629,24,0,0,0,0,0,126,78,66,12,4.91431,0,0,14893.5036645661,99.2900244304
+reworded,WalkScapes,astra,segformer_motor,dijkstra,150,150,126,150,0.78629,24,0,0,0,0,0,126,78,66,12,4.91431,0,0,14893.5036645661,99.2900244304
 reworded,WalkScapes,gemma,segformer_motor,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,78,0,72,,150,0,0.0,0.0
 reworded,WalkScapes,gemma_unwrapped,segformer_motor,dijkstra,150,150,16,80,21.82195,64,0,70,0,0,0,16,78,11,67,27.27744,0,0,6750.5173201659,45.0034488011
 reworded,WalkScapes,gemma_strict_repeat,segformer_motor,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,78,0,72,,150,0,0.0,0.0
@@ -377,6 +397,7 @@ core,WalkScapes,templates,segformer_jpeg,dijkstra,50,50,43,50,0.78682,7,0,0,0,0,
 reworded,WalkScapes,keywords,segformer_jpeg,dijkstra,150,150,129,150,0.78682,21,0,0,0,0,0,129,78,69,12,5.62011,0,0,14894.3462130923,99.2956414206
 reworded,WalkScapes,gpt5,segformer_jpeg,dijkstra,150,150,120,150,1.65937,30,0,0,0,0,0,120,78,62,14,8.29685,0,0,14788.996031658,98.5933068777
 reworded,WalkScapes,mini,segformer_jpeg,dijkstra,150,150,129,150,0.78682,21,0,0,0,0,0,129,78,69,12,5.62011,0,0,14894.3462130923,99.2956414206
+reworded,WalkScapes,astra,segformer_jpeg,dijkstra,150,150,129,150,0.78682,21,0,0,0,0,0,129,78,69,12,5.62011,0,0,14894.3462130923,99.2956414206
 reworded,WalkScapes,gemma,segformer_jpeg,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,78,0,72,,150,0,0.0,0.0
 reworded,WalkScapes,gemma_unwrapped,segformer_jpeg,dijkstra,150,150,16,80,22.20496,64,0,70,0,0,0,16,78,11,67,27.75621,0,0,6727.2406073471,44.8482707156
 reworded,WalkScapes,gemma_strict_repeat,segformer_jpeg,dijkstra,150,150,0,0,,0,0,0,0,0,150,0,78,0,72,,150,0,0.0,0.0
@@ -435,6 +456,7 @@ core,Seoul,templates,reference,dijkstra,50,45,45,45,0.0,0,0,0,0,5,0,50,29,29,0,,
 reworded,Seoul,keywords,reference,dijkstra,150,135,128,133,0.26554,5,2,0,0,15,0,143,87,80,0,7.06331,0,0,14768.9897510295,98.4599316735
 reworded,Seoul,gpt5,reference,dijkstra,150,135,129,133,0.34708,4,0,2,0,15,0,144,87,82,1,11.54028,0,0,14766.306423785,98.4420428252
 reworded,Seoul,mini,reference,dijkstra,150,135,121,131,0.81057,10,0,4,0,15,0,136,87,82,9,10.61846,0,0,14512.5927500996,96.750618334
+reworded,Seoul,astra,reference,dijkstra,150,135,135,135,0.0,0,0,0,0,15,0,150,87,87,0,,0,0,15000.0,100.0
 reworded,Seoul,gemma,reference,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
 reworded,Seoul,gemma_unwrapped,reference,dijkstra,150,135,74,106,5.66432,32,0,23,0,11,10,85,87,51,29,18.76305,10,0,11225.8594847104,74.8390632314
 reworded,Seoul,gemma_strict_repeat,reference,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
@@ -451,6 +473,7 @@ core,Seoul,templates,hog_svm,dijkstra,50,45,16,24,2.4953,8,20,1,3,2,0,18,29,2,5,
 reworded,Seoul,keywords,hog_svm,dijkstra,150,135,48,72,2.4953,24,60,3,9,6,0,54,87,6,15,7.48591,0,0,7637.1614687165,50.9144097914
 reworded,Seoul,gpt5,hog_svm,dijkstra,150,135,47,72,2.52528,25,60,3,9,6,0,53,87,6,16,7.2728,0,0,7634.7291569284,50.8981943795
 reworded,Seoul,mini,hog_svm,dijkstra,150,135,44,70,4.10206,26,60,5,9,6,0,50,87,7,20,11.04401,0,0,7357.429984614,49.0495332308
+reworded,Seoul,astra,hog_svm,dijkstra,150,135,48,72,2.4953,24,60,3,9,6,0,54,87,6,15,7.48591,0,0,7637.1614687165,50.9144097914
 reworded,Seoul,gemma,hog_svm,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
 reworded,Seoul,gemma_unwrapped,hog_svm,dijkstra,150,135,24,66,10.74524,42,51,12,6,5,10,29,87,7,41,16.88537,10,0,6583.2283225741,43.8881888172
 reworded,Seoul,gemma_strict_repeat,hog_svm,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
@@ -467,6 +490,7 @@ core,Seoul,templates,clip,dijkstra,50,45,17,24,4.79689,7,16,5,3,2,0,19,29,4,6,16
 reworded,Seoul,keywords,clip,dijkstra,150,135,54,73,3.74768,19,47,15,9,6,0,60,87,12,15,14.39898,0,0,7678.270536158,51.1884702411
 reworded,Seoul,gpt5,clip,dijkstra,150,135,51,71,4.78857,20,49,15,9,6,0,57,87,12,18,16.99943,0,0,7430.5546895663,49.5370312638
 reworded,Seoul,mini,clip,dijkstra,150,135,49,67,5.03685,18,47,21,9,6,0,55,87,14,22,18.74826,0,0,7033.4814653375,46.8898764356
+reworded,Seoul,astra,clip,dijkstra,150,135,51,72,4.79689,21,48,15,9,6,0,57,87,12,18,16.44649,0,0,7525.4425152229,50.1696167682
 reworded,Seoul,gemma,clip,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
 reworded,Seoul,gemma_unwrapped,clip,dijkstra,150,135,28,51,10.55854,23,35,43,6,5,10,33,87,10,40,23.41242,10,0,5195.4121875719,34.6360812505
 reworded,Seoul,gemma_strict_repeat,clip,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
@@ -483,6 +507,7 @@ core,Seoul,templates,gpt5,dijkstra,50,45,18,24,1.80051,6,11,10,5,0,0,18,29,3,6,7
 reworded,Seoul,keywords,gpt5,dijkstra,150,135,53,70,1.7914,17,35,30,15,0,0,53,87,8,18,7.37633,0,0,6885.2107022912,45.9014046819
 reworded,Seoul,gpt5,gpt5,dijkstra,150,135,53,69,1.71526,16,27,39,14,1,0,54,87,9,18,7.39705,0,0,6891.8242213536,45.945494809
 reworded,Seoul,mini,gpt5,dijkstra,150,135,52,72,2.37755,20,33,30,15,0,0,52,87,7,18,8.5592,0,0,7046.9680436298,46.9797869575
+reworded,Seoul,astra,gpt5,dijkstra,150,135,54,72,1.80051,18,33,30,15,0,0,54,87,9,18,7.20205,0,0,7081.1438172901,47.2076254486
 reworded,Seoul,gemma,gpt5,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
 reworded,Seoul,gemma_unwrapped,gpt5,dijkstra,150,135,45,66,3.71277,21,24,39,10,1,10,46,87,6,23,11.66872,10,0,6489.7536601199,43.2650244008
 reworded,Seoul,gemma_strict_repeat,gpt5,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
@@ -499,6 +524,7 @@ core,Seoul,templates,mini,dijkstra,50,45,18,21,1.26962,3,14,10,5,0,0,18,29,0,3,8
 reworded,Seoul,keywords,mini,dijkstra,150,135,54,63,1.26962,9,42,30,15,0,0,54,87,0,9,8.88734,0,0,6226.8408783917,41.5122725226
 reworded,Seoul,gpt5,mini,dijkstra,150,135,53,61,1.15694,8,35,39,14,1,0,54,87,1,10,8.82164,0,0,6135.4439809236,40.9029598728
 reworded,Seoul,mini,mini,dijkstra,150,135,52,63,1.78299,11,42,30,15,0,0,52,87,0,11,10.21164,0,0,6199.0031908326,41.3266879389
+reworded,Seoul,astra,mini,dijkstra,150,135,54,63,1.26962,9,42,30,15,0,0,54,87,0,9,8.88734,0,0,6226.8408783917,41.5122725226
 reworded,Seoul,gemma,mini,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
 reworded,Seoul,gemma_unwrapped,mini,dijkstra,150,135,47,60,2.18029,13,30,39,10,1,10,48,87,1,16,10.06287,10,0,5982.6728487444,39.8844856583
 reworded,Seoul,gemma_strict_repeat,mini,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
@@ -515,6 +541,7 @@ core,Seoul,templates,astra,dijkstra,50,45,27,33,1.93511,6,12,0,1,4,0,31,29,11,1,
 reworded,Seoul,keywords,astra,dijkstra,150,135,79,97,2.31641,18,38,0,3,12,0,91,87,31,3,12.48289,0,0,10712.3083040978,71.415388694
 reworded,Seoul,gpt5,astra,dijkstra,150,135,80,98,1.95486,18,36,1,3,12,0,92,87,33,4,10.64311,0,0,10837.1617664555,72.2477451097
 reworded,Seoul,mini,astra,dijkstra,150,135,73,93,2.54334,20,37,5,3,12,0,85,87,33,11,11.82655,0,0,10301.9911955822,68.6799413039
+reworded,Seoul,astra,astra,dijkstra,150,135,81,99,1.93511,18,36,0,3,12,0,93,87,33,3,10.64311,0,0,10937.1617664555,72.9144117764
 reworded,Seoul,gemma,astra,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
 reworded,Seoul,gemma_unwrapped,astra,dijkstra,150,135,55,80,4.91371,25,34,15,3,8,10,63,87,19,19,15.72388,10,0,8476.6216255281,56.5108108369
 reworded,Seoul,gemma_strict_repeat,astra,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
@@ -531,6 +558,7 @@ core,Seoul,templates,gemma,dijkstra,50,45,2,2,0.0,0,1,2,0,0,45,2,29,0,19,,45,0,2
 reworded,Seoul,keywords,gemma,dijkstra,150,135,7,7,0.0,0,2,6,0,0,135,7,87,0,56,,135,0,700.0,4.6666666667
 reworded,Seoul,gpt5,gemma,dijkstra,150,135,6,6,0.0,0,3,6,0,0,135,6,87,0,57,,135,0,600.0,4.0
 reworded,Seoul,mini,gemma,dijkstra,150,135,5,6,3.41191,1,3,6,0,0,135,5,87,0,58,20.47144,135,0,583.0072226244,3.8867148175
+reworded,Seoul,astra,gemma,dijkstra,150,135,6,6,0.0,0,3,6,0,0,135,6,87,0,57,,135,0,600.0,4.0
 reworded,Seoul,gemma,gemma,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
 reworded,Seoul,gemma_unwrapped,gemma,dijkstra,150,135,3,5,8.18858,2,2,7,0,0,136,3,87,0,60,20.47144,136,0,466.0144452489,3.1067629683
 reworded,Seoul,gemma_strict_repeat,gemma,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
@@ -547,6 +575,7 @@ core,Seoul,templates,measured,dijkstra,50,45,43,45,0.44949,2,0,0,0,5,0,48,29,27,
 reworded,Seoul,keywords,measured,dijkstra,150,135,123,133,0.61892,10,2,0,0,15,0,138,87,75,0,8.23166,0,0,14726.489112956,98.1765940864
 reworded,Seoul,gpt5,measured,dijkstra,150,135,122,133,0.956,11,0,2,0,15,0,137,87,76,2,11.55894,0,0,14694.3150493351,97.9621003289
 reworded,Seoul,mini,measured,dijkstra,150,135,116,131,1.152,15,0,4,0,15,0,131,87,77,9,10.06084,0,0,14471.4963767081,96.4766425114
+reworded,Seoul,astra,measured,dijkstra,150,135,129,135,0.44949,6,0,0,0,15,0,144,87,81,0,10.11351,0,0,14945.4648249072,99.636432166
 reworded,Seoul,gemma,measured,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
 reworded,Seoul,gemma_unwrapped,measured,dijkstra,150,135,74,108,5.96478,34,0,21,0,11,10,85,87,47,25,18.94696,10,0,11394.4747360567,75.963164907
 reworded,Seoul,gemma_strict_repeat,measured,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
@@ -563,6 +592,7 @@ core,Seoul,templates,measured+hog_svm,dijkstra,50,45,39,45,1.11177,6,0,0,0,5,0,4
 reworded,Seoul,keywords,measured+hog_svm,dijkstra,150,135,113,133,1.1846,20,2,0,0,15,0,128,87,70,5,7.87761,0,0,14658.4439174616,97.7229594497
 reworded,Seoul,gpt5,measured+hog_svm,dijkstra,150,135,111,133,1.52259,22,0,2,0,15,0,126,87,70,7,9.20472,0,0,14626.3265343093,97.5088435621
 reworded,Seoul,mini,measured+hog_svm,dijkstra,150,135,107,129,1.31505,22,0,6,0,15,0,122,87,73,14,7.71099,0,0,14248.4816084335,94.9898773896
+reworded,Seoul,astra,measured+hog_svm,dijkstra,150,135,117,135,1.11177,18,0,0,0,15,0,132,87,75,6,8.33824,0,0,14865.0038014993,99.1000253433
 reworded,Seoul,gemma,measured+hog_svm,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
 reworded,Seoul,gemma_unwrapped,measured+hog_svm,dijkstra,150,135,65,104,6.12676,39,0,25,0,11,10,76,87,45,32,16.33803,10,0,10989.2505735029,73.26167049
 reworded,Seoul,gemma_strict_repeat,measured+hog_svm,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
@@ -579,6 +609,7 @@ core,Seoul,templates,measured+clip,dijkstra,50,45,39,45,0.9867,6,0,0,0,5,0,44,29
 reworded,Seoul,keywords,measured+clip,dijkstra,150,135,112,133,1.05776,21,2,0,0,15,0,127,87,72,8,6.69913,0,0,14672.7991975196,97.8186613168
 reworded,Seoul,gpt5,measured+clip,dijkstra,150,135,111,133,1.48851,22,0,2,0,15,0,126,87,73,10,8.99873,0,0,14629.894169796,97.5326277986
 reworded,Seoul,mini,measured+clip,dijkstra,150,135,109,128,1.20123,19,0,7,0,15,0,124,87,76,15,8.09249,0,0,14162.5783883136,94.4171892554
+reworded,Seoul,astra,measured+clip,dijkstra,150,135,117,135,0.9867,18,0,0,0,15,0,132,87,78,9,7.40025,0,0,14879.3724810117,99.1958165401
 reworded,Seoul,gemma,measured+clip,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
 reworded,Seoul,gemma_unwrapped,measured+clip,dijkstra,150,135,66,101,6.19941,35,0,28,0,11,10,77,87,46,32,17.88972,10,0,10703.6407001412,71.3576046676
 reworded,Seoul,gemma_strict_repeat,measured+clip,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
@@ -595,6 +626,7 @@ core,Seoul,templates,measured+gpt5,dijkstra,50,45,43,45,0.44949,2,0,0,0,5,0,48,2
 reworded,Seoul,keywords,measured+gpt5,dijkstra,150,135,123,133,0.61892,10,2,0,0,15,0,138,87,75,0,8.23166,0,0,14726.489112956,98.1765940864
 reworded,Seoul,gpt5,measured+gpt5,dijkstra,150,135,122,133,0.956,11,0,2,0,15,0,137,87,76,2,11.55894,0,0,14694.3150493351,97.9621003289
 reworded,Seoul,mini,measured+gpt5,dijkstra,150,135,116,131,1.152,15,0,4,0,15,0,131,87,77,9,10.06084,0,0,14471.4963767081,96.4766425114
+reworded,Seoul,astra,measured+gpt5,dijkstra,150,135,129,135,0.44949,6,0,0,0,15,0,144,87,81,0,10.11351,0,0,14945.4648249072,99.636432166
 reworded,Seoul,gemma,measured+gpt5,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
 reworded,Seoul,gemma_unwrapped,measured+gpt5,dijkstra,150,135,73,108,6.27886,35,0,21,0,11,10,84,87,47,26,19.37476,10,0,11369.1460728998,75.7943071527
 reworded,Seoul,gemma_strict_repeat,measured+gpt5,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
@@ -611,6 +643,7 @@ core,Seoul,templates,measured+mini,dijkstra,50,45,42,45,0.58097,3,0,0,0,5,0,47,2
 reworded,Seoul,keywords,measured+mini,dijkstra,150,135,120,133,0.75238,13,2,0,0,15,0,135,87,75,3,7.69741,0,0,14709.7308844594,98.0648725631
 reworded,Seoul,gpt5,measured+mini,dijkstra,150,135,120,133,1.04497,13,0,2,0,15,0,135,87,76,4,10.69088,0,0,14683.142897004,97.8876193134
 reworded,Seoul,mini,measured+mini,dijkstra,150,135,115,131,1.19717,16,0,4,0,15,0,130,87,77,10,9.80183,0,0,14465.9103005426,96.4394020036
+reworded,Seoul,astra,measured+mini,dijkstra,150,135,126,135,0.58097,9,0,0,0,15,0,141,87,81,3,8.71453,0,0,14928.7065964106,99.5247106427
 reworded,Seoul,gemma,measured+mini,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
 reworded,Seoul,gemma_unwrapped,measured+mini,dijkstra,150,135,73,108,6.11847,35,0,21,0,11,10,84,87,47,26,18.87984,10,0,11380.2395419453,75.868263613
 reworded,Seoul,gemma_strict_repeat,measured+mini,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
@@ -627,6 +660,7 @@ core,Seoul,templates,measured+astra,dijkstra,50,45,43,45,0.35135,2,0,0,0,5,0,48,
 reworded,Seoul,keywords,measured+astra,dijkstra,150,135,123,133,0.54946,10,2,0,0,15,0,138,87,75,0,7.30786,0,0,14733.9987007768,98.2266580052
 reworded,Seoul,gpt5,measured+astra,dijkstra,150,135,123,133,0.7037,10,0,2,0,15,0,138,87,76,1,9.35927,0,0,14722.4984145307,98.1499894302
 reworded,Seoul,mini,measured+astra,dijkstra,150,135,117,130,0.7281,13,0,5,0,15,0,132,87,78,9,7.28097,0,0,14414.8044068068,96.0986960454
+reworded,Seoul,astra,measured+astra,dijkstra,150,135,129,135,0.35135,6,0,0,0,15,0,144,87,81,0,7.90526,0,0,14956.1919907457,99.707946605
 reworded,Seoul,gemma,measured+astra,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
 reworded,Seoul,gemma_unwrapped,measured+astra,dijkstra,150,135,73,104,5.30623,31,0,25,0,11,10,84,87,48,27,17.80156,10,0,11063.5522115493,73.7570147437
 reworded,Seoul,gemma_strict_repeat,measured+astra,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
@@ -643,6 +677,7 @@ core,Seoul,templates,measured+gemma,dijkstra,50,45,4,5,2.83168,1,0,0,0,0,45,4,29
 reworded,Seoul,keywords,measured+gemma,dijkstra,150,135,13,15,1.88779,2,0,0,0,0,135,13,87,3,53,14.15842,135,0,1475.1951430819,9.8346342872
 reworded,Seoul,gpt5,measured+gemma,dijkstra,150,135,11,15,5.62716,4,0,0,0,0,135,11,87,3,55,21.10186,135,0,1433.2488944971,9.55499263
 reworded,Seoul,mini,measured+gemma,dijkstra,150,135,11,15,3.77558,4,0,0,0,0,135,11,87,3,55,14.15842,135,0,1450.3902861638,9.6692685744
+reworded,Seoul,astra,measured+gemma,dijkstra,150,135,12,15,2.83168,3,0,0,0,0,135,12,87,3,54,14.15842,135,0,1462.7927146229,9.7519514308
 reworded,Seoul,gemma,measured+gemma,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0
 reworded,Seoul,gemma_unwrapped,measured+gemma,dijkstra,150,135,7,14,14.81529,7,0,0,0,0,136,7,87,1,57,29.63058,136,0,1250.3599154874,8.3357327699
 reworded,Seoul,gemma_strict_repeat,measured+gemma,dijkstra,150,135,0,0,,0,0,0,0,0,150,0,87,0,63,,150,0,0.0,0.0

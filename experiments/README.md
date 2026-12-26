@@ -4,6 +4,12 @@
 
 The [live route explorer](https://jtzach.github.io/CondRoute/) and [five-minute demo](https://jtzach.github.io/CondRoute/tour/) are the quickest way to try CondRoute. The [800-request language test](https://jtzach.github.io/CondRoute/tour/explorer/) is included in the replay alongside the [route efficiency tables](../efficiency/README.md).
 
+## Compact language test
+
+The [176-request comparison](https://jtzach.github.io/CondRoute/results.html?source=Seoul&tab=Language) includes ten core requests, 30 paraphrases and 136 constructed combinations per parser. Each Astra request used a separate low-effort Codex session. The core used CLI 0.178.0-alpha.5 and the 166 follow-up requests used 0.180.0-alpha.5.1. The released prompt and targets were unchanged.
+
+Inside the replay ZIP, see \`supplement/astra_ped/extension/\` for the follow-up runner, prompt hashes, responses and independent verification. The combined scores are in \`supplement/results/language.csv\`. The [ablations](https://jtzach.github.io/CondRoute/tour/ablation/#language) include all 35 observation settings for the paraphrases. The [per-parser scores](../results/compact-language.csv) and [full configuration summary](../efficiency/controlled_summary.csv) are also available directly.
+
 ## Run the replay
 
 Download [CondRoute_replay.zip](../CondRoute_replay.zip), check [the SHA-256 digest](../CondRoute_replay.sha256) and extract the whole archive. Use Python 3.11 in a fresh environment. From the extracted root run

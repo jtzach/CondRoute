@@ -137,7 +137,7 @@ def ablations():
         decisions.append(dict(row, efficiency_pct=round(points, 10)))
         if row['solver'].startswith('direct_'):
             direct[row['solver']].append(points)
-    assert len(decisions) == 59720 and len(by_cfg) == 706
+    assert len(decisions) == 64970 and len(by_cfg) == 741
     assert len(direct) == 3 and all(len(v) == 150 for v in direct.values())
     emit('summary', append_summary(ab / 'summary.csv', KEYS, by_cfg))
     emit('profiles', append_summary(ab / 'profiles.csv', KEYS + ('profile',), by_profile))
@@ -300,7 +300,11 @@ def run():
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='Read-only verification of all tables.')
+    parser.add_argument('--ablations-only', action='store_true', help='Process only the fixed-assignment ablation tables.')
     args = parser.parse_args()
     vision, language, direct = sc.collect()
     refs = {s: reference_costs(s) for s in rb.STUDIES}
-    run()
+    if args.ablations_only:
+        ablations()
+    else:
+        run()

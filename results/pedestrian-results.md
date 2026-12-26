@@ -67,6 +67,8 @@ These counts come from `demo/kypseli.json` in the replay ZIP. A method can find 
 
 ### Request wording
 
-The [interactive language test](https://jtzach.github.io/CondRoute/tour/explorer/) compares 800 scripted requests expressing ten plans. Keyword rules recover 324 plans, context rules 487, GPT-5-mini 639, GPT-5 749 and GPT-6.3 Astra 799. These are counts of exactly recovered plans. The routing evaluations reuse the 150 controlled tasks. This additional experiment is available online, outside the core ZIP.
+GPT-6.3 Astra recovered both the required and preferred conditions on **176 of 176 requests**. It matched 10 of 10 core plans, 30 of 30 paraphrases and 136 of 136 constructed combinations. With reference street observations, Astra’s paraphrase plans led to 450 correct route decisions out of 450 (100.00% mean efficiency). The 450 decisions reuse 150 tasks. The combinations test parsing alone. [Compare all parsers](https://jtzach.github.io/CondRoute/results.html?source=Seoul&tab=Language) or [inspect the route ablations](https://jtzach.github.io/CondRoute/tour/ablation/#language).
+
+The [interactive language test](https://jtzach.github.io/CondRoute/tour/explorer/) compares 800 scripted requests expressing ten plans. Keyword rules recover 324 plans, context rules 487, GPT-5-mini 639, GPT-5 749 and GPT-6.3 Astra 799. These are counts of exactly recovered plans. The routing evaluations reuse the 150 controlled tasks. The offline archive includes both language experiments.
 
 [Study and licenses](pedestrian-study.md) · [Replay instructions](../experiments/README.md) · [Offline archive](../CondRoute_replay.zip)
